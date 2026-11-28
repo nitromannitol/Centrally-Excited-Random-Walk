@@ -62,10 +62,7 @@ class CurrentSourceStatusTests(unittest.TestCase):
         self.assertEqual(len(self.cfg.nodes), 29)
         self.assertIn("lem-separated-brackets-common-event", {node.id for node in self.cfg.nodes})
         self.assertEqual(VERIFY.status_text(self.cfg),
-                         "**All 22 labeled results are proved in 29 checked declarations.** "
-                         "The literal Section 5.1 event has polynomial exceptional probability, "
-                         "and both contact and separated brackets use its produced "
-                         "uniform constants.")
+                         "**All 22 numbered results of the paper are proved, in 29 declarations.**")
 
     def test_all_draft_ids_do_not_prove_any_source_label(self):
         nodes = [Node({**node.raw, "state": "DRAFT_SORRY"}) for node in self.cfg.nodes]

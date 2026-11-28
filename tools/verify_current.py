@@ -88,10 +88,8 @@ def status_text(cfg: PaperConfig) -> str:
             and producers == len(PROBABILITY_PRODUCERS)
             and consumers == len(SOURCE_CONSUMERS)):
         return (
-            f"**All {coverage.total} labeled results are proved in "
-            f"{len(cfg.nodes)} checked declarations.** "
-            "The literal Section 5.1 event has polynomial exceptional probability, "
-            "and both contact and separated brackets use its produced uniform constants."
+            f"**All {coverage.total} numbered results of the paper are proved, in "
+            f"{len(cfg.nodes)} declarations.**"
         )
     drafts = sum(node.state == "DRAFT_SORRY" for node in cfg.nodes)
     conditional = sum(node.state == "CONDITIONAL" for node in cfg.nodes)

@@ -166,7 +166,7 @@ common-event lemmas. The earlier proof declarations remain intact.
 
 <!-- LIMIT-SHAPES-STATUS-BEGIN -->
 
-**All 22 labeled results are proved in 29 checked declarations.** The literal Section 5.1 event has polynomial exceptional probability, and both contact and separated brackets use its produced uniform constants.
+**All 22 numbered results of the paper are proved, in 29 declarations.**
 
 <!-- LIMIT-SHAPES-STATUS-END -->
 

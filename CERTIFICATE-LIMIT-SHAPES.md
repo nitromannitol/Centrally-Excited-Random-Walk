@@ -4,7 +4,7 @@ Formalizes statements pinned in `paper/centrally-excited-walks.tex` as the Lean 
 
 ## What is claimed
 
-**All 22 labeled results are proved in 29 checked declarations.** The literal Section 5.1 event has polynomial exceptional probability, and both contact and separated brackets use its produced uniform constants.
+**All 22 numbered results of the paper are proved, in 29 declarations.**
 
 The following tally certifies the registered Lean types, including the common-event probability producer and its source consumers.
 
