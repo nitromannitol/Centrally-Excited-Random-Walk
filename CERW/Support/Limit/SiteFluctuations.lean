@@ -7,7 +7,7 @@ import CERW.Generic.Kernel.LogRadial
 import CERW.Support.Occupation.CellNorm
 import CERW.Support.Occupation.CellVolume
 import LatticeProb.Prob.CramerWold
-import LatticeProb.External.PotentialKernelAsymptoticsProved
+import LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptoticsProved
 
 /-!
 # Local times at fixed sites

@@ -1,5 +1,5 @@
-import LatticeProb.Walk.Ball
-import LatticeProb.Walk.Shells
+import LatticeProb.Walk.GreenAndPotential.Ball
+import LatticeProb.Walk.GreenAndPotential.Shells
 
 /-!
 # Packing lattice sites around a point

@@ -1,5 +1,5 @@
 import CERW.Model.Space
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 import CERW.Support.Occupation.CellNorm
 import CERW.Support.Occupation.CellVolume
 import CERW.Generic.Kernel.LogRadial

@@ -2,8 +2,8 @@ import CERW.Support.Statements
 import CERW.Support.LocalTime
 import CERW.Support.Main.ScaleLimits
 import CERW.Generic.Lattice
-import LatticeProb.External.PotentialKernelAsymptoticsProved
-import LatticeProb.Walk.HitProb
+import LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptoticsProved
+import LatticeProb.Walk.GreenAndPotential.HitProb
 import CERW.Support.LocalTime.LatticeKernelFacts
 
 /-!

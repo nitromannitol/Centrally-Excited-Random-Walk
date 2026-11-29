@@ -1,4 +1,4 @@
-import LatticeProb.External.PotentialKernelAsymptoticsProved
+import LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptoticsProved
 import CERW.Support.LocalTime.KernelBridge
 
 /-!

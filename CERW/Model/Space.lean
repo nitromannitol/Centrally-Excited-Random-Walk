@@ -1,5 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 
 /-!
 # The lattice inside Euclidean space

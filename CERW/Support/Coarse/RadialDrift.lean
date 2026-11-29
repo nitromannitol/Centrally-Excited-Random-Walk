@@ -1,7 +1,7 @@
 import CERW.Support.Law.StepMean
 import CERW.Model.Potential
 import CERW.Support.Occupation.Facts
-import LatticeProb.Walk.ExteriorDirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
 
 /-!
 # The drift of the radial test

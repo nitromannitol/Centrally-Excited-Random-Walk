@@ -1,7 +1,7 @@
 import CERW.Model
 import CERW.Generic.Kernel.ScalarTaylor
 import CERW.Generic.Martingale.FreedmanEvent
-import LatticeProb.Prob.PaleyZygmund
+import LatticeProb.Prob.MomentInequalities.PaleyZygmund
 import CERW.Generic.Martingale.ExpMart
 
 /-!

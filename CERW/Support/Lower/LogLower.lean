@@ -9,7 +9,7 @@ import CERW.Support.Occupation.Cells
 import CERW.Support.Occupation.CellSetVolume
 import CERW.Support.Occupation.Facts
 import CERW.Support.Law.CondStep
-import LatticeProb.Prob.Freedman
+import LatticeProb.Prob.BernsteinMomentBounds.Freedman
 
 /-!
 # Logarithmic lower bounds for the radii

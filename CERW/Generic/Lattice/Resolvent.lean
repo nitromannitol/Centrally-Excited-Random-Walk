@@ -1,4 +1,4 @@
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 
 /-!
 # A resolvent bound for local times

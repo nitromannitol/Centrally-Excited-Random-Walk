@@ -1,7 +1,7 @@
 import CERW.Model.Kernel
 import CERW.Model.Occupation
-import LatticeProb.Walk.SRW
-import LatticeProb.Walk.SimpleTransfer
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
 
 /-!
 # The martingales of the limit laws, pathwise

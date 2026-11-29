@@ -1,6 +1,6 @@
 import CERW.Model.Space
 import CERW.Model.Potential
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 import CERW.Generic.Kernel.RadialPower
 import CERW.Support.Occupation.CellNorm
 import CERW.Support.Occupation.CellVolume

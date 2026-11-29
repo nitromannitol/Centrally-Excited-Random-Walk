@@ -1,5 +1,5 @@
 import CERW.Model.Potential
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 
 /-!
 # Level sets of the potential kernel

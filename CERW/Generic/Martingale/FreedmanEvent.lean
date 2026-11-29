@@ -1,4 +1,4 @@
-import LatticeProb.Prob.Freedman
+import LatticeProb.Prob.BernsteinMomentBounds.Freedman
 
 /-!
 # Freedman's inequality on the event of a small bracket

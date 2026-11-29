@@ -1,7 +1,7 @@
 import CERW.Model.Kernel
-import LatticeProb.Walk.GRGrad
-import LatticeProb.Walk.SRWGreenGrad
-import LatticeProb.Walk.GreenPointwise
+import LatticeProb.Walk.SimpleRandomWalkKernels.GRGrad
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenGrad
+import LatticeProb.Walk.GreenAndPotential.GreenPointwise
 
 /-!
 # The one-step bound for the potential kernel

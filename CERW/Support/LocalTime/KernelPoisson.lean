@@ -1,6 +1,6 @@
-import LatticeProb.Walk.SimpleTransfer
-import LatticeProb.Walk.ExteriorDirichlet
-import LatticeProb.Walk.SRWSup
+import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
+import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
 
 /-!
 # The Poisson equation for the lattice potential kernel

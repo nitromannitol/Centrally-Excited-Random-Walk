@@ -3,7 +3,7 @@ import CERW.Support.LocalTime.KernelPoisson
 import CERW.Support.LocalTime.GradientBound
 import CERW.Support.LocalTime.GradientAsymp
 import CERW.Support.Coarse.LevelSets
-import LatticeProb.Walk.SRWPos
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRWPos
 
 /-!
 # From the kernel asymptotics to the kernel facts
