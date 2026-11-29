@@ -222,7 +222,7 @@ are 13 Lean files with 1,647 lines.
 
 ## Building
 
-Install [elan](https://github.com/leanprover/elan); the toolchain, Lean `v4.32.0`, is pinned in
+Install [elan](https://github.com/leanprover/elan); the toolchain, Lean `v4.35.0-rc2`, is pinned in
 [`lean-toolchain`](lean-toolchain). From a clone:
 
 ```bash
@@ -235,9 +235,9 @@ lake build CERWAudit   # the comparator challenges and solutions
 [`lake-manifest.json`](lake-manifest.json):
 
 - mathlib: `https://github.com/leanprover-community/mathlib4` at
-  `81a5d257c8e410db227a6665ed08f64fea08e997`.
+  `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `424de9b04279b9aa58364ab227b44c8007e0b5ba`.
+  `4813e841be22ce80bb1ad2d24ba606a63eb98b8a`.
 
 The checks run by the continuous integration need Python 3.10 or later:
 
