@@ -72,7 +72,7 @@ private lemma outerWL_eq_height_three {d : ℕ} (h2 : ¬ d = 2) (n : ℕ) :
           ((d : ℝ) / (2 * (d : ℝ) - 1))) ^ ((1 : ℝ) / (d : ℝ)) *
         Real.log ((n : ℝ) + 2) := by
   dsimp only [outerWL, outerN, outerL, outerQ, outerRate]
-  rw [if_neg h2]
+  rw [ite_eq_right h2]
 
 /-- The outer height `W L = N Q^{1/d} L` tends to infinity. -/
 private lemma tendsto_outerWL_atTop (hd : 2 ≤ d) : Tendsto (outerWL d) atTop atTop := by
@@ -212,8 +212,8 @@ theorem exists_maxRadius_le_outer (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {Cv C
   have hlam : 0 ≤ lam := by
     rw [hlamdef]
     by_cases h2 : d = 2
-    · rw [if_pos h2]; positivity
-    · rw [if_neg h2]; exact hL
+    · rw [ite_eq_left h2]; positivity
+    · rw [ite_eq_right h2]; exact hL
   by_contra hcon
   rw [not_le] at hcon
   have hβ : 0 ≤ b + 2 * K₁ * W * L := by linarith only [hb_nonneg, hKWnonneg]

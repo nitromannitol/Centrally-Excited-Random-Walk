@@ -50,7 +50,7 @@ theorem normMaxRadius_le_of_distance_crossing {d : ℕ}
     rintro _ ⟨v, -, rfl⟩
     exact (CERW.Generic.Norm.map_zero_nonneg_neg hΨ).2.1 v
   have hne : ({v : EuclideanSpace ℝ (Fin d) | Ψ v ≤ r}).Nonempty :=
-    ⟨0, by simpa only [Set.mem_setOf_eq,(CERW.Generic.Norm.map_zero_nonneg_neg hΨ).1] using hr⟩
+    ⟨0, by simpa only [Set.mem_ofPred_eq,(CERW.Generic.Norm.map_zero_nonneg_neg hΨ).1] using hr⟩
   have hext := exteriorLocalTime_le_cone_error hB hprofile
   have hsites : ∀ j ≤ n,
       Ψ (toSpace (X j)) ≤ r + normMax Ψ * C * (1 + B) * Real.log n := by

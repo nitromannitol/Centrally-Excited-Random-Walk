@@ -98,7 +98,7 @@ lemma mp_differentiableOn_field {E : Set (EuclideanSpace ℝ (Fin 2))}
     DifferentiableOn ℂ (mp_field E) (Metric.ball 0 b) := by
   intro z₀ hz₀
   rw [mem_ball_zero_iff] at hz₀
-  haveI : IsFiniteMeasure (volume.restrict E) :=
+  have : IsFiniteMeasure (volume.restrict E) :=
     isFiniteMeasure_restrict.2 hEb.measure_lt_top.ne
   set δ : ℝ := (b - ‖z₀‖) / 2 with hδ
   have hδ0 : 0 < δ := by rw [hδ]; linarith

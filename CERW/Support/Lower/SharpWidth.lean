@@ -518,7 +518,7 @@ private lemma sum_stepProb_coord_sq {d : ℕ} (ε : ℝ) (x : ℕ → Site d) (t
   · rw [stepProb_unit_add_neg]
     simp
   · intro i _ hik
-    rw [if_neg hik, mul_zero]
+    rw [ite_eq_right hik, mul_zero]
   · intro hk
     exact (hk (Finset.mem_univ k)).elim
 
@@ -1598,7 +1598,7 @@ private theorem width_lil (hshape : limit_shape.{u}) :
   set A := departureRange (fun j => X j ω) n with hA
   have hrn0 := planarRadius_nonneg hε0 n
   have hAball : ∀ x ∈ A, euclidNorm x ≤ (1 + s) * planarRadius ε n := fun x hx =>
-    (Set.mem_setOf_eq.mp (hsubn (Finset.mem_coe.mpr hx))).le
+    (Set.mem_ofPred_eq.mp (hsubn (Finset.mem_coe.mpr hx))).le
   have hcard : (A.card : ℝ) ≤ (2 * ((1 + s) * planarRadius ε n) + 1) ^ 2 := by
     have hsubset : A ⊆ LatticeProb.ballFinset 2 ((1 + s) * planarRadius ε n) := fun x hx =>
       LatticeProb.mem_ballFinset_iff.mpr (hAball x hx)

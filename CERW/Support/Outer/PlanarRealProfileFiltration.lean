@@ -86,7 +86,7 @@ theorem planarRealDisplays_eq_preimage {Ω : Type*} (X : ℕ → Ω → Site d) 
     {ω | PlanarRealDisplays d ε C (fun j => X j ω) n} =
       pastPath X n ⁻¹' {p | PlanarRealDisplays d ε C (extendPath p) n} := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage]
   exact planarRealDisplays_congr fun j hj => (extendPath_pastPath X hj ω).symm
 
 /-- The event of the real-point profile is the preimage of a set of finite paths. -/
@@ -94,7 +94,7 @@ theorem planarRealProfile_eq_preimage {Ω : Type*} (X : ℕ → Ω → Site d) (
     {ω | PlanarRealProfile d ε C (fun j => X j ω) n} =
       pastPath X n ⁻¹' {p | PlanarRealProfile d ε C (extendPath p) n} := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage]
   exact planarRealProfile_congr fun j hj => (extendPath_pastPath X hj ω).symm
 
 /-- **Finite-prefix measurability of the bundle.** The event that the bundle of the real-point
@@ -145,7 +145,7 @@ theorem mem_E7_legalCarrier_iff {Ω : Type*} {X : ℕ → Ω → Site d} (hd : 1
     (ξ : Site d → EuclideanSpace ℝ (Fin d)) (K : EventConstants) (n : ℕ) :
     ω ∈ E7 Ψ ε ξ K (legalCarrier hd X) n ↔ ω ∈ E7 Ψ ε ξ K X n := by
   have hp : (fun j => legalCarrier hd X j ω) = fun j => X j ω := funext h
-  simp only [E7, Set.mem_setOf_eq, hp]
+  simp only [E7, Set.mem_ofPred_eq, hp]
 
 /-- **The legal carrier of a centrally excited random walk is a centrally excited random walk.**
 This is the transport of the law along the almost-sure equality (`isDriftCERW_legalCarrier`, which
@@ -354,7 +354,7 @@ theorem exists_realization_planar_real_carrier :
   obtain ⟨K, C, hC, hall⟩ := planar_real_displays_ae_carrier.{0} hε hεd
   obtain ⟨hmE, hmD, -, hmDc, -, hleg, -, hev, hevc⟩ := hall μ X hX
   refine ⟨Ω, hΩ, μ, hμ, X, hX, K, C, hC, hmE, hmD, hmDc, hevc, ?_⟩
-  haveI : (ae μ).NeBot := ae_neBot.2 (IsProbabilityMeasure.ne_zero μ)
+  have : (ae μ).NeBot := ae_neBot.2 (IsProbabilityMeasure.ne_zero μ)
   obtain ⟨ω, hωL, hω, hωc⟩ := (hleg.and (hev.and hevc)).exists
   obtain ⟨n, ⟨hE, hD⟩, ⟨hEc, hDc⟩, hn3⟩ :=
     (hω.and (hωc.and (eventually_ge_atTop 3))).exists

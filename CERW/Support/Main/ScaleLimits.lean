@@ -120,7 +120,7 @@ theorem tendsto_rate_zero {d : ℕ} (hd : 2 ≤ d) :
     filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
     rw [rpow_div_rpow_eq ((1 : ℝ) / 2) 2 n hn]
     norm_num
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     have hdpos : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
     have h2d1pos : (0 : ℝ) < 2 * (d : ℝ) - 1 := by
       have : (3 : ℝ) ≤ d := by exact_mod_cast (show 3 ≤ d by omega)
@@ -150,7 +150,7 @@ theorem tendsto_rate_rpow_mul_log_zero {d : ℕ} (hd : 2 ≤ d) :
     filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
     rw [rpow_div_rpow_mul_log_eq ((1 : ℝ) / 2) 2 n hn]
     rfl
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     have hdpos : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
     have h2d1pos : (0 : ℝ) < 2 * (d : ℝ) - 1 := by
       have : (3 : ℝ) ≤ d := by exact_mod_cast (show 3 ≤ d by omega)

@@ -35,7 +35,7 @@ theorem local_mass_of_cap (hd : 1 ≤ d) {E : Set (EuclideanSpace ℝ (Fin d))}
     obtain ⟨hb1, hb2⟩ := hsub hvE
     obtain ⟨u, hu, huv⟩ : ∃ u : EuclideanSpace ℝ (Fin d), ‖u‖ = 1 ∧ ‖v - (b + w) • u‖ ≤ w := by
       by_cases hv0 : v = 0
-      · haveI : NeZero d := ⟨by omega⟩
+      · have : NeZero d := ⟨by omega⟩
         obtain ⟨u, hu⟩ := exists_norm_eq (EuclideanSpace ℝ (Fin d)) zero_le_one
         refine ⟨u, hu, ?_⟩
         rw [hv0, norm_zero] at hb1
@@ -84,7 +84,7 @@ end
 lemma gmb_volume_ball (hd : 1 ≤ d) (y : EuclideanSpace ℝ (Fin d)) {t : ℝ}
     (ht : 0 ≤ t) :
     volume (Metric.ball y t) = ENNReal.ofReal (unitBallVolume d * t ^ d) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   rw [Measure.addHaar_ball volume y ht, finrank_euclideanSpace_fin, unitBallVolume,
     ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal measure_ball_lt_top.ne,
     mul_comm]

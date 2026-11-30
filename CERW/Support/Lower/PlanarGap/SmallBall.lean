@@ -318,7 +318,7 @@ theorem compensated_le_gap_in_probability_of_fluctuation_rates
   filter_upwards [hgeoE] with n hn
   refine measure_mono fun ω hω => ?_
   by_contra hg
-  simp only [Set.mem_setOf_eq, not_not] at hg
+  simp only [Set.mem_ofPred_eq, not_not] at hg
   exact absurd hω (not_lt.mpr (hn (fun j => X j ω) hg.1 hg.2))
 
 /-- The corresponding bound using the established fluctuation rates. -/
@@ -385,7 +385,7 @@ theorem limsup_measure_norm_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure �
       Metric.isClosed_closedBall.measurableSet]
     congr 1
     ext ω
-    simp only [Set.mem_preimage, Metric.mem_closedBall, dist_zero_right, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Metric.mem_closedBall, dist_zero_right, Set.mem_ofPred_eq]
   simpa only [h2] using h1
 
 /-- The Gaussian with covariance `(1/2) I` has no atom at the origin. -/
@@ -396,7 +396,7 @@ theorem multivariateGaussian_half_singleton_zero :
   have htn : ‖t‖ = 1 := by simp [ht]
   have h := map_inner_multivariateGaussian_half t
   rw [← hν, htn] at h
-  haveI : NullSingletonClass (gaussianReal 0 (((1 : ℝ) ^ 2 / 2).toNNReal)) :=
+  have : NullSingletonClass (gaussianReal 0 (((1 : ℝ) ^ 2 / 2).toNNReal)) :=
     nullSingletonClass_gaussianReal (by simp)
   have hmeas : Measurable (fun z : E2 => inner ℝ z t) :=
     (continuous_id.inner continuous_const).measurable

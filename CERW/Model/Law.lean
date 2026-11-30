@@ -1,5 +1,5 @@
 import CERW.Model.Kernel
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
 /-!
 # Centrally excited random walk

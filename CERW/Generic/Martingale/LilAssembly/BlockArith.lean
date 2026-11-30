@@ -202,7 +202,9 @@ theorem ba_point (δ θ ε ρ₀ ε₀ A₀ y Y J J' w ρ a b : ℝ)
   have hs : 0 < 1 - δ / 2 := by linarith
   have hc0 : 0 < (1 - δ / 2) * Real.sqrt (1 - 1 / θ) := mul_pos hs (Real.sqrt_pos.2 hq)
   have hc1 : (1 - δ / 2) * Real.sqrt (1 - 1 / θ) ≤ 1 :=
-    mul_le_one₀ (by linarith) (Real.sqrt_nonneg _) (Real.sqrt_le_one.2 hq')
+    calc (1 - δ / 2) * Real.sqrt (1 - 1 / θ) ≤ 1 * 1 :=
+          mul_le_mul (by linarith) (Real.sqrt_le_one.2 hq') (Real.sqrt_nonneg _) zero_le_one
+      _ = 1 := one_mul 1
   have hJ1 : 1 ≤ J := by rw [hJ]; exact le_max_left _ _
   have hJ'1 : 1 ≤ J' := by rw [hJ']; exact le_max_left _ _
   have hJb : J ≤ 1 + 2 * ε ^ 2 * Y / Real.log (Real.log Y) := by
@@ -334,7 +336,7 @@ theorem ba_core (δ θ ε ρ₀ ε₀ A₀ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1
     · split_ifs
       · exact (Real.exp_pos _).le
       · exact le_rfl
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       have h := (hpt k hk).2.2.2.2.2.2.2
       have hl : Real.log (x (k + 1)) = ((k + 1 : ℕ) : ℝ) * Real.log θ := Real.log_pow θ (k + 1)
       rwa [hl] at h

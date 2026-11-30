@@ -396,7 +396,6 @@ private lemma exists_radius_bound (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (h�
   refine le_trans (measure_mono_ae ?_) hdy
   filter_upwards [hae] with ω hω hE
   change _ < _ at hE
-  change _ < _
   rw [zero_add, radialBracket_zero, sub_zero, hω n, hω 0, dynkin_zero, mul_zero, sub_zero]
   refine lt_of_not_ge fun hle => ?_
   have hV0 : 0 ≤ radialBracket c Cg r X n ω :=

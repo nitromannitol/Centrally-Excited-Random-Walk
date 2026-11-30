@@ -72,7 +72,7 @@ private lemma gate_mul_self (S : ℕ → Ω → ℝ) (L : ℝ) (t : ℕ) (ω : �
 /-- The gate is `1` when the bracket at the next time is at most `L`. -/
 private lemma gate_eq_one {S : ℕ → Ω → ℝ} {L : ℝ} {t : ℕ} {ω : Ω}
     (h : CERW.predBracket μ ℱ S S (t + 1) ω ≤ L) : gate μ ℱ S L t ω = 1 := by
-  unfold gate; rw [if_pos h]
+  unfold gate; rw [ite_eq_left h]
 
 /-- The bracket at time `t + 1` is `ℱ t`-measurable. -/
 private lemma stronglyMeasurable_predBracket_succ (S T : ℕ → Ω → ℝ) (t : ℕ) :
@@ -116,7 +116,7 @@ private lemma sum_gate_mul_incCov_le (S : ℕ → Ω → ℝ) {L : ℝ} (hL : 0 
         _ = CERW.predBracket μ ℱ S S (k + 1) ω := by
             rw [predBracket_apply, Finset.sum_range_succ]
         _ ≤ L := hk
-    · have h0 : gate μ ℱ S L k ω = 0 := by unfold gate; rw [if_neg hk]
+    · have h0 : gate μ ℱ S L k ω = 0 := by unfold gate; rw [ite_eq_right hk]
       rw [h0, zero_mul, add_zero]
       exact ih'
 
@@ -435,11 +435,11 @@ private lemma measureReal_sum_le_half [IsProbabilityMeasure μ] {m : ℕ} (hm : 
             refine Finset.sum_le_sum fun j _ => ?_
             by_cases hji : j = i
             · subst hji
-              simp only [if_true]
+              simp only [ite_true]
               have : (fun ω => Z j ω * Z j ω) = fun ω => Z j ω ^ 2 := funext fun ω => (sq _).symm
               rw [this]
               linarith [hD j]
-            · simp only [hji, if_false, add_zero]
+            · simp only [hji, ite_false, add_zero]
               exact hcross i j (Ne.symm hji)
         _ = m * (1 + X) + D := by
             rw [Finset.sum_add_distrib]
@@ -820,7 +820,7 @@ theorem exp_deviation :
       hβ hβ1 hβb
     have hset : {ω | c * β ≤ (-(S i)) n ω} = {ω | S i n ω ≤ -(c * β)} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Pi.neg_apply]
+      simp only [Set.mem_ofPred_eq, Pi.neg_apply]
       exact le_neg
     rw [hset] at this
     linarith

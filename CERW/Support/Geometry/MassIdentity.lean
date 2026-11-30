@@ -40,9 +40,9 @@ private lemma integral_Ioo_exchange (hd : 2 ≤ d) {S : ℝ} (v : EuclideanSpace
       ‖v‖ ^ (1 - (d : ℝ)) * (Set.Iio ‖v‖).indicator (fun r : ℝ => r ^ (d - 1)) r := by
     intro r
     by_cases hr : r < ‖v‖
-    · simp only [hr, if_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
+    · simp only [hr, ite_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
       ring
-    · simp only [hr, if_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
+    · simp only [hr, ite_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
   simp_rw [hind]
   rw [integral_const_mul, integral_Ioo_indicator_pow (by omega) (norm_nonneg v) hvS]
   have hmul : ‖v‖ ^ (1 - (d : ℝ)) * ‖v‖ ^ d = ‖v‖ := by
@@ -94,7 +94,7 @@ private lemma integral_Ioo_pow_mul_tail (hd : 2 ≤ d) {D : Set (EuclideanSpace 
         (if r < ‖v‖ then r ^ (d - 1) * ‖v‖ ^ (1 - (d : ℝ)) else 0) =
           {v : EuclideanSpace ℝ (Fin d) | r < ‖v‖}.indicator
             (fun v => r ^ (d - 1) * ‖v‖ ^ (1 - (d : ℝ))) v := fun v => by
-      simp only [Set.indicator_apply, Set.mem_setOf_eq]
+      simp only [Set.indicator_apply, Set.mem_ofPred_eq]
     simp_rw [hind]
     rw [setIntegral_indicator hset, integral_const_mul, tail]
     ring

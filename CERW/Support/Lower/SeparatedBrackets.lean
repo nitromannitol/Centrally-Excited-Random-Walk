@@ -154,7 +154,7 @@ private theorem kernel_asymp_two :
     (LatticeProb.External.potentialKernelAsymptotics_holds 2).1 rfl
   have hb : latticeKernel 2 = b := by
     funext x
-    simp only [latticeKernel, if_true]
+    simp only [latticeKernel, ite_true]
     exact (hlim x).limUnder_eq
   exact ⟨κ, C, R, hR, by rw [hb]; exact hasymp⟩
 
@@ -556,7 +556,7 @@ private theorem green_decay (hd : 3 ≤ d) :
   have hne : d ≠ 2 := by omega
   have hb : ∀ x : Site d, |latticeKernel d x| = srwGreenInf d x := by
     intro x
-    simp only [latticeKernel, if_neg hne]
+    simp only [latticeKernel, ite_eq_right hne]
     rw [abs_neg, abs_of_nonneg (srwGreenInf_nonneg x)]
   set c : ℝ := 2 / (((d : ℝ) - 2) *
     (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal) with hc
@@ -636,7 +636,7 @@ private theorem green_decay (hd : 3 ≤ d) :
 private theorem latticeKernel_high (hd : 3 ≤ d) (x : Site d) :
     latticeKernel d x = -srwGreenInf d x := by
   simp only [latticeKernel]
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- For `d ≥ 3` a translate of the kernel decays like `(1 + |x|)^{2-d}`, with one-step
 differences `O((1 + |x|)^{1-d})`. -/
@@ -705,7 +705,7 @@ private theorem high_tsum (hd : 3 ≤ d) (y y' : Site d) :
   · subst h
     simp
     ring
-  · rw [Finset.sum_pair h, if_neg h]
+  · rw [Finset.sum_pair h, ite_eq_right h]
     simp [h, Ne.symm h]
     ring
 
@@ -715,7 +715,7 @@ private theorem high_V (hd : 3 ≤ d) (y : Site d) (S : Finset (Site d)) :
     ∑ x ∈ S, gammaBr (fun z => latticeKernel d (z - y)) (fun z => latticeKernel d (z - y)) x ≤
       2 * srwGreenInf d 0 - 1 := by
   obtain ⟨hs, hv⟩ := high_tsum hd y y
-  rw [if_pos rfl] at hv
+  rw [ite_eq_left rfl] at hv
   rw [← hv]
   exact hs.sum_le_tsum S fun x _ => gammaBr_self_nonneg (by omega) _ x
 
@@ -902,7 +902,7 @@ private theorem pl_norm_smul_unit (i : Fin d) (s : ℤ) :
     · simp [unit, hj]
   rw [euclidNorm]
   simp only [h]
-  rw [Finset.sum_ite_eq' Finset.univ i, if_pos (Finset.mem_univ i), Real.sqrt_sq_eq_abs]
+  rw [Finset.sum_ite_eq' Finset.univ i, ite_eq_left (Finset.mem_univ i), Real.sqrt_sq_eq_abs]
 
 /-- The squared Euclidean norm of a planar site. -/
 private theorem pl_sq_norm (v : Site 2) :
@@ -916,7 +916,7 @@ private theorem pl_walkOp_sub (F G : Site d → ℝ) (x : Site d) :
 
 /-- The kernel vanishes at the origin. -/
 private theorem pl_kernel_zero : latticeKernel 2 0 = 0 := by
-  simp only [latticeKernel, if_true, sub_self]
+  simp only [latticeKernel, ite_true, sub_self]
   exact (tendsto_const_nhds (x := (0 : ℝ))).limUnder_eq
 
 /-- The Laplacian of the planar dipole is `1_{y + k e₁} - 1_{y}`. -/
@@ -1016,7 +1016,7 @@ private theorem pl_sum_dirac (a y : Site 2) (T : Finset (Site 2)) (ha : a ∈ T)
     (h : Site 2 → ℝ) :
     ∑ x ∈ T, h x * ((if x = a then 1 else 0) - (if x = y then 1 else 0)) = h a - h y := by
   simp only [mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', ha,
-    hy, if_true]
+    hy, ite_true]
 
 /-- A positive multiple of a coordinate vector is nonzero. -/
 private theorem pl_smul_ne_zero {k : ℕ} (hk : 1 ≤ k) : (k : ℤ) • unit (0 : Fin 2) ≠ 0 := by
@@ -1044,13 +1044,13 @@ private theorem pl_tsum_dipole (y y' : Site 2) (k : ℕ) :
     rw [pl_lap]
     have h1 : x ≠ a := fun h => hx (by simp [hT, h])
     have h2 : x ≠ y := fun h => hx (by simp [hT, h])
-    rw [if_neg (show ¬x = y + (k : ℤ) • unit (0 : Fin 2) from h1), if_neg h2, sub_self]
+    rw [ite_eq_right (show ¬x = y + (k : ℤ) • unit (0 : Fin 2) from h1), ite_eq_right h2, sub_self]
   have hTg : ∀ x ∉ T, walkOp (dipole y' k) x - dipole y' k x = 0 := by
     intro x hx
     rw [pl_lap]
     have h1 : x ≠ a' := fun h => hx (by simp [hT, h])
     have h2 : x ≠ y' := fun h => hx (by simp [hT, h])
-    rw [if_neg (show ¬x = y' + (k : ℤ) • unit (0 : Fin 2) from h1), if_neg h2, sub_self]
+    rw [ite_eq_right (show ¬x = y' + (k : ℤ) • unit (0 : Fin 2) from h1), ite_eq_right h2, sub_self]
   obtain ⟨hs, hv⟩ := tsum_gammaBr (d := 2) le_rfl (α := 1) (β := 1) le_rfl
     (by norm_num) (pl_decays y k) (pl_decays y' k) T hTf hTg
   refine ⟨hs, ?_⟩
@@ -1101,7 +1101,7 @@ private theorem planar_T_diag (k : ℕ) (hk : 1 ≤ k) (y : Site 2) :
   have hne : y + (k : ℤ) • unit (0 : Fin 2) ≠ y := fun h =>
     pl_smul_ne_zero hk (add_left_cancel (h.trans (add_zero y).symm))
   have hne' : y ≠ y + (k : ℤ) • unit (0 : Fin 2) := fun h => hne h.symm
-  simp only [dipole, if_true, hne, hne', if_false, sub_self, add_sub_cancel_left,
+  simp only [dipole, ite_true, hne, hne', ite_false, sub_self, add_sub_cancel_left,
     sub_add_cancel_left, pl_kernel_zero]
   ring
 
@@ -1388,7 +1388,7 @@ private theorem planar_T_off :
       pl_S τ k + pl_S (-τ) k := by
     simp only [dipole, pl_S, p1, p2, p3, p4, q1, q2, q3, q4]
     ring
-  rw [if_neg c1, if_neg c2, if_neg c3, if_neg c4, hval]
+  rw [ite_eq_right c1, ite_eq_right c2, ite_eq_right c3, ite_eq_right c4, hval]
   have hcast : (2 : ℝ) * (k : ℝ) ≤ |((τ : ℤ) : ℝ)| := by
     have : (2 * (k : ℤ)) ≤ |τ| := hss
     exact_mod_cast this
@@ -2049,7 +2049,7 @@ private theorem abs_step_cov_sub_le (hd : 1 ≤ d) {ε : ℝ} (hε0 : 0 ≤ ε) 
       (fun e => g (Y t + e) - g (Y t)) (fun e _ => stepProb_nonneg hε0 hε1 Y t e)
       (sum_stepProb hd ε Y t) hpu hA0 hB0 hA hB
   by_cases hfresh : Y t ≠ 0 ∧ Y t ∉ (Finset.range t).image Y
-  · rw [if_pos hfresh]
+  · rw [ite_eq_left hfresh]
     have hA : ∀ e ∈ unitSteps d, |f (Y t + e) - f (Y t)| ≤ Real.sqrt (incSq f (Y t)) := by
       intro e he
       refine Real.abs_le_sqrt ?_
@@ -2064,9 +2064,9 @@ private theorem abs_step_cov_sub_le (hd : 1 ≤ d) {ε : ℝ} (hε0 : 0 ≤ ε) 
     have h1 := Real.sq_sqrt (incSq_nonneg f (Y t))
     have h2 := Real.sq_sqrt (incSq_nonneg g (Y t))
     nlinarith [sq_nonneg (Real.sqrt (incSq f (Y t)) - Real.sqrt (incSq g (Y t)))]
-  · rw [if_neg hfresh]
+  · rw [ite_eq_right hfresh]
     have hp : ∀ e ∈ unitSteps d, stepProb d ε Y t e = 1 / (2 * d) := fun e he => by
-      rw [stepProb, if_neg hfresh, srwStep_of_mem he]
+      rw [stepProb, ite_eq_right hfresh, srwStep_of_mem he]
     have hmean : ∀ h : Site d → ℝ, stepMean (stepProb d ε) h Y t =
         (1 / (2 * d)) * ∑ e ∈ unitSteps d, (h (Y t + e) - h (Y t)) := by
       intro h
@@ -2470,7 +2470,7 @@ private theorem assembly_high (hd : 3 ≤ d) (i₀ : Fin d) {ε : ℝ} (hε0 : 0
   constructor
   · rintro rfl
     have hval := (high_tsum hd (((i * Yc : ℕ) : ℤ) • unit i₀) (((i * Yc : ℕ) : ℤ) • unit i₀)).2
-    rw [if_pos rfl] at hval
+    rw [ite_eq_left rfl] at hval
     rw [hval] at hpair'
     exact diag_bracket_bounds hdε hT1 hsmall1 hsmall2 hpair'
   · intro hij
@@ -2481,7 +2481,7 @@ private theorem assembly_high (hd : 3 ≤ d) (i₀ : Fin d) {ε : ℝ} (hε0 : 0
       have : (1 : ℝ) ≤ Yc := by exact_mod_cast hYc1
       linarith
     have hval := (high_tsum hd (((i * Yc : ℕ) : ℤ) • unit i₀) (((j * Yc : ℕ) : ℤ) • unit i₀)).2
-    rw [if_neg hne] at hval
+    rw [ite_eq_right hne] at hval
     rw [hval] at hpair'
     have hdist := axis_dist i₀ Yc hij
     have hdist' :
@@ -2976,7 +2976,7 @@ private theorem brackets_core {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (hε0 : 0 < ε
     have hr1 : 1 ≤ r n := by rw [hrt8]; exact one_le_pow₀ ht1
     have hsq : Real.sqrt (r n) = t ^ 4 := sqrt_eq_rpow_eighth hr0
     have hσ : σ n ^ 2 = t ^ 8 * Real.log (t ^ 8) := by
-      simp only [σ, if_true]
+      simp only [σ, ite_true]
       rw [Real.sq_sqrt (mul_nonneg hr0.le (Real.log_nonneg hr1)), hrt8]
     have hY : t ^ 2 = r n ^ ((1 : ℝ) / 4) := rpow_eighth_sq hr0
     have hY1 : t ^ 2 ≤ ((⌈r n ^ ((1 : ℝ) / 4)⌉₊ : ℕ) : ℝ) := by
@@ -3037,7 +3037,7 @@ private theorem brackets_core {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (hε0 : 0 < ε
     have ht1 : 1 ≤ t := le_trans ht₀ ht
     have hsq : Real.sqrt (r n) = t ^ 4 := sqrt_eq_rpow_eighth hr0
     have hσ : σ n ^ 2 = t ^ 8 := by
-      simp only [σ, if_neg h2]
+      simp only [σ, ite_eq_right h2]
       rw [Real.sq_sqrt hr0.le, hrt8]
     have hY : t ^ 2 = r n ^ ((1 : ℝ) / 4) := rpow_eighth_sq hr0
     have hY1 : t ^ 2 ≤ ((⌈r n ^ ((1 : ℝ) / 4)⌉₊ : ℕ) : ℝ) := by
@@ -3065,7 +3065,7 @@ private theorem brackets_core {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (hε0 : 0 < ε
         (z - ((i * ⌈r n ^ ((1 : ℝ) / 4)⌉₊ : ℕ) : ℤ) • unit (⟨0, by omega⟩ : Fin d)) := by
       intro i
       funext z
-      simp only [f, y, e₁, g, if_neg h2]
+      simp only [f, y, e₁, g, ite_eq_right h2]
     have hB : B = dynkinBracket (stepProb d ε)
         (fun z => latticeKernel d
           (z - ((i * ⌈r n ^ ((1 : ℝ) / 4)⌉₊ : ℕ) : ℤ) • unit (⟨0, by omega⟩ : Fin d)))

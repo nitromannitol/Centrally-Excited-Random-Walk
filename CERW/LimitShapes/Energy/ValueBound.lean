@@ -49,7 +49,7 @@ theorem exists_centered_kernel_value_bound {d : ℕ} (hd : 2 ≤ d)
           mul_le_mul_of_nonneg_left hlogs (abs_nonneg _)
         _ = 3 * |Cb| * Real.log n := by ring
     have hs := hshift n (by omega)
-    simp only [if_true]
+    simp only [ite_true]
     calc |latticeKernel 2 x - CERW.LimitShapes.kernelShift 2 Ψ ε n|
         ≤ |latticeKernel 2 x| + |CERW.LimitShapes.kernelShift 2 Ψ ε n| := abs_sub _ _
       _ ≤ (3 * |Cb| + C + 1) * Real.log n := by nlinarith
@@ -60,7 +60,7 @@ theorem exists_centered_kernel_value_bound {d : ℕ} (hd : 2 ≤ d)
     have hp : (1 + euclidNorm x) ^ (2 - (d : ℝ)) ≤ 1 :=
       Real.rpow_le_one_of_one_le_of_nonpos (by linarith [euclidNorm_nonneg x])
         (by linarith)
-    rw [CERW.LimitShapes.kernelShift, if_neg hd2, sub_zero, if_neg hd2, mul_one]
+    rw [CERW.LimitShapes.kernelShift, ite_eq_right hd2, sub_zero, ite_eq_right hd2, mul_one]
     exact (hb x).trans ((mul_le_mul_of_nonneg_left hp hB.le).trans (by linarith))
 
 end CERW.LimitShapes.Energy

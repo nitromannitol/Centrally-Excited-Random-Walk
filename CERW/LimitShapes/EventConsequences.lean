@@ -23,7 +23,7 @@ theorem stoppedQuadratic_eq {d : ℕ} (ε : ℝ) (ξ : Site d → EuclideanSpace
     stoppedQuadratic ε ξ R X n = quadraticMartingale d ε ξ X n := by
   unfold stoppedQuadratic quadraticMartingale
   refine Finset.sum_congr rfl fun j hj => ?_
-  exact if_pos (fun k hk => h k (lt_of_le_of_lt hk (Finset.mem_range.mp hj)))
+  exact ite_eq_left (fun k hk => h k (lt_of_le_of_lt hk (Finset.mem_range.mp hj)))
 
 /-- The radius scale is positive at every positive time. -/
 theorem scale_pos {d : ℕ} (hd : 1 ≤ d) {Ψ : EuclideanSpace ℝ (Fin d) → ℝ}

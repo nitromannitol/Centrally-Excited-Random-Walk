@@ -158,7 +158,7 @@ theorem setOf_eq_preimage_pastPath {n : ℕ} {S : (ℕ → Site d) → Prop} (hS
     (X : ℕ → Ω → Site d) :
     {ω | S (fun j => X j ω)} = pastPath X n ⁻¹' {p | S (extendPath p)} := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage]
   exact hS _ _ fun j hj => (extendPath_pastPath X hj ω).symm
 
 /-- The same set is the countable union, over the finite paths with the property, of the
@@ -169,7 +169,7 @@ theorem setOf_eq_iUnion_cylinders {n : ℕ} {S : (ℕ → Site d) → Prop} (hS 
       ⋃ p ∈ {p : (i : Finset.Iic n) → Site d | S (extendPath p)},
         {ω | ∀ j ≤ n, X j ω = extendPath p j} := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
   constructor
   · intro h
     exact ⟨pastPath X n ω, (hS _ _ fun j hj => (extendPath_pastPath X hj ω).symm).mp h,
@@ -198,7 +198,7 @@ theorem setOf_pathTyping_ae_eq [MeasurableSpace Ω] {μ : Measure Ω} {ε : ℝ}
     {ξ : Site d → EuclideanSpace ℝ (Fin d)} {X : ℕ → Ω → Site d} (hX : IsDriftCERW μ ε ξ X)
     (S : (ℕ → Site d) → Prop) :
     {ω | PathTyping d (fun j => X j ω) ∧ S (fun j => X j ω)} =ᵐ[μ] {ω | S (fun j => X j ω)} := by
-  rw [Filter.eventuallyEq_set]
+  rw [Filter.eventuallyEqSet_iff]
   filter_upwards [ae_legal_of_isDriftCERW hX] with ω hω
   exact ⟨fun h => h.2, fun h => ⟨hω, h⟩⟩
 

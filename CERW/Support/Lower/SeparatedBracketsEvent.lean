@@ -205,14 +205,14 @@ private theorem pathFacts_of_estimates7 (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
         (lg := Real.log (n : ℝ)) (lg2 := Real.log ((n : ℝ) + 2))
         (S := Real.sqrt (maxLocalTime Y n) * Real.log (n : ℝ))
         (S2 := Real.sqrt (maxLocalTime Y n) * Real.log ((n : ℝ) + 2)) hC1 hC1' hL0 hLL
-        (by rw [if_pos h2] at hS0; exact hS0)
+        (by rw [ite_eq_left h2] at hS0; exact hS0)
         (mul_le_mul_of_nonneg_left hLL (Real.sqrt_nonneg _))
       exact this
     · have := glob_arith (c := K.C_loc) (C := Cl + (C_pt * (1 + ε) + Cm) + Cv + 1)
         (lg := Real.log (n : ℝ)) (lg2 := Real.log ((n : ℝ) + 2))
         (S := Real.sqrt (maxLocalTime Y n * Real.log (n : ℝ)))
         (S2 := Real.sqrt (maxLocalTime Y n * Real.log ((n : ℝ) + 2))) hC1 hC1' hL0 hLL
-        (by rw [if_neg h2] at hS0; exact hS0)
+        (by rw [ite_eq_right h2] at hS0; exact hS0)
         (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left hLL (Nat.cast_nonneg _)))
       exact this
   · -- the pointwise bound at lattice sites, with the local martingale bound
@@ -350,10 +350,10 @@ private theorem outer_bound (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) (hεd : ε 
   by_cases h2 : d = 2
   · obtain ⟨C, hC, n₀, h⟩ := outer_core_planar h2 CERW.Support.Outer.near_far_holds hε hεd
       C₀ C₁ Cin Ccr hCin hCcr
-    exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [if_pos h2]; exact h Y n hn h1 h3 h4⟩
+    exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [ite_eq_left h2]; exact h Y n hn h1 h3 h4⟩
   · obtain ⟨C, hC, n₀, h⟩ := outer_core_high (by omega) (newton_conv (by omega))
       CERW.Support.Outer.near_far_holds hε hεd C₀ C₁ Cin Ccr hCin hCcr
-    exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [if_neg h2]; exact h Y n hn h1 h3 h4⟩
+    exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [ite_eq_right h2]; exact h Y n hn h1 h3 h4⟩
 
 /-- **The local times.** The deterministic profile estimate: for `d ≥ 2` and `ε > 0`, a path that
 has the path facts, the inner radius estimate and the outer radius bound with constant `C_out` has,
@@ -372,12 +372,12 @@ private theorem local_profile (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) (hεd : �
   · obtain ⟨C, hC, n₀, h⟩ := local_core_planar h2 CERW.Support.Outer.near_far_holds hε hεd
       C₀ C₁ Cin Co hC₀ hC₁ hCin
     exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 x => by
-      rw [if_pos h2]
-      exact h Y n hn h1 h3 (by rw [if_pos h2] at h4; exact h4) x⟩
+      rw [ite_eq_left h2]
+      exact h Y n hn h1 h3 (by rw [ite_eq_left h2] at h4; exact h4) x⟩
   · obtain ⟨C, hC, n₀, h⟩ := local_core_high (d := d) (by omega) hε C₀ C₁ Cin Co hC₀ hC₁ hCin
     exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 x => by
-      rw [if_neg h2]
-      exact h Y n hn h1 h3 (by rw [if_neg h2] at h4; exact h4) x⟩
+      rw [ite_eq_right h2]
+      exact h Y n hn h1 h3 (by rw [ite_eq_right h2] at h4; exact h4) x⟩
 
 /-! ## The deterministic implication -/
 

@@ -26,7 +26,7 @@ theorem exists_kernelFacts_latticeKernel {d : ℕ} (hd : 2 ≤ d) :
       (LatticeProb.External.potentialKernelAsymptotics_holds 2).1 rfl
     have hb : latticeKernel 2 = b := by
       funext x
-      simp only [latticeKernel, if_true]
+      simp only [latticeKernel, ite_true]
       exact (hlim x).limUnder_eq
     rw [hb]
     exact ⟨_, kernelFacts_two hlim hR hasymp⟩
@@ -34,7 +34,7 @@ theorem exists_kernelFacts_latticeKernel {d : ℕ} (hd : 2 ≤ d) :
     have hb : latticeKernel d = fun x => -srwGreenInf d x := by
       funext x
       simp only [latticeKernel]
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
     rw [hb]
     exact ⟨_, kernelFacts_ge_three h3 hR hasymp⟩
 

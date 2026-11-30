@@ -137,7 +137,7 @@ theorem CERW.LimitShapes.CommonEvent.exists_common_event {d : ℕ} (hd : 2 ≤ d
     intro ω hbad
     by_contra hnot
     simp only [Set.mem_union, ECo, ELoc, EQuad, ESquare, EMart, ECross,
-      Set.mem_setOf_eq, not_or, not_not,
+      Set.mem_ofPred_eq, not_or, not_not,
       Set.mem_empty_iff_false, not_false_eq_true, and_true] at hnot
     obtain ⟨⟨⟨⟨⟨hco, hloc⟩, hquad⟩, hsquare⟩, hmart⟩, hcross⟩ := hnot
     apply hbad

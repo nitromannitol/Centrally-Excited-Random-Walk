@@ -169,7 +169,7 @@ private lemma radial_drift_field {b : Site d → ℝ} {h r R Ca cΨ Λ : ℝ}
     rw [hwalk, hφx]
     have hb0 : walkOp b x - b x = 0 := by
       have := hb x
-      rwa [if_neg hx0] at this
+      rwa [ite_eq_right hx0] at this
     linarith
   have hcd : centralDiff (fun z => max (b z - h) 0) x = centralDiff b x := by
     apply PiLp.ext
@@ -410,11 +410,11 @@ private theorem radial_source_field {b : Site d → ℝ} {h r R Ca Cg ε cΨ Λ 
         change (if r + 3 < euclidNorm (x j) ∧ x j ≠ 0 ∧
             x j ∉ (range j).image x then
             ε * (cΨ * (unitBallVolume d)⁻¹) * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) = 0
-        rw [if_neg (fun hh => hlt3 hh.1)]
+        rw [ite_eq_right (fun hh => hlt3 hh.1)]
       have hsh : sh j = 0 := by
         change (if r - 2 < euclidNorm (x j) ∧ euclidNorm (x j) ≤ r + 3 then
           (1 : ℝ) else 0) = 0
-        rw [if_neg (fun hh => (not_lt_of_ge hA) hh.1)]
+        rw [ite_eq_right (fun hh => (not_lt_of_ge hA) hh.1)]
       rw [hc0, hsh, hT, hS]
       simp
     · rw [not_le] at hA
@@ -435,11 +435,11 @@ private theorem radial_source_field {b : Site d → ℝ} {h r R Ca Cg ε cΨ Λ 
                   x j ∉ (range j).image x then
                   ε * (cΨ * (unitBallVolume d)⁻¹) * euclidNorm (x j) ^ (1 - (d : ℝ))
                     else 0) = _
-              rw [if_pos ⟨hC, hcond⟩]
+              rw [ite_eq_left ⟨hC, hcond⟩]
             have hS : S j = ε * inner ℝ (ξ (x j)) (centralDiff φ (x j)) := by
               change (if x j ≠ 0 ∧ x j ∉ (range j).image x then
                   ε * inner ℝ (ξ (x j)) (centralDiff φ (x j)) else 0) = _
-              rw [if_pos hcond]
+              rw [ite_eq_left hcond]
             rw [hc, hS]
             calc ε * (cΨ * (unitBallVolume d)⁻¹) * euclidNorm (x j) ^ (1 - (d : ℝ))
                 = ε * (cΨ * (unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ))) := by
@@ -451,16 +451,16 @@ private theorem radial_source_field {b : Site d → ℝ} {h r R Ca Cg ε cΨ Λ 
                   x j ∉ (range j).image x then
                   ε * (cΨ * (unitBallVolume d)⁻¹) * euclidNorm (x j) ^ (1 - (d : ℝ))
                     else 0) = 0
-              rw [if_neg (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
+              rw [ite_eq_right (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
             have hS : S j = 0 := by
               change (if x j ≠ 0 ∧ x j ∉ (range j).image x then
                   ε * inner ℝ (ξ (x j)) (centralDiff φ (x j)) else 0) = 0
-              rw [if_neg hcond]
+              rw [ite_eq_right hcond]
             rw [hc, hS]
         have hsh : sh j = 0 := by
           change (if r - 2 < euclidNorm (x j) ∧ euclidNorm (x j) ≤ r + 3 then
             (1 : ℝ) else 0) = 0
-          rw [if_neg (fun hh => not_lt_of_ge hh.2 hC)]
+          rw [ite_eq_right (fun hh => not_lt_of_ge hh.2 hC)]
         rw [hsh, hT]
         simp only [mul_zero, sub_zero]
         exact hS_ge
@@ -498,11 +498,11 @@ private theorem radial_source_field {b : Site d → ℝ} {h r R Ca Cg ε cΨ Λ 
           change (if r + 3 < euclidNorm (x j) ∧ x j ≠ 0 ∧
               x j ∉ (range j).image x then
               ε * (cΨ * (unitBallVolume d)⁻¹) * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) = 0
-          rw [if_neg (fun hh => not_lt_of_ge hC hh.1)]
+          rw [ite_eq_right (fun hh => not_lt_of_ge hC hh.1)]
         have hsh1 : sh j = 1 := by
           change (if r - 2 < euclidNorm (x j) ∧ euclidNorm (x j) ≤ r + 3 then
             (1 : ℝ) else 0) = 1
-          rw [if_pos ⟨hA, hC⟩]
+          rw [ite_eq_left ⟨hA, hC⟩]
         rw [hc0, hsh1, mul_one, zero_sub]
         have : T j - S j ≤ K := (le_abs_self _).trans hbound
         linarith
@@ -548,20 +548,20 @@ private theorem radial_source_field {b : Site d → ℝ} {h r R Ca Cg ε cΨ Λ 
           ε * (cΨ * (unitBallVolume d)⁻¹) * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) =
         (if x j ≠ 0 ∧ x j ∉ (range j).image x then g (x j) else 0)
       by_cases hcond : x j ≠ 0 ∧ x j ∉ (range j).image x
-      · rw [if_pos hcond]
+      · rw [ite_eq_left hcond]
         simp only [g]
         by_cases hlt : r + 3 < euclidNorm (x j)
-        · rw [if_pos hlt, if_pos ⟨hlt, hcond⟩]
-        · rw [if_neg hlt, if_neg (fun hh => hlt hh.1)]
-      · rw [if_neg hcond, if_neg (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
+        · rw [ite_eq_left hlt, ite_eq_left ⟨hlt, hcond⟩]
+        · rw [ite_eq_right hlt, ite_eq_right (fun hh => hlt hh.1)]
+      · rw [ite_eq_right hcond, ite_eq_right (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
     rw [h1, sum_fresh_ne_zero_eq_sum_departureRange x n g,
       Finset.mul_sum, Finset.sum_filter]
     apply Finset.sum_congr rfl
     intro z _
     by_cases hz : z = 0
     · subst z
-      rw [if_neg (by simp), if_neg (by rw [euclidNorm_zero]; linarith)]
-    · rw [if_pos hz]
+      rw [ite_eq_right (by simp), ite_eq_right (by rw [euclidNorm_zero]; linarith)]
+    · rw [ite_eq_left hz]
   have hterm_sum : ∑ j ∈ range n, (c j - K * sh j) ≤ ∑ j ∈ range n, (S j - T j) :=
     Finset.sum_le_sum fun j _ => hterm j
   have hcsh : ∑ j ∈ range n, (c j - K * sh j) =
@@ -1158,7 +1158,7 @@ private lemma shell_visits_le {d : ℕ} (x : ℕ → Site d) (n r : ℕ) :
     have hl : (localTime x n z : ℝ) ≤ (shellMax x n r : ℝ) :=
       Nat.cast_le.mpr (localTime_le_shellMax x n r hz)
     simpa [hc, hz] using hl
-  · simp only [hc, if_false, mul_zero]
+  · simp only [hc, ite_false, mul_zero]
     exact mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
 /-- The ratio bound `a^{1-d} c^{d-1} ≤ 3^{d-1}` for `0 < a` and `0 ≤ c ≤ 3a`. -/
@@ -1394,7 +1394,7 @@ theorem norm_radial_test_holds : norm_radial_test.{u} := by
   rw [Set.mem_union, not_or] at hcon
   obtain ⟨hA', hN'⟩ := hcon
   have h0 : X 0 ω = 0 := by simpa using hN'
-  simp only [Set.mem_setOf_eq, not_exists, not_and, not_lt] at hA'
+  simp only [Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hA'
   intro r hr₀r hrn
   have hthr := hρ₀ (r : ℝ) hr₀r
   exact radial_pathwise_field hd r hε hcΨ hEuler hnorm hbd1 hthr.2.2.2.2

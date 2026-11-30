@@ -106,7 +106,7 @@ theorem compl_cellSet_nonempty (hd : 1 ≤ d) (x : ℕ → Site d) (n : ℕ) :
   have hbdd : Bornology.IsBounded (Set.univ : Set (EuclideanSpace ℝ (Fin d))) := by
     rw [← h]
     exact isBounded_cellSet hd x n
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   exact NormedSpace.unbounded_univ ℝ _ hbdd
 
 /-- **The inner threshold is the infimum.** `normInnerRadius Ψ x n` is the greatest lower bound of

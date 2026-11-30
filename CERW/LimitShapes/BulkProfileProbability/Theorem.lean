@@ -86,7 +86,7 @@ theorem bulk_profile_from_common_event : CERW.Support.Statements.bulk_profile.{u
     · have hlegal := CERW.Support.Norm.Section5Localization.ae_legal_of_isDriftCERW
         ((CERW.Support.Drift.isCERW_iff_isDriftCERW μ ε X).mp hX)
       have hnull : μ {ω | ¬ CERW.Support.Norm.ContactEvent.PathTyping d (X · ω)} = 0 :=
-        measure_eq_zero_iff_ae_notMem.mpr (by simpa only [Set.mem_setOf_eq, not_not,
+        measure_eq_zero_iff_ae_notMem.mpr (by simpa only [Set.mem_ofPred_eq, not_not,
           CERW.Support.Norm.Section5Localization.legalSet,
           CERW.Support.Norm.ContactEvent.PathTyping] using hlegal)
       have hu := measure_not_le_add μ

@@ -120,10 +120,10 @@ private theorem rate_inner_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
       if d = 2 then r ^ ((3 : ℝ) / 4) * ℓ ^ ((1 : ℝ) / 4) else (r * ℓ) ^ ((1 : ℝ) / 2) := by
   have hq : 0 ≤ ℓ / r := div_nonneg hℓ.le hr.le
   by_cases h2 : d = 2
-  · simp only [rateQ, if_pos h2]
+  · simp only [rateQ, ite_eq_left h2]
     rw [RateScales.sqrt_rpow_eq hq, RateScales.mul_div_rpow_eq hr hℓ]
     norm_num
-  · simp only [rateQ, if_neg h2]
+  · simp only [rateQ, ite_eq_right h2]
     rw [RateScales.mul_div_rpow_eq hr hℓ, Real.mul_rpow hr.le hℓ.le]
     norm_num
 
@@ -135,10 +135,10 @@ private theorem rate_local_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
   have hq : 0 ≤ ℓ / r := div_nonneg hℓ.le hr.le
   by_cases h2 : d = 2
   · have hd2 : (d : ℝ) = 2 := by exact_mod_cast h2
-    simp only [rateQ, if_pos h2]
+    simp only [rateQ, ite_eq_left h2]
     rw [RateScales.sqrt_rpow_eq hq, RateScales.mul_div_rpow_eq hr hℓ, hd2]
     norm_num
-  · simp only [rateQ, if_neg h2]
+  · simp only [rateQ, ite_eq_right h2]
     rw [RateScales.mul_div_rpow_eq hr hℓ, RateScales.one_sub_inv_succ]
 
 /-- `r q^{1/(d+1)} log n` is the rate of the outer radius in Proposition 5.1. -/
@@ -148,10 +148,10 @@ private theorem rate_outer_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
       else r ^ ((d : ℝ) / (d + 1)) * ℓ ^ (((d : ℝ) + 2) / (d + 1)) := by
   rw [rate_local_eq hr hℓ]
   by_cases h2 : d = 2
-  · simp only [if_pos h2]
+  · simp only [ite_eq_left h2]
     rw [mul_assoc, ← Real.rpow_add_one hℓ.ne']
     norm_num
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     rw [mul_assoc, ← Real.rpow_add_one hℓ.ne', RateScales.inv_succ_add_one]
 
 /-- The scale `r_n = ((d+1) n / X)^{1/(d+1)}` tends to infinity. -/
@@ -267,7 +267,7 @@ private lemma fluct_le {r ℓ : ℝ} (hr : 0 < r) (hℓ : 1 ≤ ℓ) (hℓ3 : �
       r * rateQ d r ℓ ^ ((1 : ℝ) / 2) := by
   have hℓ0 : 0 < ℓ := by linarith
   by_cases hd2 : d = 2
-  · rw [if_pos hd2]
+  · rw [ite_eq_left hd2]
     have hq : rateQ d r ℓ = Real.sqrt (ℓ / r) := by simp [rateQ, hd2]
     rw [hq, ← Real.sqrt_eq_rpow]
     have hsr : Real.sqrt r ^ 2 = r := Real.sq_sqrt hr.le
@@ -289,7 +289,7 @@ private lemma fluct_le {r ℓ : ℝ} (hr : 0 < r) (hℓ : 1 ≤ ℓ) (hℓ3 : �
     calc r ^ 2 * ℓ ^ 4 = (r ^ 2 * ℓ) * ℓ ^ 3 := by ring
       _ ≤ (r ^ 2 * ℓ) * r := mul_le_mul_of_nonneg_left hℓ3 (by positivity)
       _ = r ^ 3 * ℓ := by ring
-  · rw [if_neg hd2]
+  · rw [ite_eq_right hd2]
     have hq : rateQ d r ℓ = ℓ / r := by simp [rateQ, hd2]
     rw [hq, ← Real.sqrt_eq_rpow]
     apply le_of_eq
@@ -649,7 +649,7 @@ for `ρ > 0`. -/
 private theorem normSublevel_eq_smul (hΨ : IsNorm Ψ) {ρ : ℝ} (hρ : 0 < ρ) :
     {v : EuclideanSpace ℝ (Fin d) | Ψ v < ρ} = ρ • {v : EuclideanSpace ℝ (Fin d) | Ψ v < 1} := by
   ext v
-  simp only [Set.mem_setOf_eq, Set.mem_smul_set]
+  simp only [Set.mem_ofPred_eq, Set.mem_smul_set]
   constructor
   · intro hv
     refine ⟨ρ⁻¹ • v, ?_, by rw [smul_inv_smul₀ hρ.ne']⟩
@@ -787,7 +787,7 @@ private theorem integral_cone (hd : 1 ≤ d) (hΨ : IsNorm Ψ) {b S : ℝ} (hb :
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - Ψ a) 0} =
           {a | Ψ a < b - t} := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff]
+        simp only [Set.mem_ofPred_eq, lt_max_iff]
         constructor
         · rintro (h | h)
           · linarith
@@ -798,7 +798,7 @@ private theorem integral_cone (hd : 1 ≤ d) (hΨ : IsNorm Ψ) {b S : ℝ} (hb :
         max_eq_left (by linarith : 0 ≤ b - t)]
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - Ψ a) 0} = ∅ := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
+        simp only [Set.mem_ofPred_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
           not_lt]
         exact ⟨by linarith [hnn a], ht0.le⟩
       rw [hset, max_eq_right (by linarith : b - t ≤ 0), zero_pow (by omega)]
@@ -908,7 +908,7 @@ private theorem inradius_facts (hd : 1 ≤ d) (hΨ : IsNorm Ψ) {D : Set (Euclid
   have hcont : Continuous Ψ := CERW.Generic.Norm.norm_continuous hΨ
   have hnn : ∀ y, 0 ≤ Ψ y := (CERW.Generic.Norm.map_zero_nonneg_neg hΨ).2.1
   have hne : (Dᶜ).Nonempty := by
-    haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+    have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
       Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
     rw [Set.nonempty_compl]
     rintro rfl
@@ -1330,9 +1330,9 @@ private lemma integral_Ioo_exchange_weighted (hd : 2 ≤ d) (hΨ : IsNorm Ψ) {S
       (Ψ v / ‖v‖ ^ d) * (Set.Iio ‖v‖).indicator (fun r : ℝ => r ^ (d - 1)) r := by
     intro r
     by_cases hr : r < ‖v‖
-    · simp only [hr, if_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
+    · simp only [hr, ite_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
       ring
-    · simp only [hr, if_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
+    · simp only [hr, ite_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
   simp_rw [hind]
   rw [integral_const_mul, integral_Ioo_indicator_pow (by omega) (norm_nonneg v) hvS]
   have hne : ‖v‖ ^ d ≠ 0 := pow_ne_zero d hvpos.ne'
@@ -1397,7 +1397,7 @@ private lemma integral_Ioo_pow_mul_weighted (hd : 2 ≤ d) (hΨ : IsNorm Ψ)
         (if r < ‖v‖ then r ^ (d - 1) * (Ψ v / ‖v‖ ^ d) else 0) =
           {v : EuclideanSpace ℝ (Fin d) | r < ‖v‖}.indicator
             (fun v => r ^ (d - 1) * (Ψ v / ‖v‖ ^ d)) v := fun v => by
-      simp only [Set.indicator_apply, Set.mem_setOf_eq]
+      simp only [Set.indicator_apply, Set.mem_ofPred_eq]
     simp_rw [hind]
     rw [setIntegral_indicator hset, integral_const_mul, Set.inter_comm]
   simp_rw [hpt]
@@ -2420,11 +2420,11 @@ private theorem error_rates_small (hd : 2 ≤ d) {r : ℕ → ℝ} (hr : Tendsto
         else r n ^ ((d : ℝ) / (d + 1)) * Real.log n ^ ((1 : ℝ) / (d + 1))) / r n)
       atTop (𝓝 0) := by
   by_cases h2 : d = 2
-  · simp only [if_pos h2]
+  · simp only [ite_eq_left h2]
     exact ⟨tendsto_rpow_mul_rpow_log_div hr hlog (by norm_num) _,
       tendsto_rpow_mul_rpow_log_div hr hlog (by norm_num) _,
       tendsto_rpow_mul_rpow_log_div hr hlog (by norm_num) _⟩
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     have hdpos : (0 : ℝ) < d + 1 := by positivity
     have hα : (d : ℝ) / (d + 1) < 1 := by
       rw [div_lt_one hdpos]
@@ -2492,10 +2492,10 @@ private theorem shape_of_small_errors (hd : 1 ≤ d) (hΨ : IsNorm Ψ) {ε : ℝ
     refine ⟨fun x hx => ?_, fun x hx => ?_⟩
     · refine mem_departureRange_of_lt_normInnerRadius hΨ Y n ?_
       have h3 := (abs_le.mp hin).1
-      simp only [Set.mem_setOf_eq] at hx
+      simp only [Set.mem_ofPred_eq] at hx
       linarith
     · have h3 := le_normMaxRadius_of_mem (Ψ := Ψ) Y n (Finset.mem_coe.mp hx)
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       linarith
   · intro x
     by_contra hnot
@@ -2778,7 +2778,7 @@ private theorem main_rates (hlocal : Statements.norm_local_time_potential.{u})
                 hpathω.2 j).trans (by exact_mod_cast hj)), rfl⟩
           · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (le_max_right _ _)
               (add_nonneg (Real.sqrt_nonneg _) hℓ0.le)) (not_le.mp hcon'))
-      simp only [Set.mem_setOf_eq] at hω
+      simp only [Set.mem_ofPred_eq] at hω
       apply hω
       have hCin : C_in ≤ max C₀ ((N₁ : ℝ) ^ p) :=
         ((le_max_left _ _).trans ((le_max_left _ _).trans (le_max_left _ _))).trans

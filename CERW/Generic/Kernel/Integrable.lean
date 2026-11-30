@@ -29,7 +29,7 @@ theorem integrableOn_ball_zero_and_integral_eq (hd : 1 ≤ d) {ρ : ℝ} (hρ : 
         (Metric.ball 0 ρ) ∧
       ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) ρ, ‖v‖ ^ (1 - (d : ℝ))
         = d * unitBallVolume d * ρ := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hcancel : ∀ t ∈ Set.Ioo (0 : ℝ) ρ,
       t ^ (Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) - 1) • t ^ (1 - (d : ℝ)) = 1 := by
@@ -92,7 +92,7 @@ theorem integrableOn_and_setIntegral_le (hd : 1 ≤ d) {D : Set (EuclideanSpace 
     IntegrableOn (fun v => ‖v - y‖ ^ (1 - (d : ℝ))) D ∧
       ∫ v in D, ‖v - y‖ ^ (1 - (d : ℝ))
         ≤ d * unitBallVolume d * ((volume D).toReal / unitBallVolume d) ^ ((1 : ℝ) / d) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hω := unitBallVolume_pos d
   have hd0 : (0 : ℝ) < d := by exact_mod_cast hd
   rcases eq_or_ne (volume D) 0 with h0 | h0

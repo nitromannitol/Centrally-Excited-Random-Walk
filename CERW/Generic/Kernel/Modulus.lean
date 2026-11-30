@@ -181,7 +181,7 @@ theorem exists_integral_le_of_exponents (hd : 2 ≤ d) {q e : ℝ} (he : 0 < e) 
             + ∫ u in B, ‖u‖ ^ (-(q * ((d : ℝ) - 1)))) := by
           have hmono := setIntegral_mono_set hI2
             (Filter.Eventually.of_forall (fun u => Real.rpow_nonneg (norm_nonneg _) _))
-            hsubset.eventuallyLE
+            hsubset.eventuallySubset
           exact mul_le_mul_of_nonneg_left (by linarith [hmono]) (by positivity)
       _ = 2 ^ q * ((d * unitBallVolume d) * (3 * r) ^ e / e
             + (d * unitBallVolume d) * (2 * r) ^ e / e) := by

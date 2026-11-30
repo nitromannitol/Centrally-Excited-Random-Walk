@@ -600,7 +600,7 @@ theorem charFun_martingale_bound
   have hsub : {ω | v + 1 < pathBracket μ ℱ M n ω}
       ⊆ {ω | η < |pathBracket μ ℱ M n ω - v|} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     have h1 : |pathBracket μ ℱ M n ω - v| = pathBracket μ ℱ M n ω - v :=
       abs_of_pos (by linarith)
     rw [h1]

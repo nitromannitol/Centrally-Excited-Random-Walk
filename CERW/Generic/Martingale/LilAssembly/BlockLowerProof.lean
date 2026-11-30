@@ -187,7 +187,7 @@ private lemma inter_stoppedValue_eq {Ω : Type*} {M V : ℕ → Ω → ℝ} {θ 
   have h2 : max (firstPassage V (θ ^ (k + 1)) ω) (N : WithTop ℕ) =
       firstPassage V (θ ^ (k + 1)) ω :=
     max_eq_left ((hFN hωF).trans (firstPassage_mono (pow_le_pow_right₀ hθ (Nat.le_succ k))))
-  simp only [blockEvent, if_neg (Nat.succ_ne_zero k), Nat.add_sub_cancel, Set.mem_setOf_eq,
+  simp only [blockEvent, ite_eq_right (Nat.succ_ne_zero k), Nat.add_sub_cancel, Set.mem_ofPred_eq,
     stoppedValue, h1, h2, hadef]
 
 /-- The conclusion of the conditional lower bound for one block, for fixed constants. -/
@@ -305,7 +305,7 @@ theorem block_lower : BlockLower.{u} := by
     have hk1 : k₁ ≤ k := (le_max_right _ _).trans hKk
     obtain ⟨hw, ha, hr, hrρ, hwr, hA, hab, hx⟩ := hk k hk0
     dsimp only
-    rw [if_pos hk0]
+    rw [ite_eq_left hk0]
     exact block_core hP H hθ hεg hεg2 hεgε' hx (hk₁ k hk1) hw rfl hr hrρ hwr ha rfl hA hab
       (hτ k) (hτ (k + 1)) hF hFN
 

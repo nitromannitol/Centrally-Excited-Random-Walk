@@ -65,7 +65,7 @@ theorem norm_subgradient_le_normMax (hΨ : IsNorm Ψ) {x ξ : EuclideanSpace ℝ
 theorem convex_sublevel (hΨ : IsNorm Ψ) (r : ℝ) :
     Convex ℝ {z : EuclideanSpace ℝ (Fin d) | Ψ z ≤ r} := by
   intro x hx y hy a b ha hb hab
-  simp only [Set.mem_setOf_eq] at hx hy ⊢
+  simp only [Set.mem_ofPred_eq] at hx hy ⊢
   calc Ψ (a • x + b • y) ≤ Ψ (a • x) + Ψ (b • y) := hΨ.add_le _ _
     _ = a * Ψ x + b * Ψ y := by
         rw [hΨ.smul, hΨ.smul, abs_of_nonneg ha, abs_of_nonneg hb]

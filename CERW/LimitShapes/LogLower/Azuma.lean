@@ -22,7 +22,7 @@ theorem hasCondSubgaussianMGF_of_bounded
     (hX : Measurable[mΩ] X) {b : ℝ} (_hb : 0 ≤ b)
     (hbound : ∀ ω, |X ω| ≤ b) (hmean : μ[X | m] =ᵐ[μ] 0) :
     HasCondSubgaussianMGF m hm X ((‖b - -b‖₊ / 2) ^ 2) μ := by
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hIcc : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc (-b) b :=
     Eventually.of_forall fun ω => abs_le.mp (hbound ω)
   have hint : Integrable X μ := Integrable.of_mem_Icc (-b) b hX.aemeasurable hIcc

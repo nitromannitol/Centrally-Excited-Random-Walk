@@ -261,9 +261,9 @@ theorem exists_inradius (hd : 2 ≤ d) {ε K C₁ : ℝ} (hε : 0 < ε) (hK : 0 
   have hQeq : Q = (L / N) ^ rateExp d := by
     by_cases h2 : d = 2
     · dsimp only [Q, L, N, rateExp]
-      rw [if_pos h2, if_pos h2]
+      rw [ite_eq_left h2, ite_eq_left h2]
     · dsimp only [Q, L, N, rateExp]
-      rw [if_neg h2, if_neg h2]
+      rw [ite_eq_right h2, ite_eq_right h2]
   have hQnonneg : 0 ≤ Q := by
     rw [hQeq]
     exact Real.rpow_nonneg (div_nonneg hL0 hNnonneg) _

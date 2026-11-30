@@ -98,7 +98,7 @@ private lemma DetUpTo.compl {s : ℕ} {B : Set (ℕ → Site d)} (hB : DetUpTo s
 private lemma DetUpTo.measurableSet {s : ℕ} {B : Set (ℕ → Site d)} (hB : DetUpTo s B) :
     MeasurableSet B := by
   have hr : Measurable (fun (x : ℕ → Site d) (i : Finset.Iic s) => x i) :=
-    measurable_pi_lambda _ fun i => measurable_pi_apply _
+    Measurable.of_eval fun i => measurable_pi_apply _
   have hBeq : B = (fun (x : ℕ → Site d) (i : Finset.Iic s) => x i) ⁻¹'
       ((fun (x : ℕ → Site d) (i : Finset.Iic s) => x i) '' B) := by
     ext x
@@ -116,7 +116,7 @@ private def cyl (s : ℕ) (y : ℕ → Site d) : Set (ℕ → Site d) := {x | �
 /-- A cylinder up to time `s` is determined up to time `s`. -/
 private lemma detUpTo_cyl (s : ℕ) (y : ℕ → Site d) : DetUpTo s (cyl s y) := by
   intro x z hxz
-  simp only [cyl, Set.mem_setOf_eq]
+  simp only [cyl, Set.mem_ofPred_eq]
   exact forall₂_congr fun j hj => by rw [hxz j hj]
 
 /-- The cylinder factorization of the path law `ν`: the mass of a cylinder up to time `n + 1`
@@ -151,7 +151,7 @@ private lemma detUpTo_step {s : ℕ} {E : (ℕ → Site d) → Site d}
     (hE : ∀ x y : ℕ → Site d, (∀ i ≤ s, x i = y i) → E x = E y) :
     DetUpTo (s + 1) {x | x (s + 1) = x s + E x} := by
   intro x y hxy
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   rw [hxy (s + 1) le_rfl, hxy s (Nat.le_succ s), hE x y fun i hi => hxy i (Nat.le_succ_of_le hi)]
 
 /-- One step of the trial: a set `B` determined up to time `s` loses at most the factor
@@ -177,25 +177,25 @@ private lemma step_bound {ε : ℝ} (hε : 0 ≤ ε) {ν : Measure (ℕ → Site
       exact (hB x y hx).mpr hyB
     have hset : (B ∩ {x | x (s + 1) = x s + E x}) ∩ cyl s y = cyl (s + 1) y' := by
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, cyl]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, cyl]
       constructor
       · rintro ⟨⟨hxB, hxs⟩, hxc⟩ j hj
         by_cases hj1 : j = s + 1
         · rw [hj1, hy'1, hxs, hxc s le_rfl, hE x y hxc]
         · have hjs : j ≤ s := by omega
-          simp only [hy', if_neg hj1]
+          simp only [hy', ite_eq_right hj1]
           exact hxc j hjs
       · intro h
         have hxc : ∀ j ≤ s, x j = y j := fun j hj => by
           rw [h j (Nat.le_succ_of_le hj)]
-          simp only [hy', if_neg (by omega : j ≠ s + 1)]
+          simp only [hy', ite_eq_right (by omega : j ≠ s + 1)]
         refine ⟨⟨(hB x y hxc).mpr hyB, ?_⟩, hxc⟩
         rw [h (s + 1) le_rfl, hy'1, hxc s le_rfl, hE x y hxc]
     have hcyl' : cyl s y' = cyl s y := by
       ext x
-      simp only [cyl, Set.mem_setOf_eq]
+      simp only [cyl, Set.mem_ofPred_eq]
       refine forall₂_congr fun j hj => ?_
-      simp only [hy', if_neg (by omega : j ≠ s + 1)]
+      simp only [hy', ite_eq_right (by omega : j ≠ s + 1)]
     have hdiff : y' (s + 1) - y' s = E y := by
       rw [hy'1, hy's, add_sub_cancel_left]
     rw [hcylB, hset, hν s y', hcyl', hdiff, mul_comm]
@@ -218,7 +218,7 @@ private def stepsAlong (w : Site d → Site d) (t m : ℕ) : Set (ℕ → Site d
 private lemma detUpTo_stepsAlong (w : Site d → Site d) (t m : ℕ) :
     DetUpTo (t + m) (stepsAlong w t m) := by
   intro x y hxy
-  simp only [stepsAlong, Set.mem_setOf_eq]
+  simp only [stepsAlong, Set.mem_ofPred_eq]
   have h0 : x t = y t := hxy t (by omega)
   refine forall₂_congr fun i hi => ?_
   rw [hxy (t + i + 1) (by omega), hxy (t + i) (by omega), h0]
@@ -243,7 +243,7 @@ private lemma trial_iter {ε : ℝ} (hε : 0 ≤ ε) (hp0 : 0 ≤ 1 / (2 * (d : 
     have hset : (B ∩ stepsAlong w t m) ∩ {x | x (t + m + 1) = x (t + m) + w (x t)} =
         B ∩ stepsAlong w t (m + 1) := by
       ext x
-      simp only [stepsAlong, Set.mem_inter_iff, Set.mem_setOf_eq]
+      simp only [stepsAlong, Set.mem_inter_iff, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨⟨hxB, hxm⟩, hxs⟩
         refine ⟨hxB, fun i hi => ?_⟩
@@ -305,7 +305,7 @@ private def startSet (Λ : Finset (Site d)) (T n s₀ t : ℕ) : Set (ℕ → Si
 private lemma detUpTo_startSet (Λ : Finset (Site d)) (T n s₀ t : ℕ) :
     DetUpTo t (startSet Λ T n s₀ t) := by
   intro x y hxy
-  simp only [startSet, Set.mem_setOf_eq]
+  simp only [startSet, Set.mem_ofPred_eq]
   exact and_congr Iff.rfl (and_congr Iff.rfl (and_congr (firstArrival_congr le_rfl hxy)
     (forall_congr' fun s => imp_congr_right fun _ => imp_congr_right fun hst =>
       not_congr (firstArrival_congr hst.le hxy))))
@@ -534,9 +534,9 @@ private theorem trials_bound (hd : 1 ≤ d) {ε : ℝ} (hε : 0 < ε) (hεd : ε
     linarith
   have hp1 : 1 / (2 * (d : ℝ)) - ε / 2 ≤ 1 := by linarith
   have hq : (1 / (2 * (d : ℝ)) - ε / 2) ^ T ≤ 1 := pow_le_one₀ hp0 hp1
-  have hP : Measurable (fun (ω : Ω) (j : ℕ) => X j ω) := measurable_pi_lambda _ hX.measurable
+  have hP : Measurable (fun (ω : Ω) (j : ℕ) => X j ω) := Measurable.of_eval hX.measurable
   set ν : Measure (ℕ → Site d) := μ.map (fun (ω : Ω) (j : ℕ) => X j ω) with hν
-  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hP.aemeasurable
+  have : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hP.aemeasurable).2 inferInstance
   have hfac : StepFactors ε ν := by
     intro n y
     have hc : ∀ s, ν (cyl s y) = μ {ω | ∀ j ≤ s, X j ω = y j} := fun s => by
@@ -583,11 +583,11 @@ private theorem euclidNorm_sq_add_nsmul (x : Site d) (i : Fin d) {s : ℤ} (hs :
     · subst hj
       have h1 : (((x + T • (s • unit j)) j : ℤ) : ℝ) = ((x j : ℤ) : ℝ) + T * s := by
         simp [unit]
-      rw [h1, if_pos rfl]
+      rw [h1, ite_eq_left rfl]
       nlinarith [hs2]
     · have h1 : (((x + T • (s • unit i)) j : ℤ) : ℝ) = ((x j : ℤ) : ℝ) := by
         simp [unit, hj]
-      rw [h1, if_neg hj, add_zero]
+      rw [h1, ite_eq_right hj, add_zero]
   rw [Finset.sum_congr rfl fun j _ => hpoint j, Finset.sum_add_distrib]
   simp
 
@@ -595,7 +595,7 @@ private theorem euclidNorm_sq_add_nsmul (x : Site d) (i : Fin d) {s : ℤ} (hs :
 `T / √d`: the step is along the coordinate of largest modulus, in the direction of its sign. -/
 private theorem exists_straight_step (hd : 1 ≤ d) (x : Site d) (T : ℕ) :
     ∃ e ∈ unitSteps d, euclidNorm x + (T : ℝ) / Real.sqrt d ≤ euclidNorm (x + T • e) := by
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   obtain ⟨i, hi⟩ := Finite.exists_max (fun j : Fin d => |((x j : ℤ) : ℝ)|)
   have hdpos : (0 : ℝ) < d := by exact_mod_cast hd
   have hsq : 0 < Real.sqrt d := Real.sqrt_pos.mpr hdpos
@@ -1235,12 +1235,12 @@ private theorem exists_clamped_stopped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε 
       (fun z : Site d => euclidNorm z ^ 2)] with ω hω
     rw [stoppedQuadratic_succ_sub]
     by_cases hb : euclidNorm (X i ω) ≤ R
-    · have hI1 : stayIndicator R X i ω = 1 := by rw [stayIndicator, if_pos hb]
+    · have hI1 : stayIndicator R X i ω = 1 := by rw [stayIndicator, ite_eq_left hb]
       rw [hI1, one_mul]
       exact hω i (2 * R + 1) fun e he => by
         have h1 := abs_sq_euclidNorm_add_unit_le (X i ω) e he
         linarith
-    · have hI0 : stayIndicator R X i ω = 0 := by rw [stayIndicator, if_neg hb]
+    · have hI0 : stayIndicator R X i ω = 0 := by rw [stayIndicator, ite_eq_right hb]
       rw [hI0, zero_mul, abs_zero]
       positivity
   have hvarQ' : ∀ j, μ[fun ω => (stoppedQuadratic ε R X (j + 1) ω -
@@ -1272,7 +1272,7 @@ private theorem exists_clamped_stopped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε 
       (fun z : Site d => euclidNorm z ^ 2) j] with ω e1 e2
     rw [e1, Pi.mul_apply]
     by_cases hb : euclidNorm (X j ω) ≤ R
-    · have hI1 : stayIndicator R X j ω = 1 := by rw [stayIndicator, if_pos hb]
+    · have hI1 : stayIndicator R X j ω = 1 := by rw [stayIndicator, ite_eq_left hb]
       rw [hI1, one_mul]
       refine e2.trans ?_
       calc ∑ e ∈ unitSteps d, stepProb d ε (fun i => X i ω) j e *
@@ -1285,7 +1285,7 @@ private theorem exists_clamped_stopped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε 
             exact pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
         _ = (2 * R + 1) ^ 2 := by
             rw [← sum_mul, sum_stepProb hd1 ε _ j, one_mul]
-    · have hI0 : stayIndicator R X j ω = 0 := by rw [stayIndicator, if_neg hb]
+    · have hI0 : stayIndicator R X j ω = 0 := by rw [stayIndicator, ite_eq_right hb]
       rw [hI0, zero_mul]
       positivity
   obtain ⟨M, hMmart, hMinc, hM0, hMae⟩ :=
@@ -1312,7 +1312,7 @@ private theorem exists_clamped_stopped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε 
         simp only [stoppedQuadratic]
         refine sum_congr rfl fun j hj => ?_
         have hjn : j ≤ n := le_of_lt (Finset.mem_range.mp hj)
-        have hI1 : stayIndicator R X j ω = 1 := by rw [stayIndicator, if_pos (hball j hjn)]
+        have hI1 : stayIndicator R X j ω = 1 := by rw [stayIndicator, ite_eq_left (hball j hjn)]
         rw [hI1, one_mul]
       rw [hsum, Finset.sum_range_sub
         (fun j => dynkin ε (fun z : Site d => euclidNorm z ^ 2) X j ω) n,

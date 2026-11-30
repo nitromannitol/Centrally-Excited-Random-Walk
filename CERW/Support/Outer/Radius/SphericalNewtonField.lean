@@ -127,7 +127,7 @@ lemma nw_integrable_inner_newtonField (ξ : EuclideanSpace ℝ (Fin d))
     Integrable (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       inner ℝ ξ (newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))))
       (volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere := by
-  haveI : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
+  have : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
   have hcont : Continuous (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))) := by

@@ -234,7 +234,7 @@ theorem log_lower_and_fluctuation_ae {d : ℕ} (hd : 2 ≤ d) :
     · right
       exact h.trans_le (le_abs_self _)
   · have h4 := hn2.1
-    rw [if_neg (by omega)] at h4
+    rw [ite_eq_right (by omega)] at h4
     have hpow : Real.log n ^ ((d : ℝ) + 1) = Real.log n ^ (d + 1) := by
       rw [← Real.rpow_natCast]
       push_cast
@@ -301,7 +301,7 @@ theorem width_upper_ae {d : ℕ} (hd : d = 2) :
     with n hn hab hn3
   obtain ⟨⟨h1, h2⟩, -, -⟩ : _ ∧ _ ∧ _ := by
     obtain ⟨h, h', h''⟩ := hn
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     exact ⟨h, h', h''⟩
   rw [hrκ n, hexp] at h1 h2
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
@@ -380,7 +380,7 @@ theorem bulk_upper_sqrt_ball {d : ℕ} (hd : d = 2) :
       have h3 : Real.sqrt (r n) * Real.sqrt (r n) = r n := Real.mul_self_sqrt hr0
       nlinarith [Real.sqrt_nonneg (r n)]
     have h := hgood x (hx.trans hsq)
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     refine h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
     exact mul_nonneg (Real.sqrt_nonneg _) (Real.log_natCast_nonneg n)
   · have hnN' : n < N := not_le.mp hnN
@@ -441,7 +441,7 @@ theorem sharp_bulk_dyadic_ae {d : ℕ} (hd : 2 ≤ d) :
       exact hω.2
     · have : s k = ∅ := by
         ext ω
-        simp only [hs, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+        simp only [hs, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
         intro h
         exact absurd h hk
       rw [this, measure_empty]
@@ -492,7 +492,7 @@ theorem planar_width_fluctuation_bound {d : ℕ} (hd : d = 2) :
   intro ω hω hgood
   apply hω
   obtain ⟨h, -, -⟩ := hgood
-  rw [if_pos rfl] at h
+  rw [ite_eq_left rfl] at h
   calc CERW.maxRadius (fun j => X j ω) n - CERW.innerRadius (fun j => X j ω) n
       ≤ 2 * C₁ * Real.sqrt (r n) * Real.log n ^ ((5 : ℝ) / 2) :=
         width_le hC₁.le hr0 hlog h.1 h.2
@@ -648,19 +648,19 @@ theorem local_times_correct_order {d : ℕ} (hd : 3 ≤ d) :
       (((measure_union_le _ _).trans (add_le_add hF hG)).trans hsum.le)
     intro ω hω
     by_contra hcon
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hcon
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hcon
     obtain ⟨hF', hG'⟩ := hcon
     apply hω
     refine ⟨?_, ?_⟩
     · obtain ⟨x, hx, hxb⟩ := hF'
       refine ⟨x, ?_⟩
-      rw [if_neg (by omega)] at hxb
+      rw [ite_eq_right (by omega)] at hxb
       have hxr : euclidNorm x ≤ r n := hx.trans (hsqrt_le n hnN₂)
       rw [max_eq_left (by linarith)]
       exact hxb
     · intro x
       have h := hG'.2.2 x
-      rw [if_neg (by omega)] at h
+      rw [ite_eq_right (by omega)] at h
       exact h.trans (mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
   · intro a ha
     have hg : ∀ᶠ n : ℕ in atTop, 0 < Real.sqrt (r n * Real.log n) := by
@@ -677,7 +677,7 @@ theorem local_times_correct_order {d : ℕ} (hd : 3 ≤ d) :
     refine le_trans (measure_mono ?_) (hsb μ X hX n hn₁)
     intro ω hω hF
     obtain ⟨x, hx, hxb⟩ := hF
-    rw [if_neg (by omega)] at hxb
+    rw [ite_eq_right (by omega)] at hxb
     have hxr : euclidNorm x ≤ r n := hx.trans (hsqrt_le n hnN₂)
     have h := hω x
     rw [max_eq_left (by linarith)] at h

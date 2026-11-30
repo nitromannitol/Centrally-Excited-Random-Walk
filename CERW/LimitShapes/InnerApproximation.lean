@@ -154,7 +154,7 @@ theorem inner_of_approximation_inputs (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
       linarith
     have hKl : K.C_loc ≤ Cl := le_max_left _ _
     by_cases h2 : d = 2
-    · simp only [h2, if_true] at h ⊢
+    · simp only [h2, ite_true] at h ⊢
       have hs : 0 ≤ Real.sqrt (maxLocalTime x n : ℝ) := Real.sqrt_nonneg _
       calc K.C_loc * Real.log n + K.C_loc * (Real.sqrt (maxLocalTime x n : ℝ) * Real.log n)
           ≤ Cl * L + Cl * (Real.sqrt (maxLocalTime x n : ℝ) * L) := by
@@ -167,7 +167,7 @@ theorem inner_of_approximation_inputs (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
         _ = Cl * (Real.sqrt (maxLocalTime x n : ℝ) * L + L) := by ring
         _ ≤ C₁ * (Real.sqrt (maxLocalTime x n : ℝ) * L + L) :=
             mul_le_mul_of_nonneg_right hCl (by positivity)
-    · simp only [h2, if_false] at h ⊢
+    · simp only [h2, ite_false] at h ⊢
       calc K.C_loc * Real.log n + K.C_loc * Real.sqrt ((maxLocalTime x n : ℝ) * Real.log n)
           ≤ Cl * L + Cl * Real.sqrt ((maxLocalTime x n : ℝ) * L) := by
             have e1 : K.C_loc * Real.log n ≤ Cl * L :=

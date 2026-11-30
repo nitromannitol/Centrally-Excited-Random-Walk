@@ -16,7 +16,7 @@ open CERW.Support.Outer.Radius
 theorem exists_annular_contact {d : ℕ} (hd : 1 ≤ d) (X : ℕ → Site d) (n : ℕ) :
     ∃ y : EuclideanSpace ℝ (Fin d), ‖y‖ = innerRadius X n ∧
       y ∈ closure (cellSet X n)ᶜ := by
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   have hne : (cellSet X n)ᶜ.Nonempty := by
     by_contra h
     have heq : cellSet X n = Set.univ := by

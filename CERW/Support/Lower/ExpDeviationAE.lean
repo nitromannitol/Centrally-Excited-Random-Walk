@@ -91,7 +91,7 @@ private lemma modif_eq_of_good {b : ℝ} {n : ℕ} {S : ℕ → Ω → ℝ} {ω 
       have := modif_succ_sub b n S t ω
       linarith
     rw [h1, ih htn.le]
-    simp only [modInc, if_pos htn]
+    simp only [modInc, ite_eq_left htn]
     rw [clampTo_eq_self (hinc t htn)]
     ring
 
@@ -103,14 +103,14 @@ private lemma stronglyMeasurable_modInc {ℱ : Filtration ℕ m0} {S : ℕ → �
   by_cases hs : s < n
   · have hfun : (fun ω => modInc b n S s ω) = fun ω => clampTo b (S (s + 1) ω - S s ω) := by
       funext ω
-      simp only [modInc, if_pos hs]
+      simp only [modInc, ite_eq_left hs]
     rw [hfun]
     exact (continuous_clampTo b).comp_stronglyMeasurable
       (((hadp (s + 1) hs).mono (ℱ.mono hst)).sub
         ((hadp s hs.le).mono (ℱ.mono (le_trans (Nat.le_succ s) hst))))
   · have hfun : (fun ω => modInc b n S s ω) = fun _ => 0 := by
       funext ω
-      simp only [modInc, if_neg hs]
+      simp only [modInc, ite_eq_right hs]
     rw [hfun]
     exact stronglyMeasurable_const
 
@@ -154,7 +154,7 @@ theorem exists_bounded_modification {μ : Measure Ω} [IsFiniteMeasure μ] {ℱ 
   have hmod : ∀ t, t < n → (fun ω => modInc b n S t ω) =ᵐ[μ] fun ω => S (t + 1) ω - S t ω := by
     intro t ht
     filter_upwards [hinc t ht] with ω hω
-    simp only [modInc, if_pos ht]
+    simp only [modInc, ite_eq_left ht]
     exact clampTo_eq_self hω
   refine ⟨modif b n S, ?_, modif_zero b n S, ?_, ?_⟩
   · refine martingale_of_condExp_sub_eq_zero_nat (stronglyAdapted_modif hadp b)
@@ -176,7 +176,7 @@ theorem exists_bounded_modification {μ : Measure Ω} [IsFiniteMeasure μ] {ℱ 
         exact (condExp_congr_ae (hmod t ht)).trans hcond
       · have hz : (fun ω => modInc b n S t ω) = 0 := by
           funext ω
-          simp only [modInc, if_neg ht, Pi.zero_apply]
+          simp only [modInc, ite_eq_right ht, Pi.zero_apply]
         rw [hz, condExp_zero]
   · intro t ht ω
     rw [modif_succ_sub b n S t ω]

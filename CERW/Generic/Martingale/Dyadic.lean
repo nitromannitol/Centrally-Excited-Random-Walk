@@ -40,7 +40,7 @@ theorem exists_dyadic_bound {K : ℝ} (hK : 0 ≤ K) :
       exact Real.sqrt_le_sqrt (by norm_num)
     nlinarith [hcA1, hsqrt2, Real.sqrt_nonneg 2]
   · intro Ω m0 P hP ℱ M V hmart hVpred hV0 hVmono hVdom b hb s k hinc W L hW hL hVW
-    haveI := hP
+    have := hP
     set m : ℕ := Nat.clog 2 ⌈W⌉₊ with hm
     set t : ℕ → ℝ := fun j => cA * (Real.sqrt ((2 : ℝ) ^ j * L) + b * L) with ht
     set S : ℕ → Set Ω := fun j =>

@@ -32,23 +32,23 @@ private lemma volume_box_eq {n : ℕ} {a : ℝ} (ha : 0 ≤ a) :
         1 / 2 < v 0 ∧ v 0 < 3 / 4 ∧ ∀ i, i ≠ 0 → |v i| < a}
       = WithLp.ofLp ⁻¹' P := by
     ext v
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, P, Set.mem_univ_pi, Set.mem_Ioo]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, P, Set.mem_univ_pi, Set.mem_Ioo]
     constructor
     · rintro ⟨h1, h2, h3⟩ i
       by_cases hi0 : i = 0
       · subst hi0
-        simp only [lo, hi, if_true]
+        simp only [lo, hi, ite_true]
         exact ⟨h1, h2⟩
-      · simp only [lo, hi, if_neg hi0]
+      · simp only [lo, hi, ite_eq_right hi0]
         exact abs_lt.mp (h3 i hi0)
     · intro h
       refine ⟨?_, ?_, ?_⟩
-      · simpa only [lo, hi, if_true] using (h 0).1
-      · simpa only [lo, hi, if_true] using (h 0).2
+      · simpa only [lo, hi, ite_true] using (h 0).1
+      · simpa only [lo, hi, ite_true] using (h 0).2
       · intro i hi0
         have hlo : lo i < v i := (h i).1
         have hhi : v i < hi i := (h i).2
-        simp only [lo, hi, if_neg hi0] at hlo hhi
+        simp only [lo, hi, ite_eq_right hi0] at hlo hhi
         exact abs_lt.mpr ⟨hlo, hhi⟩
   rw [hset]
   rw [(PiLp.volume_preserving_ofLp (Fin (n + 1))).measure_preimage
@@ -58,7 +58,7 @@ private lemma volume_box_eq {n : ℕ} {a : ℝ} (ha : 0 ≤ a) :
   have h2a : ∀ i : Fin n, hi i.succ - lo i.succ = 2 * a := by
     intro i
     have hne : (i.succ : Fin (n + 1)) ≠ 0 := Fin.succ_ne_zero i
-    simp only [lo, hi, hne, if_false]
+    simp only [lo, hi, hne, ite_false]
     ring
   have hn : ∏ i : Fin n, ENNReal.ofReal (hi i.succ - lo i.succ) = ENNReal.ofReal (2 * a) ^ n := by
     rw [Finset.prod_congr rfl (fun i _ => by rw [h2a i]), Finset.prod_const,

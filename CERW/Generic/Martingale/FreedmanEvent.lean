@@ -52,13 +52,13 @@ theorem bracketIndicator_mul_self (V : ℕ → Ω → ℝ) (v : ℝ) (k : ℕ) (
 theorem bracketIndicator_of_le {V : ℕ → Ω → ℝ} {v : ℝ} {k : ℕ} {ω : Ω}
     (h : V (k + 1) ω ≤ v) : bracketIndicator V v k ω = 1 := by
   unfold bracketIndicator
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 /-- The bracket indicator is `0` when the bracket at time `k + 1` exceeds `v`. -/
 theorem bracketIndicator_of_lt {V : ℕ → Ω → ℝ} {v : ℝ} {k : ℕ} {ω : Ω}
     (h : v < V (k + 1) ω) : bracketIndicator V v k ω = 0 := by
   unfold bracketIndicator
-  rw [if_neg (not_le.mpr h)]
+  rw [ite_eq_right (not_le.mpr h)]
 
 /-- The bracket indicator at time `k` is `ℱ k`-measurable when `V (k + 1)` is. -/
 theorem stronglyMeasurable_bracketIndicator {ℱ : Filtration ℕ m0} {V : ℕ → Ω → ℝ} {v : ℝ}
@@ -276,7 +276,7 @@ theorem measure_le_abs_and_le {Ω : Type*} {m0 : MeasurableSpace Ω} {P : Measur
       ⊆ {ω | t ≤ predictableStop M V v n ω} ∪ {ω | predictableStop M V v n ω ≤ -t} := by
     rintro ω ⟨h1, h2⟩
     have hs := predictableStop_eq_of_le hM0 hVmono h2
-    simp only [Set.mem_union, Set.mem_setOf_eq, hs]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, hs]
     rcases le_abs'.mp h1 with h | h
     · exact Or.inr h
     · exact Or.inl h

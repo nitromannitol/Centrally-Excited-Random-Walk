@@ -288,7 +288,7 @@ theorem gauge_pointwise_local_time (hd : 2 ≤ d) :
   by_contra hcon
   rw [Set.mem_union, not_or] at hcon
   obtain ⟨hA, hN⟩ := hcon
-  simp only [Set.mem_setOf_eq, not_not] at hN
+  simp only [Set.mem_ofPred_eq, not_not] at hN
   apply hω
   intro y hy
   have hMBω : |driftDynkin ε ξ (fun z => b (z - y)) X n ω| ≤
@@ -414,8 +414,8 @@ theorem gauge_laplacian_existsUnique {K : Set (EuclideanSpace ℝ (Fin d))} (hK 
       IsLocallyFiniteMeasure m ∧ CERW.IsDistribLaplacian (gauge K) m := by
   obtain ⟨m, hm, hlap⟩ := CERW.Support.Norm.GaugeLaplacian.exists_isDistribLaplacian_gauge hK hc h0
   refine ⟨m, ⟨hm, hlap⟩, fun m' hm' => ?_⟩
-  haveI := hm'.1
-  haveI := hm
+  have := hm'.1
+  have := hm
   exact eq_of_isDistribLaplacian hm'.2 hlap
 
 end Uniqueness
@@ -463,8 +463,8 @@ theorem cutDisc_pointwise_local_time {p : ℝ} (hp : 0 < p) :
   obtain ⟨-, m, hm, hlap, hpos, -⟩ := cutDisc_laplacian_cell
   have huniq : ∀ m' : Measure (EuclideanSpace ℝ (Fin 2)), IsLocallyFiniteMeasure m' →
       CERW.IsDistribLaplacian (gauge cutDisc) m' → m' = m := fun m' hm' hlap' => by
-    haveI := hm'
-    haveI := hm
+    have := hm'
+    have := hm
     exact eq_of_isDistribLaplacian hlap' hlap
   obtain ⟨C, hC, hbound⟩ := gauge_pointwise_local_time (d := 2) le_rfl
     isCompact_cutDisc convex_cutDisc zero_mem_interior_cutDisc
@@ -515,8 +515,8 @@ theorem cornerTriangle_pointwise_local_time {p : ℝ} (hp : 0 < p) :
   obtain ⟨-, m, hm, hlap, hpos, -⟩ := cornerTriangle_laplacian_cell
   have huniq : ∀ m' : Measure (EuclideanSpace ℝ (Fin 2)), IsLocallyFiniteMeasure m' →
       CERW.IsDistribLaplacian (gauge cornerTriangle) m' → m' = m := fun m' hm' hlap' => by
-    haveI := hm'
-    haveI := hm
+    have := hm'
+    have := hm
     exact eq_of_isDistribLaplacian hlap' hlap
   obtain ⟨C, hC, hbound⟩ := gauge_pointwise_local_time (d := 2) le_rfl
     isCompact_cornerTriangle convex_cornerTriangle zero_mem_interior_cornerTriangle

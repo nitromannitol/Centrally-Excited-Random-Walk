@@ -108,7 +108,7 @@ theorem hausdorff_bound_of_core {d : ℕ} (hd : 2 ≤ d)
         (Real.rpow_nonneg (Nat.cast_nonneg n) _))))
     apply measure_mono
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     intro hf
     obtain ⟨hgood, x, hxnot, hxlt⟩ := hcore_prop X ω n hn₀ hf
     obtain ⟨hgdH, hgdI⟩ := hgood_prop (fun j => X j ω) n hn₁ hgood
@@ -123,7 +123,7 @@ theorem hausdorff_bound_of_core {d : ℕ} (hd : 2 ≤ d)
                 ^ ((d : ℝ) / (2 * d - 1)))
         = (n : ℝ) ^ ((1 : ℝ) / 6) * Real.sqrt (Real.log ((n : ℝ) + 2)) := by
       rw [hd2]
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       convert planar_inner_rate (n := (n : ℝ)) (L := Real.log ((n : ℝ) + 2)) hnpos hLpos using 1
       norm_num
     have hxlt' : euclidNorm x < a * (n : ℝ) ^ ((1 : ℝ) / (d + 1))
@@ -139,9 +139,9 @@ theorem hausdorff_bound_of_core {d : ℕ} (hd : 2 ≤ d)
       simpa only [mul_assoc] using hxlt''
     constructor
     · intro y hy
-      simp only [Set.mem_setOf_eq] at hy ⊢
+      simp only [Set.mem_ofPred_eq] at hy ⊢
       refine hgdI hd2 ?_
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       have hCs : C' * (n : ℝ) ^ ((1 : ℝ) / 6) * Real.sqrt (Real.log ((n : ℝ) + 2))
           ≤ Cfin * (n : ℝ) ^ ((1 : ℝ) / 6) * Real.sqrt (Real.log ((n : ℝ) + 2)) :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC'le hn16) hsl

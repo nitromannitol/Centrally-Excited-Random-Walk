@@ -133,7 +133,8 @@ theorem radius_volume_of_event {d : ℕ} (hd : 2 ≤ d)
     have hc := mul_le_mul_of_nonneg_left hcard
       (by positivity : 0 ≤ ε * normMax Ψ * Real.sqrt d)
     dsimp [CM, CE, a]
-    convert hraw.trans ?_ using 1 <;> try { congr 1 <;> ring }
+    convert hraw.trans ?_ using 1
+    try { congr 1; ring }
     rw [mul_pow]
     nlinarith [hsq, hc]
   have hb := radius_volume_normalization ha hr1 hnr hcmp

@@ -62,7 +62,7 @@ theorem CERW.LimitShapes.local_time_potential_from_dynkin {d : ℕ} (hd : 2 ≤ 
     by_contra hout
     rw [Set.mem_union, not_or] at hout
     obtain ⟨hm, hpath⟩ := hout
-    simp only [Set.mem_setOf_eq, not_not] at hm hpath
+    simp only [Set.mem_ofPred_eq, not_not] at hm hpath
     have hloc := hk ξ hξ hξ0 (X · ω) n hn hsq hpath.1 hpath.2 hm
     apply hbad
     intro y hy

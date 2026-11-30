@@ -30,8 +30,8 @@ theorem sum_fresh_eq_sum_departureRange {M : Type*} [AddCommMonoid M] (x : ℕ �
     rw [Finset.sum_range_succ, ih, hsucc]
     simp only [departureRange]
     by_cases h : x n ∈ (range n).image x
-    · rw [Finset.insert_eq_of_mem h, if_neg (not_not.mpr h), add_zero]
-    · rw [Finset.sum_insert h, if_pos h]
+    · rw [Finset.insert_eq_of_mem h, ite_eq_right (not_not.mpr h), add_zero]
+    · rw [Finset.sum_insert h, ite_eq_left h]
       exact add_comm _ _
 
 /-- A sum over first visits to nonzero sites is a sum over the nonzero sites of the departure

@@ -51,12 +51,12 @@ private lemma eventually_one_le_rate_mul {d : ℕ} (hd : 2 ≤ d) :
     Real.log_nonneg (by exact_mod_cast (show 1 ≤ n + 2 by omega))
   rw [rate]
   by_cases h2 : d = 2
-  · rw [if_pos h2]
+  · rw [ite_eq_left h2]
     rw [mul_div_rpow_eq (N := (n : ℝ) ^ ((1 : ℝ) / (d + 1)))
       (L := Real.log (n + 2)) (α := (1 : ℝ) / 2) hNpos hL0]
     exact one_le_mul_of_one_le_of_one_le
       (Real.one_le_rpow hN1 (by norm_num)) (Real.one_le_rpow hL1 (by norm_num))
-  · rw [if_neg h2]
+  · rw [ite_eq_right h2]
     rw [mul_div_rpow_eq (N := (n : ℝ) ^ ((1 : ℝ) / (d + 1)))
       (L := Real.log (n + 2)) (α := (d : ℝ) / (2 * d - 1)) hNpos hL0]
     have hd3 : 3 ≤ d := by omega
@@ -156,7 +156,7 @@ theorem exists_inner_clauses (hd : 2 ≤ d) {ε C₂ K : ℝ} (hε : 0 < ε) (hC
     linarith
   have hinner : {x : Site d | euclidNorm x < (a - C * Q) * N} ⊆ ↑(departureRange Y n) := by
     intro x hx
-    simp only [Set.mem_setOf_eq] at hx
+    simp only [Set.mem_ofPred_eq] at hx
     exact CERW.Support.Contact.mem_departureRange_of_lt Y n hball
       (lt_of_lt_of_le hx (le_trans (mul_le_mul_of_nonneg_right hCQ_le hNpos.le) hb_lower))
   have hAV : (↑(departureRange Y n) : Set (Site d)) ⊆ ↑(visitedRange Y n) := by

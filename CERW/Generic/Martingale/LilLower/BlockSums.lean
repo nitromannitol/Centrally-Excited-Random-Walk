@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
@@ -29,16 +29,16 @@ private lemma block_sum_eq_min (V : ℕ → ℝ) {a b : ℕ} (hab : a ≤ b) (n 
     simp only [block_cond_iff]
     by_cases h1 : n < a
     · have h2 : ¬ (a ≤ n ∧ n < b) := fun h => absurd h.1 (not_le.2 h1)
-      rw [if_neg h2, min_eq_right (by omega : n ≤ a), min_eq_right (by omega : n ≤ b),
+      rw [ite_eq_right h2, min_eq_right (by omega : n ≤ a), min_eq_right (by omega : n ≤ b),
         min_eq_right (by omega : n + 1 ≤ a), min_eq_right (by omega : n + 1 ≤ b)]
       simp
     · by_cases h3 : n < b
       · have h2 : a ≤ n ∧ n < b := ⟨not_lt.1 h1, h3⟩
-        rw [if_pos h2, min_eq_right (by omega : n ≤ b), min_eq_left (by omega : a ≤ n),
+        rw [ite_eq_left h2, min_eq_right (by omega : n ≤ b), min_eq_left (by omega : a ≤ n),
           min_eq_right (by omega : n + 1 ≤ b), min_eq_left (by omega : a ≤ n + 1)]
         rw [one_mul, sub_add_sub_cancel']
       · have h2 : ¬ (a ≤ n ∧ n < b) := fun h => h3 h.2
-        rw [if_neg h2, min_eq_left (by omega : b ≤ n), min_eq_left (by omega : a ≤ n),
+        rw [ite_eq_right h2, min_eq_left (by omega : b ≤ n), min_eq_left (by omega : a ≤ n),
           min_eq_left (by omega : b ≤ n + 1), min_eq_left (by omega : a ≤ n + 1)]
         simp
 

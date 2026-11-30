@@ -333,7 +333,7 @@ theorem contact_bound_of_event_inputs (hgeom : norm_potential_geometry)
           C_loc * Real.log n + C_loc * (Real.sqrt (maxLocalTime X n) * Real.log n) := by
       intro v hv
       have := hlocal.2.2 v hv
-      rwa [if_pos hd2] at this
+      rwa [ite_eq_left hd2] at this
     have hmodω := cell_modulus_of_path hd hε.le hCmod hmod X n hn2 hnorm
     have hr1' : 1 ≤ scale d Ψ ε n := by
       rw [hrn n]
@@ -362,7 +362,7 @@ theorem contact_bound_of_event_inputs (hgeom : norm_potential_geometry)
             rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]
     have hsn : 0 ≤ Real.sqrt (scale d Ψ ε n * Real.log n) := Real.sqrt_nonneg _
     have hqn : contactRate d Ψ ε n = Real.sqrt (Real.log n / scale d Ψ ε n) := by
-      rw [contactRate, if_pos hd2]
+      rw [contactRate, ite_eq_left hd2]
     rw [hqn]
     calc normPotential d ε Ψ (cellSet X n) y₀
         ≤ C_G * Real.sqrt (scale d Ψ ε n * Real.log ((n : ℝ) + 2)) := hU
@@ -390,7 +390,7 @@ theorem contact_bound_of_event_inputs (hgeom : norm_potential_geometry)
     have hlogn := log_pos_of_two_le hn2
     have hL := log_add_two_le hn2
     have hqn : contactRate d Ψ ε n = Real.log n / scale d Ψ ε n := by
-      rw [contactRate, if_neg (by omega)]
+      rw [contactRate, ite_eq_right (by omega)]
     rw [hqn]
     calc normPotential d ε Ψ (cellSet X n) y₀
         ≤ C_H * Real.log ((n : ℝ) + 2) := hU
@@ -887,12 +887,12 @@ private theorem exists_clamped_quadratic_drift (hd : 2 ≤ d) {ε : ℝ} (hε : 
       (fun z : Site d => euclidNorm z ^ 2)] with ω hω
     rw [truncatedQuad_succ_sub]
     by_cases hb : euclidNorm (X i ω) ≤ R
-    · have hI1 : quadBallIndicator R X i ω = 1 := by rw [quadBallIndicator, if_pos hb]
+    · have hI1 : quadBallIndicator R X i ω = 1 := by rw [quadBallIndicator, ite_eq_left hb]
       rw [hI1, one_mul]
       exact hω i (2 * R + 1) fun e he => by
         have h1 := abs_sq_euclidNorm_add_le (X i ω) e he
         linarith
-    · have hI0 : quadBallIndicator R X i ω = 0 := by rw [quadBallIndicator, if_neg hb]
+    · have hI0 : quadBallIndicator R X i ω = 0 := by rw [quadBallIndicator, ite_eq_right hb]
       rw [hI0, zero_mul, abs_zero]
       positivity
   have hvarQ' : ∀ j, μ[fun ω => (truncatedQuad ε ξ R X (j + 1) ω -
@@ -924,7 +924,7 @@ private theorem exists_clamped_quadratic_drift (hd : 2 ≤ d) {ε : ℝ} (hε : 
       (fun z : Site d => euclidNorm z ^ 2) j] with ω e1 e2
     rw [e1, Pi.mul_apply]
     by_cases hb : euclidNorm (X j ω) ≤ R
-    · have hI1 : quadBallIndicator R X j ω = 1 := by rw [quadBallIndicator, if_pos hb]
+    · have hI1 : quadBallIndicator R X j ω = 1 := by rw [quadBallIndicator, ite_eq_left hb]
       rw [hI1, one_mul]
       refine e2.trans ?_
       calc ∑ e ∈ unitSteps d, driftStepProb d ε ξ (fun i => X i ω) j e *
@@ -937,7 +937,7 @@ private theorem exists_clamped_quadratic_drift (hd : 2 ≤ d) {ε : ℝ} (hε : 
             exact pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
         _ = (2 * R + 1) ^ 2 := by
             rw [← sum_mul, sum_driftStepProb hd1 ε ξ _ j, one_mul]
-    · have hI0 : quadBallIndicator R X j ω = 0 := by rw [quadBallIndicator, if_neg hb]
+    · have hI0 : quadBallIndicator R X j ω = 0 := by rw [quadBallIndicator, ite_eq_right hb]
       rw [hI0, zero_mul]
       positivity
   obtain ⟨M, hMmart, hMinc, hM0, hMae⟩ :=
@@ -964,7 +964,7 @@ private theorem exists_clamped_quadratic_drift (hd : 2 ≤ d) {ε : ℝ} (hε : 
         simp only [truncatedQuad]
         refine sum_congr rfl fun j hj => ?_
         have hjn : j ≤ n := le_of_lt (Finset.mem_range.mp hj)
-        have hI1 : quadBallIndicator R X j ω = 1 := by rw [quadBallIndicator, if_pos (hball j hjn)]
+        have hI1 : quadBallIndicator R X j ω = 1 := by rw [quadBallIndicator, ite_eq_left (hball j hjn)]
         rw [hI1, one_mul]
       rw [hsum, Finset.sum_range_sub
         (fun j => driftDynkin ε ξ (fun z : Site d => euclidNorm z ^ 2) X j ω) n,
@@ -1131,7 +1131,7 @@ theorem exists_quadratic_producer : QuadraticProducer.{u} := by
       (fun i _ _ ω => hMinc k i ω) (W := W) (L := L) hW1 hLpos (fun ω => hVW ω)
     refine le_trans (measure_mono ?_) (hdy.trans (ENNReal.ofReal_le_ofReal ?_))
     · intro ω hω
-      simp only [Set.mem_setOf_eq] at hω ⊢
+      simp only [Set.mem_ofPred_eq] at hω ⊢
       have hVval : V (0 + n) ω - V 0 ω = W := by
         rw [zero_add]
         simp only [hV, hW]
@@ -1167,7 +1167,7 @@ theorem exists_quadratic_producer : QuadraticProducer.{u} := by
     have hball : ∀ j ≤ n, euclidNorm (X j ω) ≤ (m : ℝ) + 1 := fun j hj =>
       (euclidNorm_le_maxRadius (fun j => X j ω) hj).trans hsm.le
     refine Set.mem_iUnion₂.mpr ⟨m, Finset.mem_range.mpr (Nat.lt_succ_of_le hmn), ?_⟩
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     have hQ : quadraticMartingale d ε ξ (fun j => X j ω) n = M m n ω := by
       rw [hk m hball]
       exact quadraticMartingale_eq_driftDynkin hd1 ε ξ hξ0 X ω hs n
@@ -1351,17 +1351,17 @@ theorem measurableSet_section5Event {Ω : Type*} [MeasurableSpace Ω] {X : ℕ �
   have h1 : Section5Event Ψ ε ξ K P X n =
       {ω | PathTyping d (fun j => X j ω)} ∩ {ω | Pre (fun j => X j ω)} := by
     ext ω
-    simp only [Section5Event, hPre, Set.mem_setOf_eq, Set.mem_inter_iff]
+    simp only [Section5Event, hPre, Set.mem_ofPred_eq, Set.mem_inter_iff]
   have h2 : {ω | Pre (fun j => X j ω)} = pastPath X n ⁻¹' {p | Pre (extendPath p)} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     exact constituents_congr Ψ ε ξ K P n fun j hj => (extendPath_pastPath X hj ω).symm
   have h3 : MeasurableSet {ω | PathTyping d (fun j => X j ω)} := by
     have hset : {ω | PathTyping d (fun j => X j ω)} =
         X 0 ⁻¹' {0} ∩ ⋂ j : ℕ, (fun ω => (X (j + 1) ω, X j ω)) ⁻¹'
           {q : Site d × Site d | q.1 - q.2 ∈ unitSteps d} := by
       ext ω
-      simp only [PathTyping, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage,
+      simp only [PathTyping, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage,
         Set.mem_singleton_iff, Set.mem_iInter]
     rw [hset]
     refine (hX 0 (measurableSet_singleton _)).inter (MeasurableSet.iInter fun j => ?_)
@@ -1489,10 +1489,10 @@ theorem contact_on_section5Event (hcoarse : norm_coarse_bounds.{u})
       (by positivity) (by positivity) ?_
     · intro ω hω
       by_contra hnot
-      simp only [Set.mem_union, not_or, Set.mem_setOf_eq] at hnot
+      simp only [Set.mem_union, not_or, Set.mem_ofPred_eq] at hnot
       obtain ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩ := hnot
       apply hω
-      simp only [Section5Event, Set.mem_setOf_eq]
+      simp only [Section5Event, Set.mem_ofPred_eq]
       refine ⟨not_not.mp h7, not_not.mp h1, not_not.mp h2, ?_, ?_, not_not.mp h5, ?_, ?_⟩
       · intro s t hst htn
         exact not_lt.mp fun hlt => h3 ⟨s, t, hst, htn, hlt⟩

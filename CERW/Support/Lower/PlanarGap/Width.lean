@@ -167,7 +167,7 @@ theorem gaussianReal_Icc_tendsto_zero :
     Tendsto (fun k : ℕ => gaussianReal 0 (1 / 2)
       (Set.Icc (-(1 / ((k : ℝ) + 1))) (1 / ((k : ℝ) + 1)))) atTop (𝓝 0) := by
   have h := tendsto_measure_Icc_add_inv (gaussianReal 0 (1 / 2)) 0
-  haveI : NullSingletonClass (gaussianReal 0 (1 / 2)) :=
+  have : NullSingletonClass (gaussianReal 0 (1 / 2)) :=
     nullSingletonClass_gaussianReal (by norm_num)
   have h0 : gaussianReal 0 (1 / 2) (Set.Icc (-(0 : ℝ)) 0) = 0 := by
     rw [neg_zero, Set.Icc_self, measure_singleton]
@@ -187,7 +187,7 @@ theorem limsup_measure_abs_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω
     rw [Measure.map_apply_of_aemeasurable (h.forall_aemeasurable n) measurableSet_Icc]
     congr 1
     ext ω
-    simp only [Set.mem_preimage, Set.mem_Icc, Set.mem_setOf_eq, abs_le]
+    simp only [Set.mem_preimage, Set.mem_Icc, Set.mem_ofPred_eq, abs_le]
   simpa only [h2] using h1
 
 /-! ### The scalar small-ball bound -/
@@ -522,7 +522,7 @@ theorem gap_in_power_window {ε : ℝ} (hε0 : 0 < ε) (hεd : ε < 1 / ((2 : �
       (Eventually.of_forall fun n => bot_le) ?_
     refine Eventually.of_forall fun n => ?_
     refine le_trans (measure_mono fun ω hω => ?_) (measure_union_le _ _)
-    simp only [E, Set.mem_compl_iff, Set.mem_setOf_eq, not_and_or, not_le] at hω
+    simp only [E, Set.mem_compl_iff, Set.mem_ofPred_eq, not_and_or, not_le] at hω
     rcases hω with h | h
     · exact Or.inl h
     · exact Or.inr h

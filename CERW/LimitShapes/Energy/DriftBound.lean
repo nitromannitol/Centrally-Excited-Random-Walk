@@ -73,7 +73,7 @@ theorem exists_path_square_drift_bound {d : ℕ} (hd : 2 ≤ d)
     refine ⟨Λ * G * P + 1, by positivity, ?_⟩
     intro R hR X n hn hX hcard ξ hξ y hy
     have hs := hsum R hR (departureRange X n) ξ hξ y
-    simp only [if_true] at hs ⊢
+    simp only [ite_true] at hs ⊢
     calc
       _ ≤ Λ * G * _ := hs
       _ ≤ Λ * G * (P * R) :=
@@ -90,7 +90,7 @@ theorem exists_path_square_drift_bound {d : ℕ} (hd : 2 ≤ d)
       have hj' := hX j (Finset.mem_range.mp hj)
       exact (CERW.Support.Occupation.euclidNorm_sub_le _ _).trans (by linarith)
     have hs := hsum R hR (departureRange X n) ξ hξ y
-    simp only [if_neg hd2] at hs ⊢
+    simp only [ite_eq_right hd2] at hs ⊢
     have hexp : (3 : ℝ) - 2 * d ≤ -(d : ℝ) := by
       have : (3 : ℝ) ≤ d := by exact_mod_cast (show 3 ≤ d by omega)
       linarith

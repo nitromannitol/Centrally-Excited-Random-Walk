@@ -73,7 +73,7 @@ theorem exists_uniform_kernel_freedman {d : ℕ} (hd : 2 ≤ d)
           (fun z => latticeKernel d (z - y)) (fun z => latticeKernel d (z - y))
           (X · ω) t * Real.log N) + Real.log N)} ⊆ ⋃ a ∈ T, E a := by
     intro ω hbad
-    simp only [Set.mem_setOf_eq, not_forall] at hbad
+    simp only [Set.mem_ofPred_eq, not_forall] at hbad
     obtain ⟨t, ht, y, hy, hbad⟩ := hbad
     simp only [Set.mem_iUnion]
     refine ⟨(t, y), Finset.mem_product.mpr

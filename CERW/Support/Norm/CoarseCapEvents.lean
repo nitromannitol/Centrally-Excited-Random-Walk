@@ -327,7 +327,7 @@ theorem measurableSet_of_agree {Ω : Type*} [MeasurableSpace Ω] {X : ℕ → Ω
   have hset : {ω | P (fun j => X j ω)} =
       CERW.Support.Law.pastPath X n ⁻¹' {q | P (CERW.Support.Law.extendPath q)} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     exact hP _ _ fun j hj => (CERW.Support.Law.extendPath_pastPath X hj ω).symm
   rw [hset]
   exact CERW.Support.Law.measurable_pastPath hX n
@@ -439,7 +439,7 @@ theorem measurableSet_capEvent {Ω : Type*} [MeasurableSpace Ω] {X : ℕ → Ω
             (fun z => (k : ℝ) * normMax Ψ - normMax Ψ < inner ℝ q (toSpace z)),
           (localTime (fun j => X j ω) n z : ℝ)) + Real.log n)} := by
     ext ω
-    simp only [CapEvent, Set.mem_setOf_eq, Set.mem_inter_iff, and_assoc]
+    simp only [CapEvent, Set.mem_ofPred_eq, Set.mem_inter_iff, and_assoc]
   rw [this]
   exact ((hstart.inter hsteps).inter hvec).inter hhs
 

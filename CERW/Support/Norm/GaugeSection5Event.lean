@@ -238,7 +238,7 @@ theorem exists_estimates7_failure_bound (hd : 2 ≤ d) (hΨ : GaugeContactShape.
     (mul_nonneg (by positivity) hnp) (le_of_eq (by ring))
   intro ω hω
   by_contra hnot
-  simp only [Set.mem_union, not_or, Set.mem_setOf_eq] at hnot
+  simp only [Set.mem_union, not_or, Set.mem_ofPred_eq] at hnot
   obtain ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩ := hnot
   apply hω
   unfold Estimates7
@@ -358,7 +358,7 @@ theorem canonicalProjection_gauge_eq (hd : 2 ≤ d) (hΨ : GaugeContactShape.Adm
   have hex : ∃ z, gauge K z ≤ r ∧ ∀ v, gauge K v ≤ r → inner ℝ (y - z) (v - z) ≤ 0 :=
     ⟨nearestMapAt (by omega) hΨ hr y, hspec.1 y, hspec.2 y⟩
   classical
-  rw [CERW.Support.Norm.Section5Localization.canonicalProjection, dif_pos hex]
+  rw [CERW.Support.Norm.Section5Localization.canonicalProjection, dite_eq_left hex]
   exact CERW.Support.Norm.ContactEvent.nearest_unique (Ψ := gauge K) hex.choose_spec.1
     (hspec.1 y) hex.choose_spec.2 (hspec.2 y)
 
@@ -425,7 +425,7 @@ theorem section5Event_ae_eq [MeasurableSpace Ω] {μ : Measure Ω} (hd : 2 ≤ d
     (hX : IsDriftCERW μ ε ξ X) (n : ℕ) :
     CERW.Support.Norm.ContactEvent.Section5Event (gauge K) ε ξ E (projectionAtScale hd hΨ hε n)
         X n =ᵐ[μ] EventAtScale hd hΨ hε ξ E X n := by
-  rw [Filter.eventuallyEq_set]
+  rw [Filter.eventuallyEqSet_iff]
   filter_upwards [CERW.Support.Norm.Section5Localization.ae_legal_of_isDriftCERW hX] with ω hω
   exact ⟨fun h => h.2, fun h => ⟨hω, h⟩⟩
 
@@ -452,10 +452,10 @@ theorem projectionDirections_eq_sourceProjectionDirections (ε : ℝ) (n : ℕ)
       (toSpace a - P (toSpace a)) =
       GaugeContactShape.Projection.projDir K P (toSpace a) := fun a => by
     rw [GaugeContactShape.Projection.projDir, div_eq_mul_inv, mul_smul]
-  ext q
   simp only [CERW.Support.Norm.ContactEvent.projectionDirections,
-    GaugeFiniteEvents.sourceProjectionDirections, Finset.mem_image, Finset.mem_filter, hf,
+    GaugeFiniteEvents.sourceProjectionDirections, hf,
     CERW.Support.Norm.ContactEvent.scale, coarseScale]
+  congr!
 
 /-- **A path of the event has the estimates of the source.** The compensated-path bound and the
 half-space bounds in the directions of the source, with the constant `max {C_vec, C_lin}`, are

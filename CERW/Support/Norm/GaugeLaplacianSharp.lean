@@ -386,7 +386,7 @@ theorem measure_ball_le_gauge_sharp (hd : 1 ≤ d) (hK : IsCompact K) (hc : Conv
     (hR : 0 < R) :
     m (ball y R) ≤
       ENNReal.ofReal (2 ^ (d + 1) * unitBallVolume d * normMax (gauge K) * R ^ (d - 1)) := by
-  haveI := hm
+  have := hm
   obtain ⟨φ, hφ, hcs, hnn, h1, hgrad, hzero⟩ := exists_cutoff y hR
   have hint : Integrable φ m := hφ.continuous.integrable_of_hasCompactSupport hcs
   have hle : m.real (ball y R) ≤ ∫ v, φ v ∂m := by

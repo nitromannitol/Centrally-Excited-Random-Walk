@@ -228,7 +228,7 @@ theorem exists_inner_of_mass (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {b : Site 
   have hq : Cq ≤ max Ci Cq := le_max_right _ _
   refine ⟨hrad.trans (mul_le_mul_of_nonneg_right hi hQ), fun y hy => hin ?_, hAV,
     hvol.trans ?_, fun y => (hprof y).trans ?_, z, hzA, hzn.trans_le ?_⟩
-  · simp only [Set.mem_setOf_eq] at hy ⊢
+  · simp only [Set.mem_ofPred_eq] at hy ⊢
     exact lt_of_lt_of_le hy (by gcongr)
   · exact ENNReal.ofReal_le_ofReal (by gcongr)
   · gcongr

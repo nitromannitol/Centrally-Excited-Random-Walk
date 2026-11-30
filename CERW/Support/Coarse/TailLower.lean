@@ -68,7 +68,7 @@ theorem tail_le_sum_rpow (hd : 1 ≤ d) (X : ℕ → Site d) (n : ℕ) {r b : �
     obtain ⟨hxdep, hxr⟩ := hx
     constructor
     · exact Set.mem_iUnion₂.mpr ⟨x, hxdep, hvx⟩
-    · simp only [Set.mem_setOf_eq]
+    · simp only [Set.mem_ofPred_eq]
       have hbound : euclidNorm x - Real.sqrt d / 2 ≤ ‖v‖ :=
         euclidNorm_sub_sqrt_div_two_le_norm hvx
       linarith
@@ -79,7 +79,7 @@ theorem tail_le_sum_rpow (hd : 1 ≤ d) (X : ℕ → Site d) (n : ℕ) {r b : �
       ⋃ x ∈ (departureRange X n).filter (fun x => r + 3 < euclidNorm x), cell x := by
     intro v hv
     obtain ⟨hv1, hv2⟩ := hv
-    rw [Set.mem_setOf_eq] at hv2
+    rw [Set.mem_ofPred_eq] at hv2
     have hxc : cellCenter v ∈ departureRange X n := (mem_cellSet_iff X n v).mp hv1
     refine Set.mem_iUnion₂.mpr ⟨cellCenter v, ?_, mem_cell_cellCenter v⟩
     rw [Finset.mem_filter]

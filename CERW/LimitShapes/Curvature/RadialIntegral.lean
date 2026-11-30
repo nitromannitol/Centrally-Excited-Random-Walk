@@ -92,7 +92,7 @@ theorem weighted_radial_integral_identity {d : ℕ} (hd : 3 ≤ d)
     rw [ae_iff]
     convert volume_span_unit_vector_eq_zero hd u hu using 2
     ext v
-    simp only [Set.mem_setOf_eq, not_not, SetLike.mem_coe]
+    simp only [Set.mem_ofPred_eq, not_not, SetLike.mem_coe]
   have hpoint : ∀ᵐ v ∂volume.restrict E,
       T ^ (d - 2) * f T v - t ^ (d - 2) * f t v =
         ((d : ℝ) - 2) * ∫ s in t..T, s ^ (d - 3) * k s v := by

@@ -200,7 +200,7 @@ private lemma min_cube_sq_le (t δ x : ℝ) (hδ : 0 ≤ δ) :
       _ ≤ δ * |t| ^ 3 * x ^ 2 + t ^ 2 * x ^ 2 * (if δ < |x| then 1 else 0) := by
           have : 0 ≤ t ^ 2 * x ^ 2 * (if δ < |x| then 1 else 0) := by positivity
           linarith
-  · rw [if_pos hx, mul_one]
+  · rw [ite_eq_left hx, mul_one]
     have htx : (t * x) ^ 2 = t ^ 2 * x ^ 2 := by ring
     calc min (|t * x| ^ 3) ((t * x) ^ 2) ≤ (t * x) ^ 2 := min_le_right _ _
       _ = t ^ 2 * x ^ 2 := htx
@@ -362,8 +362,8 @@ theorem cexp_increment_step_bound :
         = fun ω => X ω ^ 2 * (if δ < |X ω| then 1 else 0) := by
       funext ω
       by_cases h : δ < |X ω|
-      · rw [Set.indicator_of_mem (by simpa [Set.mem_preimage] using h), if_pos h, mul_one]
-      · rw [Set.indicator_of_notMem (by simpa [Set.mem_preimage] using h), if_neg h, mul_zero]
+      · rw [Set.indicator_of_mem (by simpa [Set.mem_preimage] using h), ite_eq_left h, mul_one]
+      · rw [Set.indicator_of_notMem (by simpa [Set.mem_preimage] using h), ite_eq_right h, mul_zero]
     rwa [hcongr] at h
   have hBfun : Integrable (fun ω => K * Real.exp (t ^ 2 * c / 2) *
       (4 * (δ * |t| ^ 3 * X ω ^ 2 +

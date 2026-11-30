@@ -53,7 +53,7 @@ lemma continuousAt_integral_of_compact (hK : IsCompact K) (hE : MeasurableSet E)
     (hEK : E ⊆ K) (hfin : μ E ≠ ⊤) (hU : IsOpen U)
     (hc : ∀ y ∈ U, ∀ v ∈ K, ContinuousAt (Function.uncurry F) (y, v))
     {x : V} (hx : x ∈ U) : ContinuousAt (fun y => ∫ v in E, F y v ∂μ) x := by
-  letI : IsFiniteMeasure (μ.restrict E) := ⟨by simpa using hfin.lt_top⟩
+  let : IsFiniteMeasure (μ.restrict E) := ⟨by simpa using hfin.lt_top⟩
   obtain ⟨s, hs, -, C, hC⟩ := integral_compact_local_bound hK hE hEK hfin hU hc hx
   apply continuousAt_of_dominated (bound := fun _ => C)
   · filter_upwards [hs] with y hy using (hC y hy).1.aestronglyMeasurable
@@ -75,7 +75,7 @@ lemma hasFDerivAt_integral_of_compact {F' : V → V → V →L[ℝ] W}
     (hd : ∀ y ∈ U, ∀ v ∈ K, HasFDerivAt (fun z => F z v) (F' y v) y)
     {x : V} (hx : x ∈ U) :
     HasFDerivAt (fun y => ∫ v in E, F y v ∂μ) (∫ v in E, F' x v ∂μ) x := by
-  letI : IsFiniteMeasure (μ.restrict E) := ⟨by simpa using hfin.lt_top⟩
+  let : IsFiniteMeasure (μ.restrict E) := ⟨by simpa using hfin.lt_top⟩
   obtain ⟨s, hs, hsU, C, hC⟩ := integral_compact_local_bound hK hE hEK hfin hU hc' hx
   obtain ⟨t, ht, -, D, hD⟩ := integral_compact_local_bound hK hE hEK hfin hU hc hx
   apply hasFDerivAt_integral_of_dominated_of_fderiv_le hs

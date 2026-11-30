@@ -39,14 +39,14 @@ theorem abs_stoppedQuadratic_increment_le {d : ℕ} {ε R Λ : ℝ}
   classical
   rw [stoppedQuadratic_succ_sub]
   by_cases hstay : ∀ k ≤ n, LatticeProb.euclidNorm (X k) < R
-  · rw [if_pos hstay]
+  · rw [ite_eq_left hstay]
     have hpos : ‖toSpace (X n)‖ ≤ R := by
       rw [norm_toSpace]
       exact (hstay n le_rfl).le
     have hdrift : ‖if X n ∉ departureRange X n then ξ (X n) else 0‖ ≤ Λ := by
       by_cases hnew : X n ∉ departureRange X n
-      · simpa only [if_pos hnew] using hξ
-      · simpa only [if_neg hnew, norm_zero] using hΛ
+      · simpa only [ite_eq_left hnew] using hξ
+      · simpa only [ite_eq_right hnew, norm_zero] using hΛ
     have hsum : ‖toSpace (X (n + 1)) - toSpace (X n) +
         ε • (if X n ∉ departureRange X n then ξ (X n) else 0)‖ ≤ 1 + ε * Λ := by
       calc
@@ -66,7 +66,7 @@ theorem abs_stoppedQuadratic_increment_le {d : ℕ} {ε R Λ : ℝ}
       _ ≤ 2 * (R * (1 + ε * Λ)) := by
         gcongr
       _ = 2 * R * (1 + ε * Λ) := by ring
-  · rw [if_neg hstay, abs_zero]
+  · rw [ite_eq_right hstay, abs_zero]
     positivity
 
 /-- A subgradient drift vanishing at the origin gives the norm-dependent increment bound. -/

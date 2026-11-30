@@ -46,7 +46,7 @@ lemma nw_weighted_fieldPotential_le (hd : 2 ≤ d) {χ : ℝ → ℝ} (hχm : Me
         χ ‖ζ‖ * ∫ v in F, inner ℝ (unitDir v) (newtonField (v - y₀ - ζ)) ≤
       (∫ ζ : EuclideanSpace ℝ (Fin d), χ ‖ζ‖) *
         ∫ v in F, max (inner ℝ (unitDir v) (v - y₀) / ‖v - y₀‖ ^ d) 0 := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hg : Measurable (unitDir : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) :=
     measurable_norm.inv.smul measurable_id
   have hI := nw_integrable_weight_fieldPair hd hχm hχ0 hM hχi hg norm_unitDir_le hFfin y₀

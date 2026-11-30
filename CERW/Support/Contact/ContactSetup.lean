@@ -53,7 +53,7 @@ private theorem exists_contact_setup_core (hd : 2 ≤ d) (X : ℕ → Site d) (n
   dsimp only
   set b : ℝ := sInf ((fun y : EuclideanSpace ℝ (Fin d) => ‖y‖) '' (cellSet X n)ᶜ)
     with hbdef
-  haveI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   have hRpos : 0 < R := lt_of_lt_of_le zero_lt_one hR
   obtain ⟨y₁, hy₁⟩ :=
     (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin d))) (r := R)).mpr hRpos.le

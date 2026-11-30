@@ -449,7 +449,7 @@ private lemma nextMean_sq_of_srw (hd : 1 ≤ d) (ε : ℝ) (x : ℕ → Site d) 
     (h : ¬(x t ≠ 0 ∧ x t ∉ (range t).image x)) :
     nextMean ε (fun z : Site d => euclidNorm z ^ 2) x t = euclidNorm (x t) ^ 2 + 1 := by
   have h1 := sum_stepProb_mul ε x t (fun z : Site d => euclidNorm z ^ 2)
-  rw [if_neg h, sub_zero] at h1
+  rw [ite_eq_right h, sub_zero] at h1
   exact h1.trans (walkOp_sq_euclidNorm hd (x t))
 
 /-- At a time that is not a first departure from a nonzero site, the mean square of the
@@ -463,7 +463,7 @@ private lemma sum_stepProb_mul_sq_of_srw (hd : 1 ≤ d) (ε : ℝ) (x : ℕ → 
   rw [nextMean_sq_of_srw hd ε x t h]
   have hsrw : ∀ e, stepProb d ε x t e = srwStep d e := by
     intro e
-    rw [stepProb, if_neg h]
+    rw [stepProb, ite_eq_right h]
   simp_rw [hsrw]
   rw [sum_srwStep_mul (fun z : Site d => (euclidNorm z ^ 2 - (euclidNorm (x t) ^ 2 + 1)) ^ 2)
     (x t), walkOp, nbrSum]
@@ -736,12 +736,12 @@ private theorem exists_truncated_martingale (hd : 1 ≤ d) (hε : 0 ≤ ε)
     have hLt' := hLt t (Finset.mem_range.mp ht)
     rw [hξone _ hLt', one_pow, one_mul]
     by_cases hfresh : X t ω ≠ 0 ∧ X t ω ∉ (range t).image (fun i => X i ω)
-    · rw [if_pos hfresh]
+    · rw [ite_eq_left hfresh]
       have := sum_stepProb_mul_sq_nonneg hε hεd (fun j => X j ω) t
         (nextMean ε f (fun j => X j ω) t)
       simp only [mul_zero]
       exact mul_nonneg (sq_nonneg _) this
-    · rw [if_neg hfresh]
+    · rw [ite_eq_right hfresh]
       have h4 := sum_stepProb_mul_sq_of_srw hd ε (fun j => X j ω) t hfresh
       simp only [hf]
       rw [h4]
@@ -923,7 +923,7 @@ private lemma measurableSet_path {Ω : Type*} [MeasurableSpace Ω] {X : ℕ → 
     MeasurableSet {ω | P (fun j => X j ω)} := by
   have hset : {ω | P (fun j => X j ω)} = pastPath X n ⁻¹' {p | P (extendPath p)} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     exact hP _ _ fun i hi => (extendPath_pastPath X hi ω).symm
   rw [hset]
   exact measurable_pastPath hX n (Set.to_countable _).measurableSet
@@ -1383,7 +1383,7 @@ private theorem fluct_consequence (hfluct : fluctuation_rates.{u}) {ε : ℝ} (h
   refine le_trans (measure_mono ?_) (hprob μ X hX n hn)
   intro ω hω hgood
   apply hω
-  simp only [if_true] at hgood
+  simp only [ite_true] at hgood
   obtain ⟨⟨-, hmax⟩, -, hloc⟩ := hgood
   rw [hr n]
   exact ⟨hmax, hloc⟩

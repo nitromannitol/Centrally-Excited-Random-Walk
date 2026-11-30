@@ -33,6 +33,6 @@ theorem ae_eventually_of_polynomial_bound {Ω : Type u} [MeasurableSpace Ω]
     (lt_of_le_of_lt (ENNReal.tsum_le_tsum hs) hsum.tsum_ofReal_lt_top).ne
   filter_upwards [ae_eventually_notMem hfinite] with ω hω
   filter_upwards [hω, eventually_ge_atTop 2] with n hn hn2
-  simpa only [s, if_pos hn2, Set.mem_setOf_eq, not_not] using hn
+  simpa only [s, ite_eq_left hn2, Set.mem_ofPred_eq, not_not] using hn
 
 end CERW.LimitShapes.Curvature

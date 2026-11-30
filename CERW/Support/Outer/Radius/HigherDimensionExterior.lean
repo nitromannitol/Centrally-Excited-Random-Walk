@@ -221,7 +221,7 @@ theorem high_exterior (hd : 3 ≤ d) (hN : NewtonConv d) (hnear : near_far) {ε 
   have hlg0 : 0 ≤ Real.log n := by linarith
   have hj := CERW.Support.Occupation.euclidNorm_le_of_steps Y hP.start hP.step
   have hq : qrate d ε n = Real.log n / radius d ε n := by
-    rw [qrate, if_neg (by omega)]
+    rw [qrate, ite_eq_right (by omega)]
   have hrq : radius d ε n * qrate d ε n = Real.log n := by
     rw [hq]
     field_simp

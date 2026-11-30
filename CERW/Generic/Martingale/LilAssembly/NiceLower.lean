@@ -84,7 +84,7 @@ theorem mem_blockEvent_succ {Ω : Type*} (M V : ℕ → Ω → ℝ) (θ δ : ℝ
     ω ∈ blockEvent M V θ δ (k + 1) ↔
       (1 - δ / 2) * Real.sqrt (1 - 1 / θ) * lilScale (θ ^ (k + 1)) ≤
         M (firstPassage V (θ ^ (k + 1)) ω).untopA ω - M (firstPassage V (θ ^ k) ω).untopA ω := by
-  simp only [blockEvent, Nat.add_one_ne_zero, if_false, Nat.add_sub_cancel, Set.mem_setOf_eq]
+  simp only [blockEvent, Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel, Set.mem_ofPred_eq]
   rfl
 
 /-- The lower bound for padded data, from the conditional lower bound for the blocks. -/

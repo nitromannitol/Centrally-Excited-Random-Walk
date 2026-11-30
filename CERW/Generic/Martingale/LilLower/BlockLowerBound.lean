@@ -32,7 +32,7 @@ private lemma measurable_blockLimit {Ω : Type u} {m0 : MeasurableSpace Ω} {ℱ
     (measurable_stoppedValue hprog hρ).mono hρ.measurableSpace_le le_rfl
   have h2 : Measurable (stoppedValue M σ) :=
     (measurable_stoppedValue hprog hσ).mono hσ.measurableSpace_le le_rfl
-  exact (h1.sub h2).indicator ((hσ.measurableSet F).1 hF).1
+  exact (h1.sub h2).indicator ((iSup_le ℱ.le) F ((hσ.measurableSet F).1 hF).1)
 
 /-- The partial sums of the block increments eventually equal the increment of `M` between `σ` and
 `ρ` on `F`, at every point where `ρ` is finite. -/
@@ -94,8 +94,8 @@ theorem block_lower_bound {η : ℝ} (hη : 0 < η) :
   refine ⟨ρ₀, ε₀, A₀, hρ₀, hε₀, ?_⟩
   intro Ω m0 μ _ ℱ M _hM hL2 σ ρ hσ hρ _hσρ _hfin F _hF _hμF b _hb _hbound v a r hv ha hr hrρ
     hvar hlow hA hab
-  haveI := cond_isProbabilityMeasure _hμF
-  have hF0 : MeasurableSet F := ((hσ.measurableSet F).1 _hF).1
+  have := cond_isProbabilityMeasure _hμF
+  have hF0 : MeasurableSet F := (iSup_le ℱ.le) F ((hσ.measurableSet F).1 _hF).1
   have hac : μ[|F] ≪ μ := cond_absolutelyContinuous
   refine mul_toReal_le_of_cond μ hF0 _hμF ha (H (μ[|F]) ℱ (blockIncrement M σ ρ F) b _
     (measurable_blockLimit _hM hσ hρ _hF)

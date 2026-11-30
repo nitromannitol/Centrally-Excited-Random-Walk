@@ -149,7 +149,7 @@ theorem volume_sublevel (hΨ : IsNorm Ψ) {ρ : ℝ} (hρ : 0 < ρ) :
       ρ • {y : EuclideanSpace ℝ (Fin d) | Ψ y < 1} := by
     ext y
     rw [Set.mem_smul_set_iff_inv_smul_mem₀ hρ.ne']
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [hΨ.smul, abs_of_pos (inv_pos.mpr hρ), inv_mul_lt_iff₀ hρ, mul_one]
   rw [hset, Measure.addHaar_smul, finrank_euclideanSpace_fin, abs_of_pos (pow_pos hρ d)]
 

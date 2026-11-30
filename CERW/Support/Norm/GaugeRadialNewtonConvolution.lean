@@ -295,7 +295,7 @@ theorem gauge_ball_potential_contact (hd : 2 ≤ d) (hK : IsCompact K) (hc : Con
   · exact CERW.Support.Norm.GaugePotential.gauge_ball_potential_eq_zero hd hK hc h0 ε hb hy₀.ge
   · have hempty : {v : EuclideanSpace ℝ (Fin d) | gauge K v < b} = ∅ := by
       ext v
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
       exact hb.trans (gauge_nonneg v)
     rw [hempty]
     exact normPotential_empty ε (gauge K) y₀
@@ -407,7 +407,7 @@ theorem compl_cellSet_nonempty (hd : 1 ≤ d) (x : ℕ → Site d) (n : ℕ) :
   have hbdd : Bornology.IsBounded (Set.univ : Set (EuclideanSpace ℝ (Fin d))) := by
     rw [← h]
     exact isBounded_cellSet hd x n
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   exact NormedSpace.unbounded_univ ℝ _ hbdd
 
 /-- **The inner threshold of the gauge is the infimum.** `normInnerRadius (gauge K) x n` is the

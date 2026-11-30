@@ -20,7 +20,7 @@ theorem exists_planar_kernel_log_bound :
     (External.potentialKernelAsymptotics_holds 2).1 rfl
   have heq : latticeKernel 2 = b := by
     funext x
-    simpa only [latticeKernel, if_true] using (hb x).limUnder_eq
+    simpa only [latticeKernel, ite_true] using (hb x).limUnder_eq
   rw [heq]
   let a : ℝ := 2 / Real.pi
   let K := ∑ z ∈ ballFinset 2 R, |b z - a * Real.log (1 + euclidNorm z)|
@@ -142,7 +142,7 @@ theorem exists_transient_kernel_bound {d : ℕ} (hd : 3 ≤ d) :
         ← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2)] at hh
       simpa only [mul_comm] using hh
     have he : |latticeKernel d x| = srwGreenInf d x := by
-      rw [latticeKernel, if_neg (by omega), abs_neg,
+      rw [latticeKernel, ite_eq_right (by omega), abs_neg,
         abs_of_nonneg (srwGreenInf_nonneg x)]
     rw [he]
     have hh := mul_le_mul_of_nonneg_left hcomp (add_nonneg ha (abs_nonneg C))

@@ -177,7 +177,7 @@ theorem condExp_path_next_drift (hd : 1 ≤ d) (hε : 0 ≤ ε)
     μ[fun ω => h (pastPath X n ω) (X (n + 1) ω) | pathFiltration hX.measurable n] =ᵐ[μ]
       fun ω => ∑ e ∈ unitSteps d,
         driftStepProb d ε ξ (fun j => X j ω) n e * h (pastPath X n ω) (X n ω + e) := by
-  haveI : IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
+  have : IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
     isMarkovKernel_driftStepKernel hd hε hξ n
   have hmeasY := measurable_pastPath hX.measurable n
   have hfm : StronglyMeasurable (Function.uncurry h) :=
@@ -185,7 +185,7 @@ theorem condExp_path_next_drift (hd : 1 ≤ d) (hε : 0 ≤ ε)
   have hcond := condExp_prod_ae_eq_integral_condDistrib hmeasY
     (hX.measurable (n + 1)).aemeasurable hfm hint
   have hker := condDistrib_ae_eq_of_measure_eq_compProd (μ := μ) (Y := X (n + 1))
-    (pastPath X n) (hX.measurable (n + 1)).aemeasurable (map_pastPath_prod_drift hX n)
+    hmeasY.aemeasurable (hX.measurable (n + 1)).aemeasurable (map_pastPath_prod_drift hX n)
   have hker' : ∀ᵐ ω ∂μ, condDistrib (X (n + 1)) (pastPath X n) μ (pastPath X n ω) =
       driftStepKernel ε ξ n (pastPath X n ω) := ae_of_ae_map hmeasY.aemeasurable hker
   refine hcond.trans ?_
@@ -209,7 +209,7 @@ theorem ae_sub_mem_unitSteps_drift (hd : 1 ≤ d) (hε : 0 ≤ ε)
     (hξ : ∀ z i, ε * |ξ z i| ≤ 1 / (d : ℝ))
     (hX : IsDriftCERW μ ε ξ X) (n : ℕ) : ∀ᵐ ω ∂μ, X (n + 1) ω - X n ω ∈ unitSteps d := by
   classical
-  haveI : IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
+  have : IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
     isMarkovKernel_driftStepKernel hd hε hξ n
   have hmeasY := measurable_pastPath hX.measurable n
   have hmeas : Measurable (fun ω => (pastPath X n ω, X (n + 1) ω)) :=
@@ -220,7 +220,7 @@ theorem ae_sub_mem_unitSteps_drift (hd : 1 ≤ d) (hε : 0 ≤ ε)
   have hpre : {ω | ¬ (X (n + 1) ω - X n ω ∈ unitSteps d)} =
       (fun ω => (pastPath X n ω, X (n + 1) ω)) ⁻¹' S := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, hS, extendPath_pastPath X le_rfl ω]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, hS, extendPath_pastPath X le_rfl ω]
   have hzero : ∀ p, driftStepKernel ε ξ n p (Prod.mk p ⁻¹' S) = 0 := by
     intro p
     change driftNextLaw ε ξ n p _ = 0

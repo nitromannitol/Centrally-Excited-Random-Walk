@@ -158,7 +158,7 @@ theorem outer_core_planar (hd : d = 2) (hnear : near_far) {ε : ℝ}
     CERW.Support.Occupation.euclidNorm_le_of_steps Y hP.start hP.step
   have hRn : R ≤ n := co_maxRadius_le hpath
   have hrq := radius_mul_qrate hd1 hε (by omega : 1 ≤ n)
-  rw [if_pos hd] at hrq
+  rw [ite_eq_left hd] at hrq
   have hbr : |b - r| ≤ Cin * Real.sqrt (r * lg) := by
     have := hI.1
     calc |b - r| ≤ Cin * r * qrate d ε n := this

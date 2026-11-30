@@ -130,11 +130,11 @@ private lemma rate_inv_le {d : ℕ} (hd : 2 ≤ d) {n : ℕ} (hn : 1 ≤ n)
         ^ ((1 : ℝ) / d) := by
   by_cases h2 : d = 2
   · subst d
-    simp only [if_true]
+    simp only [ite_true]
     norm_num
     exact rate_inv_le_planar hn hL
   · have hd3 : 3 ≤ d := by omega
-    simp only [if_neg h2]
+    simp only [ite_eq_right h2]
     exact rate_inv_le_higher hd3 hn hL
 
 /-- The normalizing constant `a` of the fluctuation theorem is positive. -/
@@ -448,12 +448,12 @@ theorem hausdorff_of_good (hd : 2 ≤ d) {ε C : ℝ} (hε : 0 < ε) (hC : 0 ≤
     rw [hQdef]
     by_cases h2 : d = 2
     · rw [h2] at hNdef ⊢
-      simp only [if_true]
+      simp only [ite_true]
       rw [hNdef]
       convert planar_excess_rate (n := (n : ℝ)) (L := L)
         (by exact_mod_cast (show 0 < n by omega)) hLpos using 1
       norm_num
-    · simp only [if_neg h2]
+    · simp only [ite_eq_right h2]
       rw [hNdef]
       convert excess_rate (d := d) (n := (n : ℝ)) (L := L)
         (by omega) (by exact_mod_cast (show 0 < n by omega)) hLpos using 1
@@ -463,11 +463,11 @@ theorem hausdorff_of_good (hd : 2 ≤ d) {ε C : ℝ} (hε : 0 < ε) (hC : 0 ≤
   · intro h2
     subst d
     intro x hx
-    simp only [Set.mem_setOf_eq] at hx
+    simp only [Set.mem_ofPred_eq] at hx
     apply hin
     have hQN : Q * N = (n : ℝ) ^ ((1 : ℝ) / 6) * Real.sqrt L := by
       rw [hQdef]
-      simp only [if_true]
+      simp only [ite_true]
       rw [mul_comm]
       rw [hNdef]
       convert planar_inner_rate (n := (n : ℝ)) (L := L)

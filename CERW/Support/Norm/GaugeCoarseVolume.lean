@@ -135,13 +135,13 @@ private lemma stepMean_ramp_of_top {q : EuclideanSpace ℝ (Fin d)} {a Λ : ℝ}
   by_cases h : x j ≠ 0 ∧ x j ∉ (Finset.range j).image x
   · have hsum : ∑ e ∈ unitSteps d, driftStepProb d ε ξ x j e • toSpace e =
         -(ε • ξ (x j)) := by
-      simp only [driftStepProb, if_pos h]
+      simp only [driftStepProb, ite_eq_left h]
       exact CERW.Support.Drift.sum_driftFirstStep_smul ε (ξ (x j))
-    rw [hsum, if_pos h, inner_neg_right, real_inner_smul_right]
+    rw [hsum, ite_eq_left h, inner_neg_right, real_inner_smul_right]
   · have hsum : ∑ e ∈ unitSteps d, driftStepProb d ε ξ x j e • toSpace e = 0 := by
-      simp only [driftStepProb, if_neg h]
+      simp only [driftStepProb, ite_eq_right h]
       exact CERW.Support.Law.sum_srwStep_smul
-    rw [hsum, if_neg h, inner_zero_right, neg_zero]
+    rw [hsum, ite_eq_right h, inner_zero_right, neg_zero]
 
 /-- Below the level `a - Λ`, the mean increment of the ramp is zero. -/
 private lemma stepMean_ramp_of_bottom {q : EuclideanSpace ℝ (Fin d)} {a Λ : ℝ} (hq : ‖q‖ ≤ Λ)
@@ -226,22 +226,22 @@ private lemma level_inequality {ε α C₁ Λ lg : ℝ} (hd : 1 ≤ d) (hε : 0 
         linarith
       have hmid : ¬ (a - Λ < inner ℝ q (toSpace (x j)) ∧ inner ℝ q (toSpace (x j)) < a + Λ) :=
         fun h => absurd h.2 (not_lt.mpr htop)
-      rw [stepMean_ramp_of_top hq ε ξ x j htop, if_neg hmid, if_pos htop]
+      rw [stepMean_ramp_of_top hq ε ξ x j htop, ite_eq_right hmid, ite_eq_left htop]
       by_cases hf : x j ∉ (Finset.range j).image x
-      · rw [if_pos hf, if_pos ⟨hx_ne, hf⟩]
+      · rw [ite_eq_left hf, ite_eq_left ⟨hx_ne, hf⟩]
         have := mul_le_mul_of_nonneg_left (hα' j (Finset.mem_range.mp hj) htop) hε.le
         linarith
-      · rw [if_neg hf, if_neg (fun h => hf h.2)]
+      · rw [ite_eq_right hf, ite_eq_right (fun h => hf h.2)]
         simp
     · by_cases hbot : inner ℝ q (toSpace (x j)) ≤ a - Λ
       · have hmid : ¬ (a - Λ < inner ℝ q (toSpace (x j)) ∧
             inner ℝ q (toSpace (x j)) < a + Λ) :=
           fun h => absurd h.1 (not_lt.mpr hbot)
-        rw [stepMean_ramp_of_bottom hq _ x j hbot, if_neg hmid, if_neg htop]
+        rw [stepMean_ramp_of_bottom hq _ x j hbot, ite_eq_right hmid, ite_eq_right htop]
         simp
       · have hmid : a - Λ < inner ℝ q (toSpace (x j)) ∧ inner ℝ q (toSpace (x j)) < a + Λ :=
           ⟨not_le.mp hbot, not_le.mp htop⟩
-        rw [if_pos hmid, if_neg htop, ite_self, mul_zero]
+        rw [ite_eq_left hmid, ite_eq_right htop, ite_self, mul_zero]
         have hp0 : ∀ e, 0 ≤ driftStepProb d ε ξ x j e :=
           CERW.Support.Drift.driftStepProb_nonneg hε.le hξ x j
         have habs := abs_stepMean_ramp_le q a (driftStepProb d ε ξ) x j hp0
@@ -364,9 +364,9 @@ private lemma inner_sub_le_of_drift {ε : ℝ} (hε : 0 ≤ ε) (ξ : Site d →
     rw [inner_sum]
     refine Finset.sum_nonneg fun j hj => ?_
     by_cases hdep : x j ∉ departureRange x j
-    · simp only [hf, if_pos hdep]
+    · simp only [hf, ite_eq_left hdep]
       exact hxi j (Finset.mem_Ico.mp hj).1 (Finset.mem_Ico.mp hj).2 hdep
-    · simp only [hf, if_neg hdep, inner_zero_right, le_refl]
+    · simp only [hf, ite_eq_right hdep, inner_zero_right, le_refl]
   have hinner : inner ℝ u (compensatedPath ε ξ x t - compensatedPath ε ξ x s) =
       inner ℝ u (toSpace (x t) - toSpace (x s)) +
         ε * inner ℝ u (∑ j ∈ Finset.Ico s t, f j) := by
@@ -1778,7 +1778,7 @@ private theorem inradius_facts (hd : 1 ≤ d) (hK : IsCompact K) (hcv : Convex �
   have hcont : Continuous (gauge K) := (lipschitzWith_gauge hK hcv h0).continuous
   have hnn : ∀ y, 0 ≤ (gauge K) y := fun y => gauge_nonneg y
   have hne : (Dᶜ).Nonempty := by
-    haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+    have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
       Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
     rw [Set.nonempty_compl]
     rintro rfl
@@ -2105,7 +2105,7 @@ private theorem integral_cone (hd : 1 ≤ d) (hK : IsCompact K) (hcv : Convex �
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - (gauge K) a) 0} =
           {a | (gauge K) a < b - t} := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff]
+        simp only [Set.mem_ofPred_eq, lt_max_iff]
         constructor
         · rintro (h | h)
           · linarith
@@ -2116,7 +2116,7 @@ private theorem integral_cone (hd : 1 ≤ d) (hK : IsCompact K) (hcv : Convex �
         max_eq_left (by linarith : 0 ≤ b - t)]
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - (gauge K) a) 0} = ∅ := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
+        simp only [Set.mem_ofPred_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
           not_lt]
         exact ⟨by linarith [hnn a], ht0.le⟩
       rw [hset, max_eq_right (by linarith : b - t ≤ 0), zero_pow (by omega)]

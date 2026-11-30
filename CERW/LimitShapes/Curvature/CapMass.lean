@@ -33,7 +33,7 @@ theorem cap_measure_le_of_curvature {d : ℕ} (hd : 2 ≤ d)
       simpa only [Metric.mem_closedBall, dist_zero_right] using (hband v hv).2)
   have hsub : E ⊆ {v | b ≤ ‖v‖ ∧ ‖v‖ ≤ b + (A - b)} := by
     intro v hv
-    simpa only [hsum, Set.mem_setOf_eq] using hband v hv
+    simpa only [hsum, Set.mem_ofPred_eq] using hband v hv
   have htb : 2 * t ≤ b + (A - b) := by rw [hsum]; linarith
   have hy : A ≤ ‖(A + 4 * t) • u‖ := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), hu, mul_one]

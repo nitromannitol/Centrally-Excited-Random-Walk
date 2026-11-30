@@ -151,7 +151,7 @@ private lemma integrableOn_rpow_two_sub (hd : 2 ≤ d) {D : Set (EuclideanSpace 
     (hD : MeasurableSet D) (hDfin : volume D ≠ ⊤) (y : EuclideanSpace ℝ (Fin d)) {R : ℝ}
     (hR : ∀ v ∈ D, ‖v - y‖ ≤ R) :
     IntegrableOn (fun v => ‖v - y‖ ^ (2 - (d : ℝ))) D := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   obtain ⟨hint, _⟩ := integrableOn_and_setIntegral_le (d := d) (by omega) hD hDfin y
   have hmeas : Measurable (fun v : EuclideanSpace ℝ (Fin d) => ‖v - y‖ ^ (2 - (d : ℝ))) :=
     (measurable_norm.comp (measurable_id.sub_const y)).pow_const _

@@ -71,15 +71,15 @@ private lemma sum_inner_unitDir_ge {Ω : Type*} (X : ℕ → Ω → Site d) (ω 
       simp only [inner_zero_right] at hb'
       linarith
     by_cases hfresh : X j ω ∉ (range j).image (fun i => X i ω)
-    · rw [if_pos (show X j ω ≠ 0 ∧ X j ω ∉ (range j).image (fun i => X i ω)
-          from ⟨hxj, hfresh⟩), if_pos hfresh]
+    · rw [ite_eq_left (show X j ω ≠ 0 ∧ X j ω ∉ (range j).image (fun i => X i ω)
+          from ⟨hxj, hfresh⟩), ite_eq_left hfresh]
       have hlt : b / r < inner ℝ v (unitDir (toSpace (X j ω))) :=
         div_lt_inner_unitDir hb (hsite j hj).1 (by simpa only [norm_toSpace] using (hsite j hj).2)
       simp only [mul_one]
       linarith
     · have hcond : ¬(X j ω ≠ 0 ∧ X j ω ∉ (range j).image (fun i => X i ω)) :=
         fun h => hfresh h.2
-      rw [if_neg hcond, if_neg hfresh]
+      rw [ite_eq_right hcond, ite_eq_right hfresh]
       simp
   calc κ * (freshCount (fun j => X j ω) s t : ℝ)
       = κ * (∑ j ∈ Ico s t,

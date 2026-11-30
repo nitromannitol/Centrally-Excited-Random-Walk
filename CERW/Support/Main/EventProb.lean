@@ -145,9 +145,9 @@ theorem exists_event_prob (hd : 2 ≤ d) {b : Site d → ℝ} {h : ℝ → ℝ} 
     rw [Set.mem_union, Set.mem_union, Set.mem_union, Set.mem_union, Set.mem_union, Set.mem_union,
       not_or, not_or, not_or, not_or, not_or, not_or] at hcon
     obtain ⟨⟨⟨⟨⟨⟨hA, hB⟩, hC⟩, hD⟩, hE⟩, hF⟩, hZ⟩ := hcon
-    simp only [Set.mem_setOf_eq, not_not] at hA hB hF hZ
-    simp only [Set.mem_setOf_eq, not_and, not_lt] at hD
-    simp only [Set.mem_setOf_eq, not_exists, not_and, not_lt] at hC hE
+    simp only [Set.mem_ofPred_eq, not_not] at hA hB hF hZ
+    simp only [Set.mem_ofPred_eq, not_and, not_lt] at hD
+    simp only [Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hC hE
     obtain ⟨-, hcard, -, hmaxLT, -, hHn⟩ := hA
     obtain ⟨h0, hs⟩ := hZ
     obtain ⟨-, hint, hglob⟩ := hB

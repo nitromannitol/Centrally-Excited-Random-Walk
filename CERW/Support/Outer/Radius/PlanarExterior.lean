@@ -64,8 +64,8 @@ theorem planar_exterior (hd : d = 2) (hnear : near_far) {ε : ℝ} (hε : 0 < ε
   refine ⟨K2 + K', by positivity, n₀, fun Y n hn hP hI hM hw => ?_⟩
   obtain ⟨hn16, hlg4, hlg5, hrn⟩ := hn₀ n hn
   obtain ⟨hI1, -, hI3⟩ := hI
-  rw [MassOK, qrate, if_pos rfl] at hM
-  rw [qrate, if_pos rfl] at hI1 hI3
+  rw [MassOK, qrate, ite_eq_left rfl] at hM
+  rw [qrate, ite_eq_left rfl] at hI1 hI3
   have hRin := innerRadius_le (d := 2) (by norm_num) Y n
   have hlgpos : 0 < Real.log n := by linarith
   have hr0 : 0 < radius 2 ε n :=

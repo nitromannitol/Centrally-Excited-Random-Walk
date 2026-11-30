@@ -81,7 +81,7 @@ theorem canonicalProjection_spec {Ψ : EuclideanSpace ℝ (Fin d) → ℝ} (hΨ 
     obtain ⟨z, hz, -, hvar⟩ := CERW.Support.Norm.ProjectionGeometry.exists_nearest hΨ hr y
     exact ⟨z, hz, hvar⟩
   classical
-  rw [canonicalProjection, dif_pos hex]
+  rw [canonicalProjection, dite_eq_left hex]
   exact hex.choose_spec
 
 /-- The canonical projection is the only point satisfying the variational characterization. -/
@@ -281,7 +281,7 @@ theorem E7_eq_preimage {Ω : Type*} (Ψ : EuclideanSpace ℝ (Fin d) → ℝ) (�
     E7 Ψ ε ξ K X n = pastPath X n ⁻¹'
       {p | Estimates7 Ψ ε ξ K (projectionAt Ψ ε n) (extendPath p) n} := by
   ext ω
-  simp only [E7, Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [E7, Set.mem_ofPred_eq, Set.mem_preimage]
   exact estimates7_congr Ψ ε ξ K _ n fun j hj => (extendPath_pastPath X hj ω).symm
 
 /-- `E7` belongs to the `σ`-algebra `ℱ_n = σ(X_0, …, X_n)` of the walk. -/
@@ -330,7 +330,7 @@ theorem measurableSet_legalSet {Ω : Type*} [MeasurableSpace Ω] {X : ℕ → Ω
       X 0 ⁻¹' {0} ∩ ⋂ j : ℕ, (fun ω => (X (j + 1) ω, X j ω)) ⁻¹'
         {q : Site d × Site d | q.1 - q.2 ∈ unitSteps d} := by
     ext ω
-    simp only [legalSet, PathTyping, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage,
+    simp only [legalSet, PathTyping, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage,
       Set.mem_singleton_iff, Set.mem_iInter]
   rw [hset]
   refine (hX 0 (measurableSet_singleton _)).inter (MeasurableSet.iInter fun j => ?_)
@@ -417,7 +417,7 @@ theorem isDriftCERW_legalCarrier {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
   refine ⟨legalCarrier_measurable hd hX.measurable, ?_, fun n x => ?_⟩
   · have : {ω | legalCarrier hd X 0 ω ≠ 0} = ∅ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_not]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_not]
       exact (legalCarrier_typing hd X ω).1
     rw [this, measure_empty]
   · have hcyl : ∀ m : ℕ, {ω | ∀ j ≤ m, legalCarrier hd X j ω = x j} =ᵐ[μ]
@@ -449,7 +449,7 @@ theorem E7_inter_legal {Ω : Type*} (hd : 1 ≤ d) (X : ℕ → Ω → Site d)
   simp only [Set.mem_inter_iff, and_congr_left_iff]
   intro hω
   have : (fun j => legalCarrier hd X j ω) = fun j => X j ω := funext (legalCarrier_of_mem hd hω)
-  simp only [E7, Set.mem_setOf_eq, this]
+  simp only [E7, Set.mem_ofPred_eq, this]
 
 end Legal
 
@@ -522,7 +522,7 @@ private lemma volume_excess_le (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
     (volume (D \ Metric.ball 0 b)).toReal ≤
       unitBallVolume d / (2 * ε) * (2 * R) ^ (d - 1) * potential d ε D y₀ := by
   have hd1 : 1 ≤ d := by omega
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   have hDfin : volume D ≠ ⊤ := (lt_of_le_of_lt (measure_mono hDR) measure_ball_lt_top).ne
   have hEm : MeasurableSet (D \ Metric.ball 0 b) := hD.diff measurableSet_ball
@@ -945,7 +945,7 @@ private lemma error_le_scale (hd : 2 ≤ d) {M C₀ N L : ℝ} (hM : 0 ≤ M) (h
   obtain ⟨h2e, h3e⟩ := CERW.Support.Contact.error_scale_le hM hC₀ hMN hN1 hL
   have hs : 0 ≤ Real.sqrt C₀ + 1 := by positivity
   split_ifs with h2
-  · have he : rateExp d = 1 / 2 := by rw [rateExp, if_pos h2]
+  · have he : rateExp d = 1 / 2 := by rw [rateExp, ite_eq_left h2]
     rw [he]
     subst h2
     have key : Real.sqrt N * L ≤ N * ((L / N) ^ ((1 : ℝ) / 2)) ^ ((1 : ℝ) / ((2 : ℕ) : ℝ)) := by
@@ -971,7 +971,7 @@ private lemma error_le_scale (hd : 2 ≤ d) {M C₀ N L : ℝ} (hM : 0 ≤ M) (h
           have : 0 ≤ (Real.sqrt C₀ + 1) *
               (N * ((L / N) ^ ((1 : ℝ) / 2)) ^ ((1 : ℝ) / ((2 : ℕ) : ℝ))) := by positivity
           linarith
-  · have he : rateExp d = 1 := by rw [rateExp, if_neg h2]
+  · have he : rateExp d = 1 := by rw [rateExp, ite_eq_right h2]
     rw [he, Real.rpow_one]
     have hd3 : (3 : ℝ) ≤ d := by
       have : 3 ≤ d := by omega
@@ -1213,7 +1213,7 @@ theorem normPotential_norm_eq (hd : 1 ≤ d) (ε : ℝ) (D : Set (EuclideanSpace
     (y : EuclideanSpace ℝ (Fin d)) :
     CERW.normPotential d ε (fun w : EuclideanSpace ℝ (Fin d) => ‖w‖) D y =
       CERW.potential d ε D y := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   unfold CERW.normPotential CERW.potential
   congr 1
@@ -1328,8 +1328,8 @@ private theorem inner_core_inputs (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
     show (if d = 2 then Real.sqrt (Real.log n / r) else Real.log n / r) = _
     rw [hr]
     by_cases h2 : d = 2
-    · rw [if_pos h2, rateExp, if_pos h2, Real.sqrt_eq_rpow]
-    · rw [if_neg h2, rateExp, if_neg h2, Real.rpow_one]
+    · rw [ite_eq_left h2, rateExp, ite_eq_left h2, Real.sqrt_eq_rpow]
+    · rw [ite_eq_right h2, rateExp, ite_eq_right h2, Real.rpow_one]
   have hlog0 : 0 ≤ Real.log n := Real.log_nonneg hn1
   have hq0 : 0 ≤ q := by
     rw [hq]
@@ -1361,7 +1361,7 @@ private theorem inner_core_inputs (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
   have hb : 0 < b := hb'
   have hball : Metric.ball 0 b ⊆ cellSet (fun j => X j ω) n := hball'
   -- a contact point in the closure of the complement
-  haveI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   have hRpos : 0 < (C₀ + 1) * N := by positivity
   obtain ⟨y₁, hy₁⟩ := (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin d)))
     (r := (C₀ + 1) * N)).mpr hRpos.le
@@ -1879,7 +1879,7 @@ theorem inner_of_estimates7 (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) (K : EventC
       linarith
     have hKl : K.C_loc ≤ Cl := le_max_left _ _
     by_cases h2 : d = 2
-    · simp only [h2, if_true] at h ⊢
+    · simp only [h2, ite_true] at h ⊢
       have hs : 0 ≤ Real.sqrt (maxLocalTime x n : ℝ) := Real.sqrt_nonneg _
       calc K.C_loc * Real.log n + K.C_loc * (Real.sqrt (maxLocalTime x n : ℝ) * Real.log n)
           ≤ Cl * L + Cl * (Real.sqrt (maxLocalTime x n : ℝ) * L) := by
@@ -1892,7 +1892,7 @@ theorem inner_of_estimates7 (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) (K : EventC
         _ = Cl * (Real.sqrt (maxLocalTime x n : ℝ) * L + L) := by ring
         _ ≤ C₁ * (Real.sqrt (maxLocalTime x n : ℝ) * L + L) :=
             mul_le_mul_of_nonneg_right hCl (by positivity)
-    · simp only [h2, if_false] at h ⊢
+    · simp only [h2, ite_false] at h ⊢
       calc K.C_loc * Real.log n + K.C_loc * Real.sqrt ((maxLocalTime x n : ℝ) * Real.log n)
           ≤ Cl * L + Cl * Real.sqrt ((maxLocalTime x n : ℝ) * L) := by
             have e1 : K.C_loc * Real.log n ≤ Cl * L :=

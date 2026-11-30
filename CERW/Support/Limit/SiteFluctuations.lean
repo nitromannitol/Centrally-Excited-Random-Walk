@@ -89,7 +89,7 @@ private theorem latticeKernel_two_asymp :
     (LatticeProb.External.potentialKernelAsymptotics_holds 2).1 rfl
   have hb : latticeKernel 2 = b := by
     funext x
-    simp only [latticeKernel, if_true]
+    simp only [latticeKernel, ite_true]
     exact (hlim x).limUnder_eq
   exact ⟨κ, C, R, hR, by rw [hb]; exact hasymp⟩
 
@@ -268,7 +268,7 @@ private theorem gamma_tsum_high_green_decay (hd : 3 ≤ d) :
   have hne : d ≠ 2 := by omega
   have hb : ∀ x : Site d, |latticeKernel d x| = srwGreenInf d x := by
     intro x
-    simp only [latticeKernel, if_neg hne]
+    simp only [latticeKernel, ite_eq_right hne]
     rw [abs_neg, abs_of_nonneg (srwGreenInf_nonneg x)]
   set c : ℝ := 2 / (((d : ℝ) - 2) *
     (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal) with hc
@@ -703,7 +703,7 @@ private theorem gamma_tsum_high (hd : 3 ≤ d) {k : ℕ} (y : Fin k → Site d) 
       split_ifs <;> ring
     rw [Finset.sum_congr rfl h1, Finset.sum_comm, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_ite_eq' (Finset.univ.image y) (y i) (fun x => 2 * (s i * f x)), if_pos (hmem i)]
+    rw [Finset.sum_ite_eq' (Finset.univ.image y) (y i) (fun x => 2 * (s i * f x)), ite_eq_left (hmem i)]
   have hV2 : ∑ x ∈ Finset.univ.image y, (walkOp f x - f x) ^ 2 =
       ∑ i, ∑ j, s i * s j * (if y i = y j then 1 else 0) := by
     have h1 : ∀ x ∈ Finset.univ.image y, (walkOp f x - f x) ^ 2 =
@@ -714,17 +714,17 @@ private theorem gamma_tsum_high (hd : 3 ≤ d) {k : ℕ} (y : Fin k → Site d) 
       by_cases hxi : x = y i
       · subst hxi
         by_cases hij : y i = y j <;> simp [hij]
-      · rw [if_neg hxi]
+      · rw [ite_eq_right hxi]
         simp [hxi]
     rw [Finset.sum_congr rfl h1, Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Finset.sum_ite_eq' (Finset.univ.image y) (y i)
-      (fun x => s i * s j * (if y i = y j then 1 else 0)), if_pos (hmem i)]
+      (fun x => s i * s j * (if y i = y j then 1 else 0)), ite_eq_left (hmem i)]
   have hfy : ∀ i, f (y i) = -∑ j, s j * srwGreenInf d (y i - y j) := by
     intro i
-    simp only [hf, combo, latticeKernel, if_neg (show d ≠ 2 by omega)]
+    simp only [hf, combo, latticeKernel, ite_eq_right (show d ≠ 2 by omega)]
     rw [← Finset.sum_neg_distrib]
     exact Finset.sum_congr rfl fun j _ => by ring
   have e1 : ∑ i, s i * -∑ j, s j * srwGreenInf d (y i - y j) =
@@ -1293,7 +1293,7 @@ private lemma gamma_ball_sum_planar_remainder_bound {k : ℕ} (y : Fin k → Sit
   by_cases hx : R₀ ≤ euclidNorm x
   · have hρ1 : 1 ≤ euclidNorm x := hR₀.trans hx
     have hρpos : 0 < euclidNorm x := by linarith
-    rw [if_pos hρ1, ← div_eq_mul_inv]
+    rw [ite_eq_left hρ1, ← div_eq_mul_inv]
     calc |Γ x - c₀ / euclidNorm x ^ 2| ≤ K₃ / euclidNorm x ^ 3 := hasymp x hx
       _ ≤ 8 * K₃ * ((1 + euclidNorm x) ^ 3)⁻¹ := by
           rw [← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by positivity)]
@@ -1817,10 +1817,10 @@ private theorem scale_tendsto_log_sigmaN_sq_div_log (hd : 2 ≤ d) {ε : ℝ} (h
     filter_upwards [scale_sigmaN_sq hd hε, (radius_tendsto hd hε).eventually_gt_atTop 1] with n
       hn hr1
     have hlog : 0 < Real.log (radius d ε n) := Real.log_pos hr1
-    rw [hn, if_pos h2, Real.log_mul (by linarith) hlog.ne', add_div]
+    rw [hn, ite_eq_left h2, Real.log_mul (by linarith) hlog.ne', add_div]
   · refine hr.congr' ?_
     filter_upwards [scale_sigmaN_sq hd hε] with n hn
-    rw [hn, if_neg h2]
+    rw [hn, ite_eq_right h2]
 
 /-- `log log σ_n² / log log n → 1`. -/
 private theorem loglog_sigmaN (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) :
@@ -1922,7 +1922,7 @@ private theorem scale_second_term_plane {ε : ℝ} (hε : 0 < ε) :
   have hexp : (((3 : ℝ) - ((2 : ℕ) : ℝ)) / 2) = 1 / 2 := by norm_num
   have hsqrt : 0 < Real.sqrt (radius 2 ε n) := Real.sqrt_pos.mpr hr0
   unfold sigmaN
-  rw [if_pos rfl, hexp, ← Real.sqrt_eq_rpow, Real.sqrt_mul hr0.le,
+  rw [ite_eq_left rfl, hexp, ← Real.sqrt_eq_rpow, Real.sqrt_mul hr0.le,
     mul_div_mul_left _ _ hsqrt.ne', ← Real.sqrt_div' _ hlog.le]
 
 /-- Dimension at least three: `r_n^{(3-d)/2} √(log log n + 1) / σ_n → 0`. -/
@@ -1944,7 +1944,7 @@ private theorem scale_second_term_high (hd : 3 ≤ d) {ε : ℝ} (hε : 0 < ε) 
     have hr0 : 0 < radius d ε n := by linarith
     have hsig : sigmaN d ε n = Real.sqrt (radius d ε n) := by
       unfold sigmaN
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
     have hpow : radius d ε n ^ (((3 : ℝ) - d) / 2) ≤ 1 :=
       Real.rpow_le_one_of_one_le_of_nonpos hr1 (by linarith)
     have hll : Real.log (Real.log n) + 1 ≤ Real.log ((n : ℝ) + 2) := by
@@ -2518,7 +2518,7 @@ private theorem stepVar_eq_gammaBr (hd : 1 ≤ d) (ε : ℝ) (f : Site d → ℝ
     stepVar ε f x t = gammaBr f f (x t) := by
   rw [stepVar_eq hd, gammaBr_self_eq hd]
   have hp : ∀ e ∈ unitSteps d, stepProb d ε x t e = 1 / (2 * d) := fun e he => by
-    rw [stepProb, if_neg h, srwStep_of_mem he]
+    rw [stepProb, ite_eq_right h, srwStep_of_mem he]
   have h1 : ∑ e ∈ unitSteps d, stepProb d ε x t e * (f (x t + e) - f (x t)) ^ 2 =
       (1 / (2 * d)) * ∑ e ∈ unitSteps d, (f (x t + e) - f (x t)) ^ 2 := by
     rw [Finset.mul_sum]
@@ -2602,7 +2602,7 @@ private theorem ae_abs_predBracket_sub_le {Ω : Type*} [MeasurableSpace Ω] {ε 
           w (X t ω) else 0) := by
     intro t _
     by_cases hfresh : X t ω ≠ 0 ∧ X t ω ∉ (Finset.range t).image (fun j => X j ω)
-    · rw [if_pos hfresh]
+    · rw [ite_eq_left hfresh]
       have hB : 0 ≤ C * (1 + euclidNorm (X t ω)) ^ (1 - (d : ℝ)) :=
         mul_nonneg hCnn (Real.rpow_nonneg (by linarith [euclidNorm_nonneg (X t ω)]) _)
       have h := abs_stepVar_sub_gammaBr_le hd hε0 hε1 f (fun j => X j ω) t hB
@@ -2610,7 +2610,7 @@ private theorem ae_abs_predBracket_sub_le {Ω : Type*} [MeasurableSpace Ω] {ε 
       refine h.trans (le_of_eq ?_)
       rw [mul_pow, one_add_rpow_sq (euclidNorm_nonneg _)]
       ring
-    · rw [if_neg hfresh, mul_zero]
+    · rw [ite_eq_right hfresh, mul_zero]
       have := stepVar_eq_gammaBr hd ε f (fun j => X j ω) t hfresh
       rw [show (X t ω) = (fun j => X j ω) t from rfl, ← this, sub_self, abs_zero]
   calc |∑ t ∈ Finset.range n, (stepVar ε f (fun j => X j ω) t - gammaBr f f (X t ω))|
@@ -2821,7 +2821,7 @@ private theorem tendsto_bracket_high (hd : 2 ≤ d) (hd2 : d ≠ 2) {ε : ℝ} (
   rw [add_zero] at hsum
   refine hsum.congr' ?_
   filter_upwards [scale_sigmaN_sq hd hε0, hr.eventually_gt_atTop 0] with n hn hpos
-  rw [hn, if_neg hd2]
+  rw [hn, ite_eq_right hd2]
   field_simp
   ring
 
@@ -2895,7 +2895,7 @@ private theorem tendsto_bracket_planar {ε : ℝ} (hε0 : 0 < ε) (Y : ℕ → S
   rw [add_zero] at hsum
   refine hsum.congr' ?_
   filter_upwards [scale_sigmaN_sq (le_refl 2) hε0, hr.eventually_gt_atTop 0] with n hn hpos
-  rw [hn, if_pos rfl]
+  rw [hn, ite_eq_left rfl]
   ring
 
 
@@ -2958,7 +2958,7 @@ private theorem ae_bracket_tendsto (hshape : limit_shape.{u}) (hd : 2 ≤ d) {ε
         have := hbrω n
         rwa [hcast] at this)
     convert hlim using 2
-    simp only [covN, if_true]
+    simp only [covN, ite_true]
     have h1 : ∑ i, ∑ j, s i * s j * (16 * ε / Real.pi) =
         (∑ i, s i) * (∑ j, s j) * (16 * ε / Real.pi) := by
       rw [Finset.sum_mul_sum, Finset.sum_mul]
@@ -2981,7 +2981,7 @@ private theorem ae_bracket_tendsto (hshape : limit_shape.{u}) (hd : 2 ≤ d) {ε
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [covN, if_neg hd2]
+    simp only [covN, ite_eq_right hd2]
     ring
 
 
@@ -3063,7 +3063,7 @@ private theorem ae_walk_le (hfluct : fluctuation_rates.{u}) (hd : 2 ≤ d) {ε :
       rw [mul_zero] at h
       filter_upwards [h.eventually (gt_mem_nhds one_pos), hr.eventually_gt_atTop 0,
         Filter.eventually_ge_atTop 1] with n hn hpos hn1
-      rw [if_pos hd2]
+      rw [ite_eq_left hd2]
       have hlog : Real.log n ^ ((5 : ℝ) / 2) ≤ Real.log (n + 2) ^ ((5 : ℝ) / 2) :=
         Real.rpow_le_rpow (Real.log_nonneg (by exact_mod_cast hn1))
           (Real.log_le_log (by exact_mod_cast hn1) (by linarith)) (by norm_num)
@@ -3087,7 +3087,7 @@ private theorem ae_walk_le (hfluct : fluctuation_rates.{u}) (hd : 2 ≤ d) {ε :
       rw [mul_zero] at h
       filter_upwards [h.eventually (gt_mem_nhds one_pos), hr.eventually_gt_atTop 0,
         Filter.eventually_ge_atTop 1] with n hn hpos hn1
-      rw [if_neg hd2]
+      rw [ite_eq_right hd2]
       have hlog : Real.log n ^ ((d : ℝ) + 1) ≤ Real.log (n + 2) ^ ((d : ℝ) + 1) :=
         Real.rpow_le_rpow (Real.log_nonneg (by exact_mod_cast hn1))
           (Real.log_le_log (by exact_mod_cast hn1) (by linarith)) (by positivity)
@@ -3104,12 +3104,12 @@ private theorem ae_walk_le (hfluct : fluctuation_rates.{u}) (hd : 2 ≤ d) {ε :
   have h2 : euclidNorm (X n ω) ≤ maxRadius (fun j => X j ω) n :=
     euclidNorm_le_maxRadius (fun j => X j ω) le_rfl
   by_cases hd2 : d = 2
-  · rw [if_pos hd2] at h1 hs
+  · rw [ite_eq_left hd2] at h1 hs
     have h3 : maxRadius (fun j => X j ω) n - radius d ε n ≤
         Cf * Real.sqrt (radius d ε n) * Real.log n ^ ((5 : ℝ) / 2) := h1.2
     rw [← mul_assoc] at hs
     linarith
-  · rw [if_neg hd2] at h1 hs
+  · rw [ite_eq_right hd2] at h1 hs
     have h3 : maxRadius (fun j => X j ω) n - radius d ε n ≤
         Cf * Real.log n ^ ((d : ℝ) + 1) := h1.2
     linarith
@@ -3252,8 +3252,8 @@ private theorem srwGreenInf_neg (x : Site d) : srwGreenInf d (-x) = srwGreenInf 
 /-- The limiting covariance is symmetric. -/
 private theorem covN_comm (ε : ℝ) (a b : Site d) : covN d ε a b = covN d ε b a := by
   by_cases hd2 : d = 2
-  · simp only [covN, if_pos hd2]
-  · simp only [covN, if_neg hd2]
+  · simp only [covN, ite_eq_left hd2]
+  · simp only [covN, ite_eq_right hd2]
     have hab : srwGreenInf d (a - b) = srwGreenInf d (b - a) := by
       rw [← neg_sub a b, srwGreenInf_neg]
     have hif : (if a = b then (1 : ℝ) else 0) = if b = a then 1 else 0 := by
@@ -3275,9 +3275,9 @@ private theorem one_le_srwGreenInf_zero (hd : 3 ≤ d) : 1 ≤ srwGreenInf d (0 
 private theorem covN_self_pos (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) (y : Site d) :
     0 < covN d ε y y := by
   by_cases hd2 : d = 2
-  · simp only [covN, if_pos hd2]
+  · simp only [covN, ite_eq_left hd2]
     positivity
-  · simp only [covN, if_neg hd2, sub_self, if_true]
+  · simp only [covN, ite_eq_right hd2, sub_self, ite_true]
     have hd3 : 3 ≤ d := by omega
     have := one_le_srwGreenInf_zero hd3
     have hdpos : (0 : ℝ) < d := by exact_mod_cast (by omega : 0 < d)
@@ -3290,7 +3290,7 @@ private theorem covN_quad_nonneg (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {k : �
   by_cases hd2 : d = 2
   · have h1 : ∑ i, ∑ j, s i * s j * covN d ε (y i) (y j) =
         (∑ i, s i) * (∑ j, s j) * (16 * ε / Real.pi) := by
-      simp only [covN, if_pos hd2]
+      simp only [covN, ite_eq_left hd2]
       rw [Finset.sum_mul_sum, Finset.sum_mul]
       exact Finset.sum_congr rfl fun i _ => by rw [Finset.sum_mul]
     rw [h1]
@@ -3305,7 +3305,7 @@ private theorem covN_quad_nonneg (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {k : �
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      simp only [covN, if_neg hd2]
+      simp only [covN, ite_eq_right hd2]
       ring
     rw [h1]
     exact mul_nonneg (by positivity) (tsum_nonneg fun x => gammaBr_self_nonneg (by omega) _ x)
@@ -3533,12 +3533,12 @@ theorem site_fluctuations_of (hshape : limit_shape.{u})
   intro d hd hCLT hLIL ωd ε hε0 hε1 r G σ lil v cov Ω _ μ _ X hX dev
   refine ⟨fun y => ?_, fun y => ?_, fun k y => ?_⟩
   · have hv : v = covN d ε y y := by
-      simp only [v, covN, G, sub_self, if_true]
+      simp only [v, covN, G, sub_self, ite_true]
     have h := clt_site hshape hfluct hcenter hmom hCLT hLIL hd hε0 hε1 μ hX y
     convert h using 3
     all_goals first | exact hv | rfl
   · have hv : v = covN d ε y y := by
-      simp only [v, covN, G, sub_self, if_true]
+      simp only [v, covN, G, sub_self, ite_true]
     rw [hv]
     filter_upwards [lil_site hshape hfluct hcenter hmom hCLT hLIL hd hε0 hε1 μ hX y 1 (Or.inl rfl),
       lil_site hshape hfluct hcenter hmom hCLT hLIL hd hε0 hε1 μ hX y (-1) (Or.inr rfl)]
@@ -3548,7 +3548,7 @@ theorem site_fluctuations_of (hshape : limit_shape.{u})
     · exact h2 δ hδ
   · have hV : ∀ n, AEMeasurable (fun ω => (WithLp.toLp 2 (fun i => dev (y i) n ω / σ n) :
         EuclideanSpace ℝ (Fin k))) μ := fun n =>
-      ((MeasurableEquiv.toLp 2 (Fin k → ℝ)).measurable.comp (measurable_pi_lambda _ fun i =>
+      ((MeasurableEquiv.toLp 2 (Fin k → ℝ)).measurable.comp (Measurable.of_eval fun i =>
         ((measurable_localTime hX.measurable n (y i)).sub
           measurable_const).div_const _)).aemeasurable
     refine tendstoInDistribution_vector μ _ hV (Matrix.of fun i j => covN d ε (y i) (y j))

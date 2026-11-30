@@ -185,9 +185,9 @@ theorem moment_radius_lil_of_stout (hshape : limit_shape.{u})
         else C * Real.log n ^ ((d : ℝ) + 1)) := by
       have h1 := hn.1
       by_cases h2 : d = 2
-      · rw [if_pos h2] at h1 ⊢
+      · rw [ite_eq_left h2] at h1 ⊢
         exact h1.2
-      · rw [if_neg h2] at h1 ⊢
+      · rw [ite_eq_right h2] at h1 ⊢
         exact h1.2
     linarith
   have hQ2 := dynkin_sq_lil hd hLIL hε hεd μ X hX ha hr hloc hmax

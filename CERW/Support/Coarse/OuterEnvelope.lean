@@ -44,7 +44,7 @@ private lemma tail_le_of_excess (hd : 1 ≤ d) {D : Set (EuclideanSpace ℝ (Fin
       (D \ Metric.ball (0 : EuclideanSpace ℝ (Fin d)) b) ∩
         {v : EuclideanSpace ℝ (Fin d) | b < ‖v‖} := by
     ext v
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_sdiff, Metric.mem_ball,
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_sdiff, Metric.mem_ball,
       dist_eq_norm, sub_zero]
     constructor
     · rintro ⟨hvD, hlt⟩
@@ -155,8 +155,8 @@ theorem exists_outer_of_envelope (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {C₁ 
       else (L / N) ^ ((d : ℝ) / (2 * d - 1)))
     have hLN : 0 ≤ L / N := div_nonneg hLpos.le hNpos.le
     by_cases h2 : d = 2
-    · rw [if_pos h2]; exact Real.rpow_nonneg hLN _
-    · rw [if_neg h2]; exact Real.rpow_nonneg hLN _
+    · rw [ite_eq_left h2]; exact Real.rpow_nonneg hLN _
+    · rw [ite_eq_right h2]; exact Real.rpow_nonneg hLN _
   have hWnonneg : 0 ≤ W := by
     change 0 ≤ N * Q ^ ((1 : ℝ) / d)
     exact mul_nonneg hNpos.le (Real.rpow_nonneg hQnonneg _)

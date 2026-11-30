@@ -231,7 +231,7 @@ private lemma setIntegral_deriv_lt {h : ℝ → ℝ} {L : ℝ≥0} (hL : Lipschi
   have hkT : max (ρ - h T) 0 = 0 := max_eq_right (by linarith [hρ T le_rfl])
   have hset : {t : ℝ | 0 < t ∧ h t < ρ} = Set.Ioc 0 T ∩ {s | h s < ρ} := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_Ioc]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_Ioc]
     constructor
     · rintro ⟨ht, hlt⟩
       exact ⟨⟨ht, not_lt.1 fun hTt => absurd (hρ t hTt.le) (not_le.2 hlt)⟩, hlt⟩
@@ -808,7 +808,7 @@ theorem gauge_layer_potential_zero (hd : 2 ≤ d) (hK : IsCompact K) (hc : Conve
   · have hset : {v : EuclideanSpace ℝ (Fin d) | 0 ≤ gauge K v ∧ gauge K v < 0 + a} =
         {v | gauge K v < 0 + a} := by
       ext v
-      simp only [Set.mem_setOf_eq, and_iff_right_iff_imp]
+      simp only [Set.mem_ofPred_eq, and_iff_right_iff_imp]
       exact fun _ => gauge_nonneg v
     rw [hset, gauge_ball_potential hd hK hc h0 ε (by linarith : 0 < 0 + a), gauge_zero]
     rw [max_eq_left (by linarith)]
@@ -816,7 +816,7 @@ theorem gauge_layer_potential_zero (hd : 2 ≤ d) (hK : IsCompact K) (hc : Conve
   · have hset : {v : EuclideanSpace ℝ (Fin d) | b ≤ gauge K v ∧ gauge K v < b + a} =
         {v | gauge K v < b + a} \ {v | gauge K v < b} := by
       ext v
-      simp only [Set.mem_setOf_eq, Set.mem_sdiff, not_lt]
+      simp only [Set.mem_ofPred_eq, Set.mem_sdiff, not_lt]
       constructor
       · rintro ⟨h1, h2⟩
         exact ⟨h2, h1⟩
@@ -829,7 +829,7 @@ theorem gauge_layer_potential_zero (hd : 2 ≤ d) (hK : IsCompact K) (hc : Conve
     have hBA : {v : EuclideanSpace ℝ (Fin d) | gauge K v < b} ⊆
         {v | gauge K v < b + a} := by
       intro v hv
-      simp only [Set.mem_setOf_eq] at hv ⊢
+      simp only [Set.mem_ofPred_eq] at hv ⊢
       linarith
     have hint := integrableOn_potentialIntegrand_gauge hd1 hK hc h0 hA
       (isBounded_gauge_sublevel hK h0 hd1 (b + a)).measure_lt_top.ne (0 : EuclideanSpace ℝ (Fin d))

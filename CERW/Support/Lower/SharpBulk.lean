@@ -162,7 +162,7 @@ private lemma maxDynkin_measurableSet {Ω : Type*} [MeasurableSpace Ω] {X : ℕ
     MeasurableSet {ω | P (fun j => X j ω)} := by
   have h : {ω | P (fun j => X j ω)} = pastPath X n ⁻¹' {p | P (extendPath p)} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage]
     exact hP _ _ fun j hj => (extendPath_pastPath X hj ω).symm
   rw [h]
   exact measurable_pastPath hX n (MeasurableSet.of_discrete)
@@ -819,7 +819,7 @@ private theorem scaleFinal_sigma_beta_two {d : ℕ} (h2 : d = 2) {C c R : ℝ} (
     sigmaOf d R * (c * betaOf C R) / 2 =
       c / (8 * Real.sqrt C) * (Real.sqrt R * Real.sqrt (Real.log R) ^ 2) := by
   have hsC : 0 < Real.sqrt C := Real.sqrt_pos.2 hC
-  simp only [sigmaOf, if_pos h2, betaOf]
+  simp only [sigmaOf, ite_eq_left h2, betaOf]
   rw [Real.sqrt_mul hR]
   field_simp
   ring
@@ -829,7 +829,7 @@ private theorem scaleFinal_sigma_beta_ne_two {d : ℕ} (h2 : d ≠ 2) {C c R : �
     sigmaOf d R * (c * betaOf C R) / 2 =
       c / (8 * Real.sqrt C) * (Real.sqrt R * Real.sqrt (Real.log R)) := by
   have hsC : 0 < Real.sqrt C := Real.sqrt_pos.2 hC
-  simp only [sigmaOf, if_neg h2, betaOf]
+  simp only [sigmaOf, ite_eq_right h2, betaOf]
   field_simp
   ring
 
@@ -947,11 +947,11 @@ private theorem scaleFinal_b_real (hd : 2 ≤ d) {κ : ℝ} (hκ : 0 < κ) {CE c
       _ = (((d : ℝ) + 2) + 1) * Real.log R := by ring
   have hw := scaleFinal_sqrt_bound hR0.le hL0 hD1 hx
   by_cases h2 : d = 2
-  · simp only [if_pos h2]
+  · simp only [ite_eq_left h2]
     rw [scaleFinal_sigma_beta_two h2 hCE hR0.le, ← hγ]
     exact scaleFinal_b_two_alg hγ0 hD1 hCpt hCu ha0 hℓ0 hx' hy' hw
       (le_trans (le_max_left _ _) hM1) hM2
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     rw [scaleFinal_sigma_beta_ne_two h2 hCE, ← hγ]
     have hLa : Real.sqrt (Real.log R) ^ 2 ≤ 2 * Real.sqrt R := by
       have := Real.log_le_rpow_div hR0.le (ε := 1 / 2) (by norm_num)
@@ -1219,9 +1219,9 @@ private theorem bulk_potential_only (hfluct : fluctuation_rates.{u}) (hd : 2 ≤
     have hA1 : |innerRadius (fun j => X j ω) n - scaleR d ε n| ≤
         C₁ * (if d = 2 then Real.sqrt (scaleR d ε n * Real.log n) else Real.log n) := by
       by_cases hd2 : d = 2
-      · simp only [if_pos hd2] at hA ⊢
+      · simp only [ite_eq_left hd2] at hA ⊢
         exact hA.1
-      · simp only [if_neg hd2] at hA ⊢
+      · simp only [ite_eq_right hd2] at hA ⊢
         exact hA.1
     have hB0 : 0 ≤ if d = 2 then Real.sqrt (scaleR d ε n * Real.log n) else Real.log n := by
       split_ifs <;> [exact Real.sqrt_nonneg _; exact Real.log_natCast_nonneg n]
@@ -1505,8 +1505,8 @@ private theorem sharp_bulk_core_of_potential (hsep : separated_brackets.{u})
     rw [← ENNReal.ofReal_add hα0 (by positivity), ← ENNReal.ofReal_add (by positivity) hPmax0]
     exact ENNReal.ofReal_le_ofReal (by linarith only [hP6])
   · intro ω hA hB hC hD hS
-    simp only [Set.mem_setOf_eq, not_not] at hA hB hD
-    simp only [Set.mem_setOf_eq, not_forall, not_lt] at hC
+    simp only [Set.mem_ofPred_eq, not_not] at hA hB hD
+    simp only [Set.mem_ofPred_eq, not_forall, not_lt] at hC
     obtain ⟨i, hi⟩ := hC
     have hP : ∀ y : Site d, euclidNorm y ≤ Real.sqrt R →
         |(localTime (fun j => X j ω) n y : ℝ) -
@@ -1547,13 +1547,13 @@ private theorem sharp_bulk_core_of_potential (hsep : separated_brackets.{u})
               ((kOf R : ℕ) : ℤ) • e₁)) -
               latticeKernel d (z - (((i.val + 1) * sepStep R : ℕ) : ℤ) • e₁) := by
           funext z
-          simp only [sepF, if_pos hd2]
+          simp only [sepF, ite_eq_left hd2]
         rw [hsf] at hT
         exact exists_site_pair X ω hP hU _ _ hpn hqn hT
       · have hsf : sepF d (latticeKernel d) e₁ R (i.val + 1) = fun z =>
             latticeKernel d (z - (((i.val + 1) * sepStep R : ℕ) : ℤ) • e₁) := by
           funext z
-          simp only [sepF, if_neg hd2]
+          simp only [sepF, ite_eq_right hd2]
         rw [hsf] at hT
         exact exists_site_single X ω hP hU _ hpn hT0 hT
     exact hS ⟨x, hx, le_trans hP7 hxdev⟩

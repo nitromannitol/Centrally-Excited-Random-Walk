@@ -64,10 +64,10 @@ theorem outer_radius_of (hinner : inner_radius.{u}) (hnear : near_far)
         Real.log n ^ ((5 : ℝ) / 2) else Real.log n ^ ((d : ℝ) + 1)) := by
     by_cases h2 : d = 2
     · obtain ⟨C, hC, n₀, h⟩ := outer_core_planar h2 hnear hε hεd C₀ (max C₁ Cl) Cin Ccr hCin hCcr
-      exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [if_pos h2]; exact h Y n hn h1 h3 h4⟩
+      exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [ite_eq_left h2]; exact h Y n hn h1 h3 h4⟩
     · obtain ⟨C, hC, n₀, h⟩ := outer_core_high (by omega) (newton_conv (by omega)) hnear hε hεd
         C₀ (max C₁ Cl) Cin Ccr hCin hCcr
-      exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [if_neg h2]; exact h Y n hn h1 h3 h4⟩
+      exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 => by rw [ite_eq_right h2]; exact h Y n hn h1 h3 h4⟩
   have hn₀p : 0 < ((n₀ : ℝ) + 1) ^ p := Real.rpow_pos_of_pos (by positivity) p
   set Cfin : ℝ := C + Cf + Cin + Cl + ((n₀ : ℝ) + 1) ^ p with hCfin
   have hCfin0 : 0 < Cfin := by positivity
@@ -82,7 +82,7 @@ theorem outer_radius_of (hinner : inner_radius.{u}) (hnear : near_far)
       (mul_nonneg hCin.le hnp0) ?_ (mul_nonneg hCl.le hnp0)
     · intro ω hω
       by_contra hcon
-      simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hcon
+      simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hcon
       obtain ⟨⟨hA, hB⟩, hD⟩ := hcon
       apply hω
       have hA' := hA.mono (le_max_left C₁ Cl)
@@ -127,10 +127,10 @@ theorem fluctuation_rates_of (hinner : inner_radius.{u}) (houter : outer_radius.
     obtain ⟨h1, h2, h3⟩ := hG
     refine ⟨?_, ?_, ?_⟩
     · by_cases h : d = 2
-      · simp only [if_pos h] at h1 ⊢
+      · simp only [ite_eq_left h] at h1 ⊢
         obtain ⟨a, b⟩ := h1
         refine ⟨a.trans ?_, b.trans ?_⟩ <;> gcongr
-      · simp only [if_neg h] at h1 ⊢
+      · simp only [ite_eq_right h] at h1 ⊢
         obtain ⟨a, b⟩ := h1
         refine ⟨a.trans ?_, b.trans ?_⟩ <;> gcongr
     · refine h2.trans (ENNReal.ofReal_le_ofReal ?_)
@@ -140,9 +140,9 @@ theorem fluctuation_rates_of (hinner : inner_radius.{u}) (houter : outer_radius.
     · intro x
       refine (h3 x).trans ?_
       by_cases h : d = 2
-      · simp only [if_pos h]
+      · simp only [ite_eq_left h]
         gcongr
-      · simp only [if_neg h]
+      · simp only [ite_eq_right h]
         gcongr
   have key : ∀ q : ℝ, 0 < q → ∃ C : ℝ, 0 < C ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -162,12 +162,12 @@ theorem fluctuation_rates_of (hinner : inner_radius.{u}) (houter : outer_radius.
       by_cases h2 : d = 2
       · obtain ⟨C, hC, n₀, h⟩ := local_core_planar h2 hnear hε hεd C₀ C₁ Cin Co hC₀ hC₁ hCin
         exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 x => by
-          rw [if_pos h2]
-          exact h Y n hn h1 h3 (by rw [if_pos h2] at h4; exact h4) x⟩
+          rw [ite_eq_left h2]
+          exact h Y n hn h1 h3 (by rw [ite_eq_left h2] at h4; exact h4) x⟩
       · obtain ⟨C, hC, n₀, h⟩ := local_core_high (d := d) (by omega) hε C₀ C₁ Cin Co hC₀ hC₁ hCin
         exact ⟨C, hC, n₀, fun Y n hn h1 h3 h4 x => by
-          rw [if_neg h2]
-          exact h Y n hn h1 h3 (by rw [if_neg h2] at h4; exact h4) x⟩
+          rw [ite_eq_right h2]
+          exact h Y n hn h1 h3 (by rw [ite_eq_right h2] at h4; exact h4) x⟩
     set Cg : ℝ := max (max Cin Co) Cl with hCg
     have hCin_g : Cin ≤ Cg := (le_max_left _ _).trans (le_max_left _ _)
     have hCo_g : Co ≤ Cg := (le_max_right _ _).trans (le_max_left _ _)
@@ -184,26 +184,26 @@ theorem fluctuation_rates_of (hinner : inner_radius.{u}) (houter : outer_radius.
       obtain ⟨i1, i2, -⟩ := h2
       refine ⟨?_, ?_, fun x => (hloc x).trans ?_⟩
       · by_cases h : d = 2
-        · simp only [if_pos h]
+        · simp only [ite_eq_left h]
           refine ⟨?_, ?_⟩
           · calc |innerRadius Y n - radius d ε n| ≤ Cin * radius d ε n * qrate d ε n := i1
               _ = Cin * (radius d ε n * qrate d ε n) := by ring
-              _ = Cin * Real.sqrt (radius d ε n * Real.log n) := by rw [hrq, if_pos h]
+              _ = Cin * Real.sqrt (radius d ε n * Real.log n) := by rw [hrq, ite_eq_left h]
               _ ≤ Cg * Real.sqrt (radius d ε n * Real.log n) := by gcongr
-          · rw [if_pos h] at h3
+          · rw [ite_eq_left h] at h3
             have hnn : 0 ≤ Real.sqrt (radius d ε n) * Real.log n ^ ((5 : ℝ) / 2) :=
               mul_nonneg (Real.sqrt_nonneg _) (Real.rpow_nonneg hlog _)
             calc maxRadius Y n - radius d ε n
                 ≤ Co * (Real.sqrt (radius d ε n) * Real.log n ^ ((5 : ℝ) / 2)) := by linarith
               _ ≤ Cg * (Real.sqrt (radius d ε n) * Real.log n ^ ((5 : ℝ) / 2)) := by gcongr
               _ = Cg * Real.sqrt (radius d ε n) * Real.log n ^ ((5 : ℝ) / 2) := by ring
-        · simp only [if_neg h]
+        · simp only [ite_eq_right h]
           refine ⟨?_, ?_⟩
           · calc |innerRadius Y n - radius d ε n| ≤ Cin * radius d ε n * qrate d ε n := i1
               _ = Cin * (radius d ε n * qrate d ε n) := by ring
-              _ = Cin * Real.log n := by rw [hrq, if_neg h]
+              _ = Cin * Real.log n := by rw [hrq, ite_eq_right h]
               _ ≤ Cg * Real.log n := by gcongr
-          · rw [if_neg h] at h3
+          · rw [ite_eq_right h] at h3
             have hnn : 0 ≤ Real.log n ^ ((d : ℝ) + 1) := Real.rpow_nonneg hlog _
             calc maxRadius Y n - radius d ε n ≤ Co * Real.log n ^ ((d : ℝ) + 1) := by linarith
               _ ≤ Cg * Real.log n ^ ((d : ℝ) + 1) := by gcongr
@@ -233,7 +233,7 @@ theorem fluctuation_rates_of (hinner : inner_radius.{u}) (houter : outer_radius.
         (mul_nonneg hCin.le hnp0) ?_ (mul_nonneg hCo.le hnp0)
       · intro ω hω
         by_contra hcon
-        simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hcon
+        simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hcon
         obtain ⟨⟨hA, hB⟩, hD⟩ := hcon
         apply hω
         have hG := hdet (fun j => X j ω) n (le_trans (le_max_left _ _) hnb) hn2 hA hB hD

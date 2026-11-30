@@ -83,7 +83,7 @@ theorem exists_isCERW (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (hεd : ε < 1 
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ)
       (X : ℕ → Ω → Site d), IsCERW μ ε X := by
   classical
-  haveI : ∀ n, IsMarkovKernel (stepKernel (d := d) ε n) := isMarkovKernel_stepKernel hd hε hεd
+  have : ∀ n, IsMarkovKernel (stepKernel (d := d) ε n) := isMarkovKernel_stepKernel hd hε hεd
   set μ : Measure (ℕ → Site d) :=
     Kernel.trajMeasure (X := fun _ => Site d) (Measure.dirac 0) (stepKernel ε) with hμ
   refine ⟨ℕ → Site d, inferInstance, μ, inferInstance, fun n ω => ω n,
@@ -106,7 +106,7 @@ theorem exists_isCERW (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (hεd : ε < 1 
         (fun ω : ℕ → Site d => (Preorder.frestrictLe n ω, ω (n + 1))) ⁻¹'
           (({p} : Set ((i : Iic n) → Site d)) ×ˢ ({x (n + 1)} : Set (Site d))) := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_prod, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_prod, Set.mem_singleton_iff]
       constructor
       · intro h
         refine ⟨funext fun i => h i (Nat.le_succ_of_le (Finset.mem_Iic.mp i.2)), h (n + 1) le_rfl⟩
@@ -119,7 +119,7 @@ theorem exists_isCERW (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (hεd : ε < 1 
         Preorder.frestrictLe (π := fun _ : ℕ => Site d) n ⁻¹'
           ({p} : Set ((i : Iic n) → Site d)) := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
       exact ⟨fun h => funext fun i => h i (Finset.mem_Iic.mp i.2),
         fun h j hj => congrFun h ⟨j, Finset.mem_Iic.mpr hj⟩⟩
     have hext : ∀ j ≤ n, extendPath p j = x j := fun j hj => by

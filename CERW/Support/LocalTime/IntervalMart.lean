@@ -74,7 +74,7 @@ private lemma exists_sum_image_le (hd : 2 ≤ d) :
         (by nlinarith : 4 * (n : ℝ) + 2 ≤ ((n : ℝ) + 2) ^ 2)
       rw [Real.log_pow] at h4
       simpa using h4
-    rw [if_pos h2]
+    rw [ite_eq_left h2]
     calc _ ≤ C * Real.log (4 * (n : ℝ) + 2) := h1
       _ ≤ C * (2 * Real.log ((n : ℝ) + 2)) := mul_le_mul_of_nonneg_left h3 hC0.le
       _ = 2 * C * Real.log ((n : ℝ) + 2) := by ring
@@ -82,7 +82,7 @@ private lemma exists_sum_image_le (hd : 2 ≤ d) :
       CERW.Generic.Lattice.sum_finset_rpow_two_sub_two_mul_le (d := d) (by omega)
     refine ⟨C, hC0, ?_⟩
     intro x n _ _ y _ s t _
-    rw [if_neg h2, mul_one]
+    rw [ite_eq_right h2, mul_one]
     exact hC _ y
 
 /-- The error term `e_n(m) = √m L + L` for `d = 2` and `√(m L) + L` for `d ≥ 3`. -/
@@ -195,7 +195,6 @@ private lemma exists_event_bound (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (hε
   refine le_trans (measure_mono_ae ?_) hdy
   filter_upwards [hae, ae_euclidNorm_le hd1 hε hεd hX] with ω hω hx hE
   change _ < _ at hE
-  change _ < _
   rw [hω (s + k), hω s]
   refine lt_of_le_of_lt ?_ hE
   rw [bracket_sub Cg y X (Nat.le_add_right s k) ω]

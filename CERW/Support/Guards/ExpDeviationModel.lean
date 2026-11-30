@@ -218,7 +218,7 @@ lemma predBracket_site_same (b : ℝ) (m : ℕ) (i : Fin m) (L : ℕ) :
       filter_upwards [coin_sq_ae (t + 1)] with ω h
       simp only [site_succ_sub, siteInc]
       by_cases ht : t % m = (i : ℕ)
-      · simp only [if_pos ht]
+      · simp only [ite_eq_left ht]
         calc b * coin (t + 1) ω * (b * coin (t + 1) ω) = b ^ 2 * coin (t + 1) ω ^ 2 := by ring
           _ = b ^ 2 * 1 := by rw [h]
       · simp [ht]

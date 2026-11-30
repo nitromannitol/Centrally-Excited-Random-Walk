@@ -433,7 +433,7 @@ theorem eventually_outer_lt {d : ℕ} (hd : 2 ≤ d) {A C C₁ : ℝ} (hA : 0 < 
     nlinarith [e1, e2, hquad, hC]
   · have hd3 : 3 ≤ d := by omega
     dsimp only
-    simp only [if_neg h2]
+    simp only [ite_eq_right h2]
     have h1 : ∀ᶠ n : ℕ in atTop,
         C * (((C₁ * (n:ℝ)^((1:ℝ)/((d:ℝ)+1)) * Real.log ((n:ℝ)+2))
             ^((2:ℝ)*(d:ℝ)/(2*(d:ℝ)-1))

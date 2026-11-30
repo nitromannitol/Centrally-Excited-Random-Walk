@@ -29,7 +29,7 @@ theorem lower_fixed (hNL : NiceLower.{u}) {Ω : Type u} {m0 : MeasurableSpace Ω
       (1 - δ) * lilScale (CERW.predBracket μ ℱ S S n ω) ≤ S n ω := by
   obtain ⟨εs, hεs, H⟩ := hNL δ hδ0 hδ1
   obtain ⟨Ξ, mΞ, ν, hν, 𝒦, ε, hε⟩ := exists_signSequence
-  haveI := hν
+  have := hν
   have hN : ∀ N : ℕ, ∀ᵐ ω ∂μ, (∀ j, padGate μ ℱ S B εs N j ω = 1) →
       ∃ᶠ n in atTop, (1 - δ) * lilScale (pathBracket μ ℱ S n ω) ≤ S n ω := by
     intro N

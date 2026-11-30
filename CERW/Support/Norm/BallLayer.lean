@@ -39,7 +39,7 @@ theorem map_polar_eq_volume (hd : 1 ≤ d) :
         p.2.1 • (p.1 : EuclideanSpace ℝ (Fin d)))
       ((volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere.prod
         (Measure.volumeIoiPow (d - 1))) = volume := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hmp := Measure.measurePreserving_homeomorphUnitSphereProd
     (volume : Measure (EuclideanSpace ℝ (Fin d)))
@@ -339,7 +339,7 @@ private lemma setIntegral_deriv_lt {h : ℝ → ℝ} {K : ℝ≥0} (hK : Lipschi
   have hkT : max (ρ - h T) 0 = 0 := max_eq_right (by linarith [hρ T le_rfl])
   have hset : {t : ℝ | 0 < t ∧ h t < ρ} = Set.Ioc 0 T ∩ {s | h s < ρ} := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_Ioc]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_Ioc]
     constructor
     · rintro ⟨ht, hlt⟩
       exact ⟨⟨ht, not_lt.1 fun hTt => absurd (hρ t hTt.le) (not_le.2 hlt)⟩, hlt⟩

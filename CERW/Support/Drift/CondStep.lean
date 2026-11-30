@@ -32,11 +32,11 @@ theorem map_pastPath_prod_drift {ε : ℝ} {ξ : Site d → EuclideanSpace ℝ (
   rintro ⟨p, z⟩
   set x : ℕ → Site d := fun j => if j = n + 1 then z else extendPath p j with hx
   have hxle : ∀ j ≤ n, x j = extendPath p j := fun j hj => by
-    simp only [hx, if_neg (by omega : j ≠ n + 1)]
+    simp only [hx, ite_eq_right (by omega : j ≠ n + 1)]
   have h1 : (fun ω => (pastPath X n ω, X (n + 1) ω)) ⁻¹' {(p, z)} =
       {ω | ∀ j ≤ n + 1, X j ω = x j} := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Prod.mk.injEq, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Prod.mk.injEq, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨hp, hz⟩ j hj
       rcases Nat.lt_or_ge j (n + 1) with hjn | hjn
@@ -53,7 +53,7 @@ theorem map_pastPath_prod_drift {ε : ℝ} {ξ : Site d → EuclideanSpace ℝ (
         simp [hx]
   have h2 : pastPath X n ⁻¹' {p} = {ω | ∀ j ≤ n, X j ω = x j} := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq]
     constructor
     · rintro hp j hj
       rw [hxle j hj, extendPath_of_le p hj, ← hp]
@@ -80,7 +80,7 @@ theorem condExp_next_drift (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) {ξ : Site
     (f : Site d → ℝ) (hf : ∃ C, ∀ z, |f z| ≤ C) (n : ℕ) :
     μ[fun ω => f (X (n + 1) ω) | pathFiltration hX.measurable n] =ᵐ[μ]
       fun ω => ∑ e ∈ unitSteps d, driftStepProb d ε ξ (fun j => X j ω) n e * f (X n ω + e) := by
-  haveI : IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
+  have : IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
     isMarkovKernel_driftStepKernel hd hε hξ n
   obtain ⟨C, hC⟩ := hf
   have hmeasY := measurable_pastPath hX.measurable n
@@ -91,7 +91,7 @@ theorem condExp_next_drift (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) {ξ : Site
   have hcond := condExp_ae_eq_integral_condDistrib hmeasY (hX.measurable (n + 1)).aemeasurable
     hfm.stronglyMeasurable hint
   have hker := condDistrib_ae_eq_of_measure_eq_compProd (μ := μ) (Y := X (n + 1))
-    (pastPath X n) (hX.measurable (n + 1)).aemeasurable (map_pastPath_prod_drift hX n)
+    hmeasY.aemeasurable (hX.measurable (n + 1)).aemeasurable (map_pastPath_prod_drift hX n)
   have hker' : ∀ᵐ ω ∂μ, condDistrib (X (n + 1)) (pastPath X n) μ (pastPath X n ω) =
       driftStepKernel ε ξ n (pastPath X n ω) := ae_of_ae_map hmeasY.aemeasurable hker
   refine hcond.trans ?_

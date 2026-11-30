@@ -164,7 +164,7 @@ theorem pi_gaussianReal_half_eq_withDensity :
       = (volume : Measure (Fin 2 → ℝ)).withDensity
           (fun x => gaussianPDF 0 (1 / 2 : ℝ≥0) (x 0)
             * gaussianPDF 0 (1 / 2 : ℝ≥0) (x 1)) := by
-  haveI hsig : SigmaFinite
+  have hsig : SigmaFinite
       ((volume : Measure ℝ).withDensity (gaussianPDF 0 (1 / 2 : ℝ≥0))) := by
     rw [← gaussianReal_of_var_ne_zero (0 : ℝ) (v := 1 / 2) (by norm_num)]
     infer_instance

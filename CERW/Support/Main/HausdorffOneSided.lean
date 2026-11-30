@@ -59,7 +59,7 @@ theorem hausdorff_bound_one_sided_of_core {d : ℕ} (hd : 2 ≤ d)
   dsimp only
   refine (measure_mono ?_).trans (hbound μ X hX n hn)
   intro ω hω
-  simp only [Set.mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   intro htwo
   exact hω ⟨htwo.1, fun hd2 => (htwo.2 hd2).1⟩
 

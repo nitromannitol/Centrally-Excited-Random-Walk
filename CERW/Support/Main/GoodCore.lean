@@ -88,10 +88,10 @@ theorem exists_good_of_event (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {b : Site 
   have ho : Co ≤ max Ci Co := le_max_right _ _
   refine ⟨⟨fun y hy => hin ?_, hAV, fun y hy => ?_, hvol.trans ?_, fun y => (hprof y).trans ?_⟩,
     x, hx, hxn.trans_le ?_⟩
-  · simp only [Set.mem_setOf_eq] at hy ⊢
+  · simp only [Set.mem_ofPred_eq] at hy ⊢
     exact lt_of_lt_of_le hy (by gcongr)
   · have := hout hy
-    simp only [Set.mem_setOf_eq] at this ⊢
+    simp only [Set.mem_ofPred_eq] at this ⊢
     exact lt_of_lt_of_le this (by gcongr)
   · exact ENNReal.ofReal_le_ofReal (by gcongr)
   · gcongr

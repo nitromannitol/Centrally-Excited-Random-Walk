@@ -84,7 +84,7 @@ theorem abs_tentSq_sub_le {r s t : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) (ht : 0 �
 theorem integral_tentSq_norm {d : ℕ} (hd : 1 ≤ d) {r : ℝ} (hr : 0 < r) :
     ∫ v : EuclideanSpace ℝ (Fin d), tentSq r ‖v‖
       = d * unitBallVolume d * r ^ (d + 3) / ((d + 2) * (d + 3)) := by
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   have h1 : (fun v : EuclideanSpace ℝ (Fin d) => tentSq r ‖v‖) =
       fun v => (Set.Iio r).indicator (fun t : ℝ => (r - t) * t ^ 2) ‖v‖ := by
     funext v
@@ -922,7 +922,7 @@ theorem tendsto_scale_sq_div {d : ℕ} (hd : 2 ≤ d) {a : ℝ} (ha : 0 < a) {r 
   refine h2.congr' ?_
   filter_upwards [eventually_ne_atTop 0] with n hn
   have hrpos := scale_pos ha hr hn
-  simp only [Function.comp, norming, if_neg hn]
+  simp only [Function.comp, norming, ite_eq_right hn]
   rw [← Real.rpow_natCast, ← Real.rpow_sub hrpos]
   congr 1
   push_cast
@@ -933,7 +933,7 @@ theorem norming_sq {d : ℕ} {a : ℝ} (ha : 0 < a) {r : ℕ → ℝ}
     (hr : ∀ n, r n = a * (n : ℝ) ^ ((1 : ℝ) / (d + 1))) {n : ℕ} (hn : n ≠ 0) :
     norming d r n ^ 2 = r n ^ (d + 3) := by
   have hrpos := scale_pos ha hr hn
-  simp only [norming, if_neg hn]
+  simp only [norming, ite_eq_right hn]
   rw [← Real.rpow_natCast, ← Real.rpow_mul hrpos.le, ← Real.rpow_natCast]
   congr 1
   push_cast
@@ -1390,7 +1390,7 @@ theorem sum_lil {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {Ω : Type u}
           / norming d r n) + e n := by
     intro n hn
     have hDeq : r n ^ (((d : ℝ) + 3) / 2) = norming d r n := by
-      simp only [norming, if_neg hn]
+      simp only [norming, ite_eq_right hn]
     rw [sum_sub_eq_dynkin hd1 hε X ω h0 n, hDeq]
     simp only [he]
     ring
@@ -1608,7 +1608,7 @@ theorem eventually_excess_le {d : ℕ} (hd : 2 ≤ d) {a : ℝ} (ha : 0 < a) {r 
       else C * Real.log n ^ ((d : ℝ) + 1)) ≤ r n := by
   have hdpos : (0 : ℝ) < d := by exact_mod_cast (by omega : 0 < d)
   by_cases h2 : d = 2
-  · simp only [if_pos h2]
+  · simp only [ite_eq_left h2]
     have hsqrt : ∀ n : ℕ, Real.sqrt (r n) =
         Real.sqrt a * (n : ℝ) ^ (((1 : ℝ) / (d + 1)) / 2) := fun n => by
       rw [hr n, Real.sqrt_mul ha.le, Real.sqrt_eq_rpow, Real.sqrt_eq_rpow,
@@ -1628,7 +1628,7 @@ theorem eventually_excess_le {d : ℕ} (hd : 2 ≤ d) {a : ℝ} (ha : 0 < a) {r 
           mul_le_mul_of_nonneg_left hn (Real.sqrt_nonneg _)
       _ = Real.sqrt (r n) * Real.sqrt (r n) := by rw [hsqrt n]
       _ = r n := Real.mul_self_sqrt hrn
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     filter_upwards [eventually_mul_log_rpow_le_mul_rpow (b := (d : ℝ) + 1) (c := (1 : ℝ) / (d + 1))
       (M := a) (K := C) (by positivity) (by positivity) ha hC.le] with n hn
     rw [hr n]

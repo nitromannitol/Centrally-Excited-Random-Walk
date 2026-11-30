@@ -51,7 +51,7 @@ theorem exists_prefix_ramp_family_bound {Λ : ℝ} (hΛ : 0 ≤ Λ) (p : ℝ) (h
           (fun z => k * Λ - Λ < inner ℝ q (toSpace z)), (localTime (X · ω) n z : ℝ)) +
             Real.log N)} ⊆ ⋃ n ∈ T, ⋃ q ∈ Q, ⋃ k ∈ T, E n q k := by
     intro ω hbad
-    simp only [Set.mem_setOf_eq, not_forall] at hbad
+    simp only [Set.mem_ofPred_eq, not_forall] at hbad
     obtain ⟨n, hn, q, hq, k, hk, hbad⟩ := hbad
     simp only [Set.mem_iUnion]
     exact ⟨n, Finset.mem_range.mpr (Nat.lt_succ_of_le hn), q, hq, k,

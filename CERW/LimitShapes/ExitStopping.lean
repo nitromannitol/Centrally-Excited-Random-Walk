@@ -65,10 +65,10 @@ theorem stoppedQuadratic_eq_sum_range_min {d : ℕ} (ε : ℝ)
           intro hjτ
           exact hj (Finset.mem_range.mpr
             (lt_min (Finset.mem_range.mp hjn) hjτ))
-        simp only [if_neg hjτ]
+        simp only [ite_eq_right hjτ]
     _ = _ := by
       apply Finset.sum_congr rfl
       intro j hj
-      rw [if_pos ((Finset.mem_range.mp hj).trans_le (min_le_right n τ))]
+      rw [ite_eq_left ((Finset.mem_range.mp hj).trans_le (min_le_right n τ))]
 
 end CERW.LimitShapes.ExitStopping

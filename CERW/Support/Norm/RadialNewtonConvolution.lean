@@ -164,7 +164,7 @@ theorem integral_weight_field_eq (hd : 2 ≤ d) {χ : ℝ → ℝ} (hχm : Measu
     ∫ ζ : EuclideanSpace ℝ (Fin d), χ ‖ζ‖ * ∫ v in D, inner ℝ (g v) (newtonField (v - y - ζ)) =
       ∫ v in D, (∫ ζ in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) ‖v - y‖, χ ‖ζ‖) *
         inner ℝ (g v) (newtonField (v - y)) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hI := integrable_prod_weight_field hd hχm hχ0 hχi hg hΛ hD hDfin y
   have hcm : ∀ ζ : EuclideanSpace ℝ (Fin d),
       χ ‖ζ‖ * ∫ v in D, inner ℝ (g v) (newtonField (v - y - ζ)) =
@@ -370,7 +370,7 @@ theorem contact_convolution_le (hd : 2 ≤ d) {Ψ : EuclideanSpace ℝ (Fin d) �
       simp
     · have hempty : {v : EuclideanSpace ℝ (Fin d) | Ψ v < b} = ∅ := by
         ext v
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
         exact hb.trans ((map_zero_nonneg_neg hΨ).2.1 v)
       rw [hempty]
       simp [normPotential]
@@ -437,7 +437,7 @@ theorem exists_borel_profile (hd : 2 ≤ d) {f : EuclideanSpace ℝ (Fin d) → 
       ∀ᵐ ζ : EuclideanSpace ℝ (Fin d) ∂(volume : Measure (EuclideanSpace ℝ (Fin d))),
         f ζ = χ ‖ζ‖ := by
   classical
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   set e₀ : EuclideanSpace ℝ (Fin d) := EuclideanSpace.single ⟨0, by omega⟩ 1 with he₀
   have he₀n : ‖e₀‖ = 1 := by simp [he₀, PiLp.norm_single]
   set χ₀ : ℝ → ℝ := fun r => f (r • e₀) with hχ₀
@@ -454,7 +454,7 @@ theorem exists_borel_profile (hd : 2 ≤ d) {f : EuclideanSpace ℝ (Fin d) → 
     have hpos : volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1) ≠ 0 :=
       (Metric.measure_ball_pos volume _ one_pos).ne'
     exact mul_ne_zero (by exact_mod_cast (by omega : d ≠ 0)) hpos h1.symm
-  haveI := ae_neBot.2 hμ
+  have := ae_neBot.2 hμ
   obtain ⟨θ, hθ⟩ := hG.aestronglyMeasurable.prodMk_left.exists
   have hsec : AEStronglyMeasurable (fun r : Set.Ioi (0 : ℝ) => χ₀ r.1)
       (Measure.volumeIoiPow (d - 1)) := by
@@ -473,9 +473,9 @@ theorem exists_borel_profile (hd : 2 ≤ d) {f : EuclideanSpace ℝ (Fin d) → 
       (g := fun _ => (0 : ℝ)) measurable_const measurableSet_Ioi
   have hχ0 : ∀ s, 0 ≤ χ s := fun s => by
     by_cases hs : s ∈ Set.Ioi (0 : ℝ)
-    · simp only [χ, dif_pos hs]
+    · simp only [χ, dite_eq_left hs]
       exact le_max_right _ _
-    · simp only [χ, dif_neg hs]
+    · simp only [χ, dite_eq_right hs]
       exact le_rfl
   refine ⟨χ, hχm, hχ0, ?_⟩
   -- transport the almost everywhere equality of the sections through the polar coordinates
@@ -498,7 +498,7 @@ theorem exists_borel_profile (hd : 2 ≤ d) {f : EuclideanSpace ℝ (Fin d) → 
     rw [hsnd] at hx
     have hx' : χ₀ ‖x.1‖ = φ ⟨‖x.1‖, hpos⟩ := hx
     rw [hfeq x.1]
-    simp only [χ, dif_pos (show ‖x.1‖ ∈ Set.Ioi (0 : ℝ) from hpos)]
+    simp only [χ, dite_eq_left (show ‖x.1‖ ∈ Set.Ioi (0 : ℝ) from hpos)]
     rw [← hx']
     exact (max_eq_left (hχ₀0 _)).symm
   have hres := (ae_restrict_iff_subtype

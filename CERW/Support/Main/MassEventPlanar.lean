@@ -189,7 +189,7 @@ theorem exists_mass_of_event_planar (hd : d = 2) {ε : ℝ} (hε : 0 < ε) {b : 
       hcontact ε hε.le (fun j => X j ω) n ((C₀ + 1) * N) hn1 h0 hR1 hDsub_R
     have hbinr_le_R : binr ≤ (C₀ + 1) * N := by
       rw [hbinr]
-      haveI : Nonempty (Fin 2) := ⟨⟨0, by norm_num⟩⟩
+      have : Nonempty (Fin 2) := ⟨⟨0, by norm_num⟩⟩
       have hRpos : 0 < (C₀ + 1) * N := lt_of_lt_of_le zero_lt_one hR1
       obtain ⟨y₁, hy₁⟩ :=
         (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin 2)))

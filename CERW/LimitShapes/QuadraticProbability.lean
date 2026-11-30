@@ -101,7 +101,6 @@ theorem exists_stopped_quadratic_tail
       |stoppedQuadratic ε ξ R (X · ω) n|} ≤ᵐ[μ]
       {ω | c * Real.sqrt ((n : ℝ) * Real.log n) < |M n ω - M 0 ω|} := by
     filter_upwards [hae] with ω heq hbad
-    change c * Real.sqrt ((n : ℝ) * Real.log n) < |M n ω - M 0 ω|
     simp only [hzero, sub_zero, heq n, Z]
     rw [abs_div, abs_of_pos hb, lt_div_iff₀ hb]
     have hscale : c * Real.sqrt (n * Real.log n) * b ≤

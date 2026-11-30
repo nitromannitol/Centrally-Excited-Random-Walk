@@ -35,11 +35,11 @@ theorem sum_far_drift_nonpos {d : ℕ} (X : ℕ → Site d) (T L : ℕ)
   apply sum_nonpos
   intro x _
   by_cases hx : far x
-  · simp only [if_pos hx]
+  · simp only [ite_eq_left hx]
     have hn : (localTime X T x : ℝ) ≤ (L + 1 : ℝ) := by
       exact_mod_cast hcount x hx
     exact sub_nonpos.mpr ((mul_le_mul_of_nonneg_right hn (hb x hx)).trans (hc x hx))
-  · simp only [if_neg hx, mul_zero, sub_self, le_refl]
+  · simp only [ite_eq_right hx, mul_zero, sub_self, le_refl]
 
 /-- The exponential compensator is bounded by `exp 1` per elapsed time, conditional
 on the far-site drift and occupation hypotheses of `eq:distance-crossing`. -/
@@ -88,9 +88,9 @@ theorem sum_exponential_drift_le {d : ℕ} (hd : 1 ≤ d) (ε : ℝ) (hε : 0 �
     · have hf := hfar j (mem_range.mp hj) hx
       have he := (Real.exp_pos (1 : ℝ)).le
       by_cases hnew : X j ∉ departureRange X j <;>
-        simp only [if_pos hx, if_pos hnew, if_neg hnew] at * <;>
+        simp only [ite_eq_left hx, ite_eq_left hnew, ite_eq_right hnew] at * <;>
         dsimp [b, c] at * <;> nlinarith
-    · simp only [if_neg hx, ite_self, sub_zero, add_zero]
+    · simp only [ite_eq_right hx, ite_self, sub_zero, add_zero]
       have hnear (e) (he : e ∈ unitSteps d) :
           Real.exp (θ * δ (X j + e)) - Real.exp (θ * δ (X j)) ≤ Real.exp 1 := by
         have hdist := hlip (X j) e he

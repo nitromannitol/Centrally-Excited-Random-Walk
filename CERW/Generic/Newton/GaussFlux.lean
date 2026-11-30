@@ -260,10 +260,10 @@ private lemma step_apply_of_gap {S : ℝ → ℝ} {p h x : ℝ} (h0 : ∀ r, r �
     (h1 : ∀ r, p + h ≤ r → S r = 1) (hgap : h < |x - p|) :
     S x = if p < x then 1 else 0 := by
   by_cases hpx : p < x
-  · rw [if_pos hpx]
+  · rw [ite_eq_left hpx]
     rw [abs_of_pos (sub_pos.2 hpx)] at hgap
     exact h1 x (by linarith)
-  · rw [if_neg hpx]
+  · rw [ite_eq_right hpx]
     have hxp : x ≤ p := not_lt.1 hpx
     rw [abs_of_nonpos (sub_nonpos.2 hxp)] at hgap
     exact h0 x (by linarith)
@@ -400,7 +400,7 @@ theorem flux_eq (hd : 2 ≤ d) (c : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 
     have hR1 : r < R := lt_of_le_of_lt (le_max_left _ _) hR
     have hR2 : ‖c‖ < R := lt_of_le_of_lt (le_max_right _ _) hR
     have h := flux_sub_eq_of_gauss hd c hG hr hR1 hrc hR2.ne'
-    rw [if_neg (not_lt.2 hR2.le)] at h
+    rw [ite_eq_right (not_lt.2 hR2.le)] at h
     linarith
   have hlim : Tendsto (fun R : ℝ => flux c R - d * unitBallVolume d *
       (if r < ‖c‖ then (1 : ℝ) else 0)) atTop
@@ -411,10 +411,10 @@ theorem flux_eq (hd : 2 ≤ d) (c : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 
     tendsto_const_nhds.congr' (hev.mono fun R hR => hR.symm)
   have hval := tendsto_nhds_unique hconst hlim
   by_cases hlt : ‖c‖ < r
-  · rw [if_pos hlt, hval, if_neg (not_lt.2 hlt.le)]
+  · rw [ite_eq_left hlt, hval, ite_eq_right (not_lt.2 hlt.le)]
     ring
   · have hrlt : r < ‖c‖ := lt_of_le_of_ne (not_lt.1 hlt) hrc
-    rw [if_neg hlt, hval, if_pos hrlt]
+    rw [ite_eq_right hlt, hval, ite_eq_left hrlt]
     ring
 
 end CERW.Generic.Newton

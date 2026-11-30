@@ -133,8 +133,8 @@ theorem exists_outer_of_mass (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {b : Site 
       Real.rpow_nonneg (Nat.cast_nonneg _) _
     have hlam : 0 ≤ (if d = 2 then L ^ 2 else L) := by
       by_cases h2 : d = 2
-      · rw [if_pos h2]; positivity
-      · rw [if_neg h2]; exact hLpos.le
+      · rw [ite_eq_left h2]; positivity
+      · rw [ite_eq_right h2]; exact hLpos.le
     calc (intervalMax Y s t : ℝ) ≤
           C₁ * ε * (freshCount Y s t : ℝ) ^ ((1 : ℝ) / d) +
             C₁ * (if d = 2 then L ^ 2 else L) := hint s t hst htn

@@ -181,12 +181,12 @@ private theorem exists_clamped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ 
       (fun z : Site d => euclidNorm z ^ 2)] with ω hω
     rw [truncatedQuadratic_succ_sub]
     by_cases hb : euclidNorm (X i ω) ≤ K * N
-    · have hI1 : ballIndicator K N X i ω = 1 := by rw [ballIndicator, if_pos hb]
+    · have hI1 : ballIndicator K N X i ω = 1 := by rw [ballIndicator, ite_eq_left hb]
       rw [hI1, one_mul]
       exact hω i (2 * K * N + 1) fun e he => by
         have h1 := abs_sq_euclidNorm_add_le (X i ω) e he
         linarith
-    · have hI0 : ballIndicator K N X i ω = 0 := by rw [ballIndicator, if_neg hb]
+    · have hI0 : ballIndicator K N X i ω = 0 := by rw [ballIndicator, ite_eq_right hb]
       rw [hI0, zero_mul, abs_zero]
       positivity
   have hvarQ' : ∀ j, μ[fun ω => (truncatedQuadratic ε K N X (j + 1) ω -
@@ -218,7 +218,7 @@ private theorem exists_clamped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ 
       (fun z : Site d => euclidNorm z ^ 2) j] with ω e1 e2
     rw [e1, Pi.mul_apply]
     by_cases hb : euclidNorm (X j ω) ≤ K * N
-    · have hI1 : ballIndicator K N X j ω = 1 := by rw [ballIndicator, if_pos hb]
+    · have hI1 : ballIndicator K N X j ω = 1 := by rw [ballIndicator, ite_eq_left hb]
       rw [hI1, one_mul]
       refine e2.trans ?_
       calc ∑ e ∈ unitSteps d, stepProb d ε (fun i => X i ω) j e *
@@ -231,7 +231,7 @@ private theorem exists_clamped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ 
             exact pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
         _ = (2 * K * N + 1) ^ 2 := by
             rw [← sum_mul, sum_stepProb hd1 ε _ j, one_mul]
-    · have hI0 : ballIndicator K N X j ω = 0 := by rw [ballIndicator, if_neg hb]
+    · have hI0 : ballIndicator K N X j ω = 0 := by rw [ballIndicator, ite_eq_right hb]
       rw [hI0, zero_mul]
       positivity
   obtain ⟨M, hMmart, hMinc, hM0, hMae⟩ :=
@@ -258,7 +258,7 @@ private theorem exists_clamped_quadratic (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ 
         simp only [truncatedQuadratic]
         refine sum_congr rfl fun j hj => ?_
         have hjn : j ≤ n := le_of_lt (Finset.mem_range.mp hj)
-        have hI1 : ballIndicator K N X j ω = 1 := by rw [ballIndicator, if_pos (hball j hjn)]
+        have hI1 : ballIndicator K N X j ω = 1 := by rw [ballIndicator, ite_eq_left (hball j hjn)]
         rw [hI1, one_mul]
       rw [hsum, Finset.sum_range_sub
         (fun j => dynkin ε (fun z : Site d => euclidNorm z ^ 2) X j ω) n,

@@ -64,7 +64,7 @@ theorem local_core_high (hd : 3 ≤ d) {ε : ℝ} (hε : 0 < ε)
   set b := innerRadius Y n with hb_def
   set R := maxRadius Y n with hR_def
   have hrq := radius_mul_qrate hd1 hε (by omega : 1 ≤ n)
-  rw [if_neg (by omega : d ≠ 2)] at hrq
+  rw [ite_eq_right (by omega : d ≠ 2)] at hrq
   have hbr : |b - r| ≤ Cin * lg := by
     have := hI.1
     calc |b - r| ≤ Cin * r * qrate d ε n := this
@@ -112,7 +112,7 @@ theorem local_core_high (hd : 3 ≤ d) {ε : ℝ} (hε : 0 < ε)
       have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
       linarith
     have hg := hP.glob (toSpace x) hy
-    rw [cellLocalTime_of_mem_cell _ _ (toSpace_mem_cell x), if_neg (by omega : d ≠ 2)] at hg
+    rw [cellLocalTime_of_mem_cell _ _ (toSpace_mem_cell x), ite_eq_right (by omega : d ≠ 2)] at hg
     have hsplit := potential_split hd2 ε hD hDb hbpos (ball_innerRadius_subset hd1 Y n)
       (toSpace x)
     have hann := annulus_potential_le hd2 hε hw0 hE (sdiff_subset_annulus hd1 Y n) (toSpace x)

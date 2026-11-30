@@ -73,7 +73,7 @@ theorem measure_le_contact_potential {d : ℕ} (hd : 2 ≤ d)
     (y : EuclideanSpace ℝ (Fin d)) (hy : ‖y‖ = b) :
     volume.real E ≤ (CERW.unitBallVolume d / (2 * ε)) *
       (2 : ℝ) ^ (d - 1) * R ^ (d - 1) * CERW.potential d ε E y := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hRp : 0 < R := hb.trans_le hR
   let C : ℝ := (2 : ℝ) ^ (d - 1) * R ^ (d - 1)
   have hC : 0 < C := by dsimp [C]; positivity
@@ -133,7 +133,7 @@ theorem positivePotential_le_curvatureIntegral {d : ℕ} (hd : 2 ≤ d)
     (hband : ∀ v ∈ E, b ≤ ‖v‖ ∧ ‖v‖ ≤ R)
     (y : EuclideanSpace ℝ (Fin d)) (hy : R ≤ ‖y‖) :
     positivePotential d ε E y ≤ ε / CERW.unitBallVolume d * curvatureIntegral E y := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have _hR := hR
   have hfin := band_measure_ne_top (fun v hv => (hband v hv).2)
   have hi := CERW.Support.Geometry.integrableOn_potentialIntegrand (by omega) hE hfin y

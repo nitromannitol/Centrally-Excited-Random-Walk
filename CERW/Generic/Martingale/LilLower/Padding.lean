@@ -172,9 +172,10 @@ is square integrable. -/
 private lemma memLp_mul_of_norm_le_one {X : Type*} {mX : MeasurableSpace X} {ρ : Measure X}
     {w f : X → ℝ} (hw : Measurable w) (hw1 : ∀ x, ‖w x‖ ≤ 1) (hf : MemLp f 2 ρ) :
     MemLp (fun x => w x * f x) 2 ρ :=
-  hf.of_le_mul (c := 1) (hw.aestronglyMeasurable.mul hf.1) (ae_of_all _ fun x => by
-    rw [norm_mul, one_mul]
-    exact mul_le_of_le_one_left (norm_nonneg _) (hw1 x))
+  hf.of_le_mul (c := 1) (hw.aestronglyMeasurable.mul hf.aestronglyMeasurable)
+    (ae_of_all _ fun x => by
+      rw [norm_mul, one_mul]
+      exact mul_le_of_le_one_left (norm_nonneg _) (hw1 x))
 
 /-- An integrable function of the first coordinate multiplied by a measurable weight of absolute
 value at most one is integrable. -/

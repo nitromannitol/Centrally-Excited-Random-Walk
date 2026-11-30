@@ -124,7 +124,7 @@ theorem exists_kernelShift_le_log {d : ℕ} (hd : 1 ≤ d)
     have hlogscale : Real.log (CERW.Support.Norm.ContactEvent.scale d Ψ ε n) =
         β * (Real.log a + Real.log n) := by
       rw [hscale, Real.log_rpow (mul_pos ha hn0), Real.log_mul ha.ne' hn0.ne']
-    rw [kernelShift, if_pos hd2, abs_mul, abs_of_pos hπ, hlogscale, abs_mul, abs_of_pos hβ]
+    rw [kernelShift, ite_eq_left hd2, abs_mul, abs_of_pos hπ, hlogscale, abs_mul, abs_of_pos hβ]
     have hsum : |Real.log a + Real.log n| ≤ (2 * |Real.log a| + 1) * Real.log n := by
       have htri := abs_add_le (Real.log a) (Real.log n)
       rw [abs_of_nonneg (by linarith : 0 ≤ Real.log n)] at htri
@@ -134,7 +134,7 @@ theorem exists_kernelShift_le_log {d : ℕ} (hd : 1 ≤ d)
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsum hβ.le) hπ.le
       _ ≤ ((2 / Real.pi) * β * (2 * |Real.log a| + 1) + 1) * Real.log n := by
         nlinarith
-  · rw [kernelShift, if_neg hd2, abs_zero]
+  · rw [kernelShift, ite_eq_right hd2, abs_zero]
     positivity
 
 /-- The shifted-square kernels have the increment scale stated at `sec:norm-event`:
@@ -154,7 +154,7 @@ theorem exists_squareKernel_step_bound {d : ℕ} (hd : 2 ≤ d)
       (latticeKernel d (x - y) - kernelShift d Ψ ε n) ^ 2| ≤ _
   refine h.trans ?_
   by_cases hd2 : d = 2
-  · rw [if_pos hd2]
+  · rw [ite_eq_left hd2]
     have hlog : 1 / 2 ≤ Real.log n := by
       have h2 := Real.one_sub_inv_le_log_of_pos (show (0 : ℝ) < 2 by norm_num)
       have hmono := Real.log_le_log (show (0 : ℝ) < 2 by norm_num)
@@ -164,7 +164,7 @@ theorem exists_squareKernel_step_bound {d : ℕ} (hd : 2 ≤ d)
     have hs := hshift n hn
     have hb := mul_le_mul_of_nonneg_left hs hB.le
     nlinarith
-  · rw [if_neg hd2, kernelShift, if_neg hd2, abs_zero]
+  · rw [ite_eq_right hd2, kernelShift, ite_eq_right hd2, abs_zero]
     nlinarith
 
 end CERW.LimitShapes.ShiftedSquare

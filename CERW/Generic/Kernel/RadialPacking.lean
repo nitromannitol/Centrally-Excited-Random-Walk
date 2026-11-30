@@ -20,7 +20,7 @@ variable {d : ℕ}
 theorem integral_ball_norm (hd : 1 ≤ d) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) ρ, ‖v‖
       = d * unitBallVolume d * ρ ^ (d + 1) / (d + 1) := by
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   rcases hρ.eq_or_lt with rfl | hρpos
   · simp
   have h1 : ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) ρ, ‖v‖

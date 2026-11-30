@@ -52,7 +52,7 @@ private theorem exists_family_bound {d : ℕ} (hd : 1 ≤ d) (p : ℝ) (hp : 0 <
         C * (Real.sqrt (dynkinBracket (driftStepProb d ε ξ) (f n y) (f n y)
           (X · ω) n * Real.log n) + B n * Real.log n)} ⊆ ⋃ y ∈ Y, E y := by
     intro ω hbad
-    simp only [Set.mem_setOf_eq, not_forall] at hbad
+    simp only [Set.mem_ofPred_eq, not_forall] at hbad
     obtain ⟨y, hy, hyn⟩ := hbad
     simp only [Set.mem_iUnion]
     refine ⟨y, mem_ballFinset_iff.mpr hy, ?_⟩

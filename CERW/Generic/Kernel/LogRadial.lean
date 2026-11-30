@@ -57,7 +57,7 @@ theorem integrableOn_ball_one_add_norm_rpow_and_integral_le (hd : 1 ≤ d) {R : 
         (Metric.ball 0 R) ∧
       ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) R, (1 + ‖v‖) ^ (-(d : ℝ))
         ≤ d * unitBallVolume d * Real.log (1 + R) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hω := unitBallVolume_pos d
   have hradInt : IntegrableOn (fun t : ℝ => t ^ (d - 1) • (1 + t) ^ (-(d : ℝ)))
@@ -153,7 +153,7 @@ theorem integrableOn_annulus_norm_rpow_and_integral_eq (hd : 1 ≤ d) {ρ R : �
         (Metric.ball 0 R \ Metric.ball 0 ρ) ∧
       ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) R \ Metric.ball 0 ρ, ‖v‖ ^ (-(d : ℝ))
         = d * unitBallVolume d * Real.log (R / ρ) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hR : 0 < R := lt_of_lt_of_le hρ hρR
   have hsubIoi : Set.Ico ρ R ⊆ Set.Ioi (0 : ℝ) := fun t ht => lt_of_lt_of_le hρ ht.1

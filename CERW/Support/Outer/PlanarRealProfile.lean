@@ -166,7 +166,7 @@ theorem planar_real_profile_sup {d : ℕ} {ε C : ℝ} {Y : ℕ → Site d} {n :
       have h3 := gd_maxRadius_nonneg Y n
       have h4 := Real.sqrt_nonneg (d : ℝ)
       linarith
-    haveI : Nonempty (Metric.closedBall (0 : EuclideanSpace ℝ (Fin d))
+    have : Nonempty (Metric.closedBall (0 : EuclideanSpace ℝ (Fin d))
         (innerRadius Y n + (maxRadius Y n - innerRadius Y n + 2 * Real.sqrt d))) :=
       ⟨⟨0, Metric.mem_closedBall_self h2⟩⟩
     exact ciSup_le fun y => h1 y (mem_closedBall_zero_iff.mp y.2)
@@ -281,7 +281,7 @@ private theorem planar_real_profile_core (hd : d = 2) {ε : ℝ} (hε : 0 < ε)
   have hR0 := gd_maxRadius_nonneg Y n
   have hbw : b + w = R + 2 * Real.sqrt d := by rw [hw_def]; ring
   have hrq := radius_mul_qrate hd1 hε (by omega : 1 ≤ n)
-  rw [if_pos hd] at hrq
+  rw [ite_eq_left hd] at hrq
   have hbr : |b - r| ≤ Cin * Real.sqrt (r * lg) := by
     have := hI.1
     calc |b - r| ≤ Cin * r * qrate d ε n := this
@@ -368,7 +368,7 @@ private theorem planar_real_profile_core (hd : d = 2) {ε : ℝ} (hε : 0 < ε)
       |cellLocalTime Y n y - potential d ε (cellSet Y n) y| ≤ Cδ * Z := by
     intro y hy
     have hg := hglob y (hy.trans hb2n)
-    rw [if_pos hd] at hg
+    rw [ite_eq_left hd] at hg
     exact hg.trans hδ
   have hsplit : ∀ y : EuclideanSpace ℝ (Fin d), potential d ε (cellSet Y n) y =
       2 * d * ε * max (b - ‖y‖) 0 + potential d ε (cellSet Y n \ Metric.ball 0 b) y :=
@@ -420,7 +420,7 @@ private theorem planar_real_profile_core (hd : d = 2) {ε : ℝ} (hε : 0 < ε)
         potential d ε (cellSet Y n \ Metric.ball 0 b) y + Cg * (Real.sqrt r * lg) := by
     intro y hyb hyw
     have hg := hglobal Y n hng hmaxloc hglob y (hyw.trans hb2n)
-    rw [if_pos hd] at hg
+    rw [ite_eq_left hd] at hg
     have hg' : |cellLocalTime Y n y - potential d ε (cellSet Y n) y| ≤ Cg * (Real.sqrt r * lg) :=
       hg
     have hU0 : 2 * d * ε * max (b - ‖y‖) 0 = 0 := by
@@ -498,13 +498,13 @@ theorem planar_real_profile_prob (hd : d = 2) {ε : ℝ} (hε : 0 < ε) (hεd : 
       (mul_nonneg hCin.le hnp0) ?_ (mul_nonneg hCo.le hnp0)
     · intro ω hω
       by_contra hcon
-      simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hcon
+      simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hcon
       obtain ⟨⟨hA, hB⟩, hD⟩ := hcon
       apply hω
       have hD' : maxRadius (fun j => X j ω) n ≤ radius d ε n +
           Co * (Real.sqrt (radius d ε n) * Real.log n ^ ((5 : ℝ) / 2)) := by
         have := hD
-        rw [if_pos hd] at this
+        rw [ite_eq_left hd] at this
         exact this
       exact hcore _ n hnb hA hB hD'
     · calc Cf * (n : ℝ) ^ (-p) + Cin * (n : ℝ) ^ (-p) + Co * (n : ℝ) ^ (-p)
@@ -592,7 +592,7 @@ theorem planar_displays_on_E7 {ε : ℝ} (hε : 0 < ε) (hεd : ε < 1 / ((2 : �
     have hI := innerOK_of_innerConclusion (hIn ξ hξ hξ0 P Y n hnin hty hE hct)
     have hC' := hCr ξ hξ hξ0 P Y n (by omega) hty hE
     have hmax := hOut Y n hno hP hI hC'
-    rw [if_pos rfl] at hmax
+    rw [ite_eq_left rfl] at hmax
     have hP' := hP
     obtain ⟨hstart, hstep, hmaxloc, -, hglob, -, -⟩ := hP'
     have hYn := CERW.Support.Occupation.euclidNorm_le_of_steps Y hstart hstep
@@ -600,7 +600,7 @@ theorem planar_displays_on_E7 {ε : ℝ} (hε : 0 < ε) (hεd : ε < 1 / ((2 : �
       hcore Y n hnr hP hI hmax⟩
     intro y hy
     have := hglob y hy
-    rw [if_pos rfl] at this
+    rw [ite_eq_left rfl] at this
     exact this
   refine ⟨K, Ce, Cs, Cr, Cc, max n₀ N, hCe, hCs, hCr0, hCc, ?_⟩
   intro ξ hξ hξ0 Ω _ μ _ X hX n hn
@@ -766,9 +766,9 @@ private lemma volume_pos_of_box_point {Y : ℕ → Site d} {n : ℕ} {x : Site d
     0 < volume (cellSet Y n \ Metric.ball (0 : EuclideanSpace ℝ (Fin d)) b) := by
   have hopen : IsOpen {v : EuclideanSpace ℝ (Fin d) |
       (∀ i, ((x i : ℤ) : ℝ) - 1 / 2 < v i ∧ v i < ((x i : ℤ) : ℝ) + 1 / 2) ∧ b < ‖v‖} := by
-    rw [Set.setOf_and, Set.setOf_forall]
+    rw [Set.ofPred_and, Set.ofPred_forall]
     refine (isOpen_iInter_of_finite fun i => ?_).inter (isOpen_lt continuous_const continuous_norm)
-    rw [Set.setOf_and]
+    rw [Set.ofPred_and]
     exact (isOpen_lt continuous_const (continuous_coord i)).inter
       (isOpen_lt (continuous_coord i) continuous_const)
   have hsub : {v : EuclideanSpace ℝ (Fin d) |
@@ -813,16 +813,16 @@ theorem volume_cellSet_diff_ball_innerRadius_pos (hd : 2 ≤ d) (Y : ℕ → Sit
   have hbox : ∀ i, ((x i : ℤ) : ℝ) - 1 / 2 ≤ p i ∧ p i ≤ ((x i : ℤ) : ℝ) + 1 / 2 := by
     have hclosed : IsClosed {v : EuclideanSpace ℝ (Fin d) |
         ∀ i, ((x i : ℤ) : ℝ) - 1 / 2 ≤ v i ∧ v i ≤ ((x i : ℤ) : ℝ) + 1 / 2} := by
-      rw [Set.setOf_forall]
+      rw [Set.ofPred_forall]
       refine isClosed_iInter fun i => ?_
-      rw [Set.setOf_and]
+      rw [Set.ofPred_and]
       exact (isClosed_le continuous_const (continuous_coord i)).inter
         (isClosed_le (continuous_coord i) continuous_const)
     exact closure_minimal (fun v hv i => ⟨(hv i).1, (hv i).2.le⟩) hclosed hpx
   have hx0 : ∀ i, i ≠ i0 → x i = 0 := by
     intro i hi
     have h := hbox i
-    rw [hpi i, if_neg hi] at h
+    rw [hpi i, ite_eq_right hi] at h
     have h1 : ((x i : ℤ) : ℝ) < 1 := by linarith [h.1]
     have h2 : (-1 : ℝ) < ((x i : ℤ) : ℝ) := by linarith [h.2]
     have h1' : x i < 1 := by exact_mod_cast h1
@@ -831,7 +831,7 @@ theorem volume_cellSet_diff_ball_innerRadius_pos (hd : 2 ≤ d) (Y : ℕ → Sit
   have key : ∃ a t : ℝ, ((x i0 : ℤ) : ℝ) - 1 / 2 < a ∧ a < ((x i0 : ℤ) : ℝ) + 1 / 2 ∧
       |t| < 1 / 2 ∧ b ^ 2 < a ^ 2 + t ^ 2 := by
     have h := hbox i0
-    rw [hpi i0, if_pos rfl] at h
+    rw [hpi i0, ite_eq_left rfl] at h
     by_cases hlt : b < ((x i0 : ℤ) : ℝ) + 1 / 2
     · set δ : ℝ := (((x i0 : ℤ) : ℝ) + 1 / 2 - b) / 2 with hδ
       have hδ0 : 0 < δ := by rw [hδ]; linarith
@@ -853,8 +853,8 @@ theorem volume_cellSet_diff_ball_innerRadius_pos (hd : 2 ≤ d) (Y : ℕ → Sit
   have hqi : ∀ i, q i = (if i = i0 then a else 0) + (if i = i1 then t else 0) := by
     intro i
     simp [hq, PiLp.single_apply]
-  have hq0 : q i0 = a := by rw [hqi, if_pos rfl, if_neg h01.symm, add_zero]
-  have hq1 : q i1 = t := by rw [hqi, if_neg h01, if_pos rfl, zero_add]
+  have hq0 : q i0 = a := by rw [hqi, ite_eq_left rfl, ite_eq_right h01.symm, add_zero]
+  have hq1 : q i1 = t := by rw [hqi, ite_eq_right h01, ite_eq_left rfl, zero_add]
   have hqbox : ∀ i, ((x i : ℤ) : ℝ) - 1 / 2 < q i ∧ q i < ((x i : ℤ) : ℝ) + 1 / 2 := by
     intro i
     by_cases hi : i = i0
@@ -864,7 +864,7 @@ theorem volume_cellSet_diff_ball_innerRadius_pos (hd : 2 ≤ d) (Y : ℕ → Sit
       by_cases hi1 : i = i1
       · rw [hi1, hq1]
         constructor <;> linarith [abs_lt.mp ht]
-      · rw [hqi i, if_neg hi, if_neg hi1]
+      · rw [hqi i, ite_eq_right hi, ite_eq_right hi1]
         constructor <;> norm_num
   have hsq : a ^ 2 + t ^ 2 ≤ ‖q‖ ^ 2 := by
     rw [EuclideanSpace.real_norm_sq_eq]
@@ -908,7 +908,7 @@ theorem planar_newton_gradient_at_real_point :
   refine ⟨hne, fun x h => ?_, hasGradientAt_log_norm_sub _ _ hne, fun i =>
     harmonicAt_neg_gradient_log_coordinate _ _ hne i⟩
   have := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) h
-  simp only [CERW.toSpace, PiLp.smul_apply, PiLp.single_apply, if_true,
+  simp only [CERW.toSpace, PiLp.smul_apply, PiLp.single_apply, ite_true,
     smul_eq_mul, mul_one] at this
   have h4 : ((4 * x 0 : ℤ) : ℝ) = 1 := by push_cast; linarith
   have h5 : 4 * x 0 = 1 := by exact_mod_cast h4
@@ -959,12 +959,12 @@ theorem planar_potential_annulus_maximum_principle (ε : ℝ) (hε : 0 < ε) :
   have hsub : A ⊆ {v | (1 : ℝ) ≤ ‖v‖} := fun v hv => hv.1
   have hvol : 0 < volume A := by
     have hopen : IsOpen {v : EuclideanSpace ℝ (Fin 2) | 1 < ‖v‖ ∧ ‖v‖ < 2} := by
-      rw [Set.setOf_and]
+      rw [Set.ofPred_and]
       exact (isOpen_lt continuous_const continuous_norm).inter
         (isOpen_lt continuous_norm continuous_const)
     have hne : ({v : EuclideanSpace ℝ (Fin 2) | 1 < ‖v‖ ∧ ‖v‖ < 2} : Set _).Nonempty := by
       refine ⟨(3 / 2 : ℝ) • EuclideanSpace.single (0 : Fin 2) (1 : ℝ), ?_⟩
-      rw [Set.mem_setOf_eq, norm_smul_single, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
+      rw [Set.mem_ofPred_eq, norm_smul_single, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
       constructor <;> norm_num
     exact lt_of_lt_of_le (hopen.measure_pos volume hne)
       (measure_mono fun v hv => ⟨hv.1.le, hv.2.le⟩)

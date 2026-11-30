@@ -115,14 +115,14 @@ theorem condExp_path_next (hd : 1 ≤ d) (hε : 0 ≤ ε) (hεd : ε < 1 / (d : 
     μ[fun ω => h (pastPath X n ω) (X (n + 1) ω) | pathFiltration hX.measurable n] =ᵐ[μ]
       fun ω => ∑ e ∈ unitSteps d,
         stepProb d ε (fun j => X j ω) n e * h (pastPath X n ω) (X n ω + e) := by
-  haveI : IsMarkovKernel (stepKernel (d := d) ε n) := isMarkovKernel_stepKernel hd hε hεd n
+  have : IsMarkovKernel (stepKernel (d := d) ε n) := isMarkovKernel_stepKernel hd hε hεd n
   have hmeasY := measurable_pastPath hX.measurable n
   have hfm : StronglyMeasurable (Function.uncurry h) :=
     (measurable_of_countable _).stronglyMeasurable
   have hcond := condExp_prod_ae_eq_integral_condDistrib hmeasY
     (hX.measurable (n + 1)).aemeasurable hfm hint
   have hker := condDistrib_ae_eq_of_measure_eq_compProd (μ := μ) (Y := X (n + 1))
-    (pastPath X n) (hX.measurable (n + 1)).aemeasurable (map_pastPath_prod hX n)
+    hmeasY.aemeasurable (hX.measurable (n + 1)).aemeasurable (map_pastPath_prod hX n)
   have hker' : ∀ᵐ ω ∂μ, condDistrib (X (n + 1)) (pastPath X n) μ (pastPath X n ω) =
       stepKernel ε n (pastPath X n ω) := ae_of_ae_map hmeasY.aemeasurable hker
   refine hcond.trans ?_
@@ -144,7 +144,7 @@ theorem condExp_path_next (hd : 1 ≤ d) (hε : 0 ≤ ε) (hεd : ε < 1 / (d : 
 theorem ae_sub_mem_unitSteps (hd : 1 ≤ d) (hε : 0 ≤ ε) (hεd : ε < 1 / (d : ℝ))
     (hX : IsCERW μ ε X) (n : ℕ) : ∀ᵐ ω ∂μ, X (n + 1) ω - X n ω ∈ unitSteps d := by
   classical
-  haveI : IsMarkovKernel (stepKernel (d := d) ε n) := isMarkovKernel_stepKernel hd hε hεd n
+  have : IsMarkovKernel (stepKernel (d := d) ε n) := isMarkovKernel_stepKernel hd hε hεd n
   have hmeasY := measurable_pastPath hX.measurable n
   have hmeas : Measurable (fun ω => (pastPath X n ω, X (n + 1) ω)) :=
     hmeasY.prodMk (hX.measurable (n + 1))
@@ -154,7 +154,7 @@ theorem ae_sub_mem_unitSteps (hd : 1 ≤ d) (hε : 0 ≤ ε) (hεd : ε < 1 / (d
   have hpre : {ω | ¬ (X (n + 1) ω - X n ω ∈ unitSteps d)} =
       (fun ω => (pastPath X n ω, X (n + 1) ω)) ⁻¹' S := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, hS, extendPath_pastPath X le_rfl ω]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, hS, extendPath_pastPath X le_rfl ω]
   have hzero : ∀ p, stepKernel ε n p (Prod.mk p ⁻¹' S) = 0 := by
     intro p
     change nextLaw ε n p _ = 0

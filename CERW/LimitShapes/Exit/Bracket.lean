@@ -38,12 +38,12 @@ theorem exists_kernel_bracket_le_localTime_log {d : ℕ} (hd : 2 ≤ d) :
       refine ⟨A, hA, ?_⟩
       intro E y R hR hE
       have hexp : 2 - 2 * (d : ℝ) = -(d : ℝ) := by rw [hd2]; norm_num
-      simpa only [hexp, if_pos hd2] using hsum E y R hR hE
+      simpa only [hexp, ite_eq_left hd2] using hsum E y R hR hE
     · obtain ⟨A, hA, hsum⟩ :=
         CERW.Generic.Lattice.sum_finset_rpow_two_sub_two_mul_le (d := d) (by omega)
       refine ⟨A, hA, ?_⟩
       intro E y R _ _
-      simpa only [if_neg hd2, mul_one] using hsum E y
+      simpa only [ite_eq_right hd2, mul_one] using hsum E y
   obtain ⟨A, hA, hsum⟩ := hweight
   refine ⟨(Cg ^ 2 + 1) * A, by positivity, ?_⟩
   intro ε hε ξ hξ X n y R L hR hL hrange htime

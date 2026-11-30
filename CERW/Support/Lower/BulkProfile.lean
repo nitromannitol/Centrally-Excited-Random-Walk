@@ -384,9 +384,9 @@ private lemma innerVolume_of_clauses {r : ℕ → ℝ} {C : ℝ} {Y : ℕ → Si
   obtain ⟨hA, hvol, -⟩ := h
   refine ⟨?_, hvol⟩
   by_cases hd2 : d = 2
-  · simp only [if_pos hd2] at hA ⊢
+  · simp only [ite_eq_left hd2] at hA ⊢
     exact hA.1
-  · simp only [if_neg hd2] at hA ⊢
+  · simp only [ite_eq_right hd2] at hA ⊢
     exact hA.1
 
 /-- If `Q` holds wherever `P₁`, `P₂` and `P₃` hold, the failure probability of `Q` is at most
@@ -397,7 +397,7 @@ private lemma measure_not_le_add {Ω : Type*} [MeasurableSpace Ω] (μ : Measure
   calc μ {ω | ¬ Q ω} ≤ μ ({ω | ¬ P₁ ω} ∪ {ω | ¬ P₂ ω} ∪ {ω | ¬ P₃ ω}) := by
         refine measure_mono fun ω hω => ?_
         by_contra hcon
-        simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hcon
+        simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hcon
         exact hω (h ω hcon.1.1 hcon.1.2 hcon.2)
     _ ≤ μ ({ω | ¬ P₁ ω} ∪ {ω | ¬ P₂ ω}) + μ {ω | ¬ P₃ ω} := measure_union_le _ _
     _ ≤ μ {ω | ¬ P₁ ω} + μ {ω | ¬ P₂ ω} + μ {ω | ¬ P₃ ω} :=

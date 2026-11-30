@@ -72,7 +72,7 @@ theorem exists_isDriftCERW (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε)
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ)
       (X : ℕ → Ω → Site d), IsDriftCERW μ ε ξ X := by
   classical
-  haveI : ∀ n, IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
+  have : ∀ n, IsMarkovKernel (driftStepKernel (d := d) ε ξ n) :=
     isMarkovKernel_driftStepKernel hd hε hξ
   set μ : Measure (ℕ → Site d) :=
     Kernel.trajMeasure (X := fun _ => Site d) (Measure.dirac 0) (driftStepKernel ε ξ) with hμ
@@ -96,7 +96,7 @@ theorem exists_isDriftCERW (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε)
         (fun ω : ℕ → Site d => (Preorder.frestrictLe n ω, ω (n + 1))) ⁻¹'
           (({p} : Set ((i : Iic n) → Site d)) ×ˢ ({x (n + 1)} : Set (Site d))) := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_prod, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_prod, Set.mem_singleton_iff]
       constructor
       · intro h
         refine ⟨funext fun i => h i (Nat.le_succ_of_le (Finset.mem_Iic.mp i.2)), h (n + 1) le_rfl⟩
@@ -109,7 +109,7 @@ theorem exists_isDriftCERW (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε)
         Preorder.frestrictLe (π := fun _ : ℕ => Site d) n ⁻¹'
           ({p} : Set ((i : Iic n) → Site d)) := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
       exact ⟨fun h => funext fun i => h i (Finset.mem_Iic.mp i.2),
         fun h j hj => congrFun h ⟨j, Finset.mem_Iic.mpr hj⟩⟩
     have hext : ∀ j ≤ n, extendPath p j = x j := fun j hj => by

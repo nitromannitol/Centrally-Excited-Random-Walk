@@ -29,7 +29,7 @@ theorem exists_lipschitz_curvatureIntegral {d : ℕ} (hd : 2 ≤ d)
     simp only [curvatureIntegral, Nat.cast_ofNat, sub_self, Real.rpow_zero,
       sub_self, abs_zero, zero_mul, le_refl]
   have hd3 : 3 ≤ d := by omega
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   let C : ℝ := ((d : ℝ) - 2) / b
   let K : ℝ := d * unitBallVolume d *
     ((volume E).toReal / unitBallVolume d) ^ ((1 : ℝ) / d)
@@ -50,9 +50,9 @@ theorem exists_lipschitz_curvatureIntegral {d : ℕ} (hd : 2 ≤ d)
       (band_measure_ne_top (R := R + R) (fun v hv =>
         (hband v hv).2.trans (le_add_of_nonneg_right hRpos.le))) w
   have hy : ∀ᵐ v : EuclideanSpace ℝ (Fin d), v ≠ y := by
-    simp only [ae_iff, not_not, Set.setOf_eq_eq_singleton, measure_singleton]
+    simp only [ae_iff, not_not, Set.ofPred_eq_eq_singleton, measure_singleton]
   have hz : ∀ᵐ v : EuclideanSpace ℝ (Fin d), v ≠ z := by
-    simp only [ae_iff, not_not, Set.setOf_eq_eq_singleton, measure_singleton]
+    simp only [ae_iff, not_not, Set.ofPred_eq_eq_singleton, measure_singleton]
   have hpoint : ∀ᵐ v ∂volume.restrict E,
       |f y v - f z v| ≤ C * (g y v + g z v) * ‖y - z‖ := by
     filter_upwards [ae_restrict_mem hE, ae_restrict_of_ae hy,

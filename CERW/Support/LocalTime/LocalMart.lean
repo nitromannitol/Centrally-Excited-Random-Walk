@@ -102,7 +102,6 @@ private lemma exists_event_bound (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (hε
   refine le_trans (measure_mono_ae ?_) hdy
   filter_upwards [hae] with ω hω hE
   change _ < _ at hE
-  change _ < _
   rw [zero_add, bracket_zero, sub_zero, hω n, hω 0, dynkin_zero, sub_zero]
   have hS0 : 0 ≤ ∑ j ∈ range n, (1 + euclidNorm (X j ω - y)) ^ (2 - 2 * (d : ℝ)) :=
     sum_nonneg fun j _ => Real.rpow_nonneg (by linarith [euclidNorm_nonneg (X j ω - y)]) _

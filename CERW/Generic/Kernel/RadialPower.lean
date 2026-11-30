@@ -55,7 +55,7 @@ theorem integrableOn_ball_rpow_neg_and_integral_eq (hd : 1 ≤ d) {s ρ : ℝ} (
     IntegrableOn (fun v : EuclideanSpace ℝ (Fin d) => ‖v‖ ^ (-s)) (Metric.ball 0 ρ) ∧
       ∫ v in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) ρ, ‖v‖ ^ (-s)
         = d * unitBallVolume d * ρ ^ ((d : ℝ) - s) / ((d : ℝ) - s) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hcast : ((d - 1 : ℕ) : ℝ) = (d : ℝ) - 1 := by
     rw [Nat.cast_sub hd, Nat.cast_one]
@@ -112,7 +112,7 @@ theorem integrableOn_compl_ball_rpow_neg_and_integral_eq (hd : 1 ≤ d) {s ρ : 
     IntegrableOn (fun v : EuclideanSpace ℝ (Fin d) => ‖v‖ ^ (-s)) (Metric.ball 0 ρ)ᶜ ∧
       ∫ v in (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) ρ)ᶜ, ‖v‖ ^ (-s)
         = d * unitBallVolume d * ρ ^ ((d : ℝ) - s) / (s - (d : ℝ)) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hcast : ((d - 1 : ℕ) : ℝ) = (d : ℝ) - 1 := by
     rw [Nat.cast_sub hd, Nat.cast_one]

@@ -108,7 +108,7 @@ private lemma integrable_potentialPair (hd : 1 ≤ d) {D : Set (EuclideanSpace �
 /-- Lebesgue-almost every point is nonzero and has norm different from a given radius. -/
 private lemma ae_ne_zero_and_norm_ne (hd : 2 ≤ d) (s : ℝ) :
     ∀ᵐ v ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), v ≠ 0 ∧ ‖v‖ ≠ s := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have h0 : ∀ᵐ v ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), v ≠ 0 := by
     rw [ae_iff]
     simp
@@ -186,7 +186,7 @@ private lemma potential_ball_zero (hd : 2 ≤ d) (ε : ℝ) {b : ℝ} (hb : 0 < 
 /-- The weighted exterior volume of a centred ball of radius `b` is `(b - s)_+`. -/
 private lemma tail_ball (hd : 2 ≤ d) {b s : ℝ} (hb : 0 < b) (hs : 0 < s) :
     tail d (Metric.ball 0 b) s = max (b - s) 0 := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hω := unitBallVolume_pos d
   have hd0 : (d : ℝ) ≠ 0 := by
     have : (0 : ℝ) < d := by exact_mod_cast (by omega : 0 < d)

@@ -53,7 +53,6 @@ lemma lm_event_bound (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (hεd : ε < 1 /
   refine le_trans (measure_mono_ae ?_) (hdy.trans ?_)
   · filter_upwards [hae] with ω hω hE
     change _ < _ at hE
-    change _ < _
     rw [zero_add, lm_count_zero, sub_zero, hω n, hω 0, dynkin_zero, sub_zero]
     exact hE
   · refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right ?_ (by positivity))

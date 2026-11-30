@@ -186,7 +186,7 @@ theorem planar_real_displays_ae {ε : ℝ} (hε : 0 < ε) (hεd : ε < 1 / ((2 :
   filter_upwards [h1, hfl μ X hX] with ω hω1 hω2
   filter_upwards [hω1, hω2, eventually_ge_atTop 3] with n hn1 hn2 hn3
   obtain ⟨hI, -, -⟩ := hn2
-  rw [if_pos rfl] at hI
+  rw [ite_eq_left rfl] at hI
   obtain ⟨hin, -⟩ := hI
   exact planarRealDisplays_of_profile (by omega) hε hC₁.le hC₂.le
     ((le_max_left _ _).trans (le_max_left _ _))
@@ -324,7 +324,7 @@ theorem exists_realization_planar_real_ae :
   obtain ⟨hleg, hae⟩ := hall μ X hX
   obtain ⟨K', Cr, hCr, hcar⟩ := planar_real_profile_ae_on_carrier.{0} hε hεd
   refine ⟨Ω, hΩ, μ, hμ, X, hX, K, C, hC, hleg, hae, ⟨K', Cr, hCr, hcar μ X hX⟩, ?_⟩
-  haveI : (ae μ).NeBot := ae_neBot.2 (IsProbabilityMeasure.ne_zero μ)
+  have : (ae μ).NeBot := ae_neBot.2 (IsProbabilityMeasure.ne_zero μ)
   obtain ⟨ω, hωL, hω⟩ := (hleg.and hae).exists
   obtain ⟨n, ⟨hE, hD⟩, hn3⟩ := (hω.and (eventually_ge_atTop 3)).exists
   have h0 : X 0 ω = 0 := hωL.1

@@ -41,9 +41,9 @@ theorem drift_crossing {d : ℕ} {ε : ℝ} (hε : 0 ≤ ε)
     simp only [T, f, inner_sum]
     refine Finset.sum_nonneg fun j hj => ?_
     by_cases hdep : x j ∉ CERW.departureRange x j
-    · rw [if_pos hdep]
+    · rw [ite_eq_left hdep]
       exact hxi j (Finset.mem_Ico.mp hj).1 (Finset.mem_Ico.mp hj).2 hdep
-    · rw [if_neg hdep, inner_zero_right]
+    · rw [ite_eq_right hdep, inner_zero_right]
   have hinner : inner ℝ u (Z t - Z s)
       = inner ℝ u (CERW.toSpace (x t) - CERW.toSpace (x s)) + ε * inner ℝ u T := by
     rw [hZeq, inner_add_right, inner_smul_right]

@@ -168,7 +168,7 @@ theorem exists_exit_lower_of_approximation {d : ℕ} (hd : 2 ≤ d)
     apply Set.Subset.trans _ (Support.Norm.CoarseVolume.sublevel_subset_cellSet hΨ X n)
     intro y hy
     change Ψ y < b
-    dsimp only [Set.mem_setOf_eq] at hy
+    have hy' : Ψ y < k * R / 2 := hy
     linarith
   have hl : ∀ y, Ψ y < k * R / 2 →
       ((d : ℝ) * ε * k / 2) * R ≤ cellLocalTime X n y := by

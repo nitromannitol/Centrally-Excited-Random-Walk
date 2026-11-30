@@ -225,7 +225,7 @@ theorem sourceEvent_eq_E7 {Ω : Type*} (S : SourceSetting d) (ξ : Site d → Eu
   have h : P.toFun = projectionAt S.Ψ S.ε n :=
     P.toFun_eq_canonical S.isNorm (S.radius_nonneg n)
   ext ω
-  simp only [SourceEvent, E7, Set.mem_setOf_eq, h]
+  simp only [SourceEvent, E7, Set.mem_ofPred_eq, h]
 
 /-! ## The radial event of `eq:linear-mart` -/
 
@@ -292,7 +292,7 @@ theorem sourceRadialEvent_eq {Ω : Type*} (hΨ : IsNorm Ψ) (ε : ℝ)
     (hn : 1 ≤ n) :
     SourceRadialEvent Ψ ε ξ C X n = RadialHalfSpaceEvent Ψ ε ξ C X n := by
   ext ω
-  simp only [SourceRadialEvent, RadialHalfSpaceEvent, Set.mem_setOf_eq]
+  simp only [SourceRadialEvent, RadialHalfSpaceEvent, Set.mem_ofPred_eq]
   constructor
   · intro h q hq
     rcases Finset.mem_insert.mp (capDirections_subset_insert_radialDirections Ψ n hq) with

@@ -41,7 +41,7 @@ theorem firstPassage_eq_of {n : ℕ} (h1 : x ≤ V (n + 1) ω) (h2 : ∀ m < n, 
     firstPassage V x ω = (n : WithTop ℕ) := by
   have hex : ∃ m : ℕ, x ≤ V (m + 1) ω := ⟨n, h1⟩
   unfold firstPassage
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have hn : Nat.find hex = n := (Nat.find_eq_iff hex).2 ⟨h1, fun m hm => not_le.2 (h2 m hm)⟩
   rw [hn]
 
@@ -57,11 +57,11 @@ theorem firstPassage_mono (hxy : x ≤ y) : firstPassage V x ω ≤ firstPassage
   by_cases hy : ∃ m : ℕ, y ≤ V (m + 1) ω
   · have hx : ∃ m : ℕ, x ≤ V (m + 1) ω := hy.imp fun m hm => hxy.trans hm
     unfold firstPassage
-    rw [dif_pos hx, dif_pos hy]
+    rw [dite_eq_left hx, dite_eq_left hy]
     exact_mod_cast Nat.find_min' hx (hxy.trans (Nat.find_spec hy))
   · have hy' : firstPassage V y ω = ⊤ := by
       unfold firstPassage
-      rw [dif_neg hy]
+      rw [dite_eq_right hy]
     rw [hy']
     exact le_top
 
@@ -109,7 +109,7 @@ theorem isStoppingTime_firstPassage {m0 : MeasurableSpace Ω} {ℱ : Filtration 
   have hset : {ω | firstPassage V x ω ≤ WithTop.some i} =
       ⋃ m ∈ Finset.range (i + 1), {ω | x ≤ V (m + 1) ω} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Finset.mem_range, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Finset.mem_range, exists_prop]
     constructor
     · intro h
       have hne : firstPassage V x ω ≠ ⊤ := ne_top_of_le_ne_top (WithTop.natCast_ne_top i) h
@@ -122,7 +122,7 @@ theorem isStoppingTime_firstPassage {m0 : MeasurableSpace Ω} {ℱ : Filtration 
     · rintro ⟨m, hm, hxm⟩
       have hex : ∃ m : ℕ, x ≤ V (m + 1) ω := ⟨m, hxm⟩
       unfold firstPassage
-      rw [dif_pos hex]
+      rw [dite_eq_left hex]
       exact WithTop.coe_le_coe.2 ((Nat.find_min' hex hxm).trans (Nat.lt_succ_iff.1 hm))
   rw [hset]
   refine Finset.measurableSet_biUnion _ fun m hm => ?_

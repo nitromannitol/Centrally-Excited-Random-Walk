@@ -227,11 +227,11 @@ theorem radial_source {b : Site d → ℝ} {h r R Ca Cg ε : ℝ} (hd : 1 ≤ d)
         change (if r + 3 < euclidNorm (x j) ∧ x j ≠ 0 ∧
             x j ∉ (range j).image x then
             ε * (unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) = 0
-        rw [if_neg (fun hh => hlt3 hh.1)]
+        rw [ite_eq_right (fun hh => hlt3 hh.1)]
       have hsh : sh j = 0 := by
         change (if r - 2 < euclidNorm (x j) ∧ euclidNorm (x j) ≤ r + 3 then
           (1 : ℝ) else 0) = 0
-        rw [if_neg (fun hh => (not_lt_of_ge hA) hh.1)]
+        rw [ite_eq_right (fun hh => (not_lt_of_ge hA) hh.1)]
       rw [hc0, hsh, hT, hS]
       simp
     · rw [not_le] at hA
@@ -248,12 +248,12 @@ theorem radial_source {b : Site d → ℝ} {h r R Ca Cg ε : ℝ} (hd : 1 ≤ d)
               change (if r + 3 < euclidNorm (x j) ∧ x j ≠ 0 ∧
                   x j ∉ (range j).image x then
                   ε * (unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) = _
-              rw [if_pos ⟨hC, hcond⟩]
+              rw [ite_eq_left ⟨hC, hcond⟩]
             have hS : S j =
                 ε * inner ℝ (unitDir (toSpace (x j))) (centralDiff φ (x j)) := by
               change (if x j ≠ 0 ∧ x j ∉ (range j).image x then
                   ε * inner ℝ (unitDir (toSpace (x j))) (centralDiff φ (x j)) else 0) = _
-              rw [if_pos hcond]
+              rw [ite_eq_left hcond]
             rw [hc, hS]
             calc ε * (unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ))
                 = ε * ((unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ))) := by ring
@@ -263,16 +263,16 @@ theorem radial_source {b : Site d → ℝ} {h r R Ca Cg ε : ℝ} (hd : 1 ≤ d)
               change (if r + 3 < euclidNorm (x j) ∧ x j ≠ 0 ∧
                   x j ∉ (range j).image x then
                   ε * (unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) = 0
-              rw [if_neg (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
+              rw [ite_eq_right (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
             have hS : S j = 0 := by
               change (if x j ≠ 0 ∧ x j ∉ (range j).image x then
                   ε * inner ℝ (unitDir (toSpace (x j))) (centralDiff φ (x j)) else 0) = 0
-              rw [if_neg hcond]
+              rw [ite_eq_right hcond]
             rw [hc, hS]
         have hsh : sh j = 0 := by
           change (if r - 2 < euclidNorm (x j) ∧ euclidNorm (x j) ≤ r + 3 then
             (1 : ℝ) else 0) = 0
-          rw [if_neg (fun hh => not_lt_of_ge hh.2 hC)]
+          rw [ite_eq_right (fun hh => not_lt_of_ge hh.2 hC)]
         rw [hsh, hT]
         simp only [mul_zero, sub_zero]
         exact hS_ge
@@ -310,11 +310,11 @@ theorem radial_source {b : Site d → ℝ} {h r R Ca Cg ε : ℝ} (hd : 1 ≤ d)
           change (if r + 3 < euclidNorm (x j) ∧ x j ≠ 0 ∧
               x j ∉ (range j).image x then
               ε * (unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) = 0
-          rw [if_neg (fun hh => not_lt_of_ge hC hh.1)]
+          rw [ite_eq_right (fun hh => not_lt_of_ge hC hh.1)]
         have hsh1 : sh j = 1 := by
           change (if r - 2 < euclidNorm (x j) ∧ euclidNorm (x j) ≤ r + 3 then
             (1 : ℝ) else 0) = 1
-          rw [if_pos ⟨hA, hC⟩]
+          rw [ite_eq_left ⟨hA, hC⟩]
         rw [hc0, hsh1, mul_one, zero_sub]
         have : T j - S j ≤ K := (le_abs_self _).trans hbound
         linarith
@@ -360,20 +360,20 @@ theorem radial_source {b : Site d → ℝ} {h r R Ca Cg ε : ℝ} (hd : 1 ≤ d)
           ε * (unitBallVolume d)⁻¹ * euclidNorm (x j) ^ (1 - (d : ℝ)) else 0) =
         (if x j ≠ 0 ∧ x j ∉ (range j).image x then g (x j) else 0)
       by_cases hcond : x j ≠ 0 ∧ x j ∉ (range j).image x
-      · rw [if_pos hcond]
+      · rw [ite_eq_left hcond]
         simp only [g]
         by_cases hlt : r + 3 < euclidNorm (x j)
-        · rw [if_pos hlt, if_pos ⟨hlt, hcond⟩]
-        · rw [if_neg hlt, if_neg (fun hh => hlt hh.1)]
-      · rw [if_neg hcond, if_neg (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
+        · rw [ite_eq_left hlt, ite_eq_left ⟨hlt, hcond⟩]
+        · rw [ite_eq_right hlt, ite_eq_right (fun hh => hlt hh.1)]
+      · rw [ite_eq_right hcond, ite_eq_right (fun hh => hcond ⟨hh.2.1, hh.2.2⟩)]
     rw [h1, sum_fresh_ne_zero_eq_sum_departureRange x n g,
       Finset.mul_sum, Finset.sum_filter]
     apply Finset.sum_congr rfl
     intro z _
     by_cases hz : z = 0
     · subst z
-      rw [if_neg (by simp), if_neg (by rw [euclidNorm_zero]; linarith)]
-    · rw [if_pos hz]
+      rw [ite_eq_right (by simp), ite_eq_right (by rw [euclidNorm_zero]; linarith)]
+    · rw [ite_eq_left hz]
   have hterm_sum : ∑ j ∈ range n, (c j - K * sh j) ≤ ∑ j ∈ range n, (S j - T j) :=
     Finset.sum_le_sum fun j _ => hterm j
   have hcsh : ∑ j ∈ range n, (c j - K * sh j) =

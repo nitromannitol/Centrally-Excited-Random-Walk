@@ -70,7 +70,7 @@ private lemma layer_cake_lintegral (hd : 3 ≤ d) {E : Set (EuclideanSpace ℝ (
     ∫⁻ v in E, ENNReal.ofReal (‖v - y‖ ^ (2 - (d : ℝ))) =
       ∫⁻ t, ENNReal.ofReal (((d : ℝ) - 2) * t ^ (1 - (d : ℝ))) *
         volume (E ∩ Metric.ball y t) := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   have hd' : (3 : ℝ) ≤ d := by exact_mod_cast hd
   set f : ℝ → ENNReal := fun t => ENNReal.ofReal (((d : ℝ) - 2) * t ^ (1 - (d : ℝ))) with hf
@@ -461,7 +461,7 @@ private lemma cellLocalTime_eq_zero_of_far (Y : ℕ → Site d) (n : ℕ)
 /-- A ball inside the open ball of radius `R ≥ 0` has radius at most `R`. -/
 private lemma le_of_ball_subset_ball (hd : 1 ≤ d) {b R : ℝ} (hR : 0 ≤ R)
     (h : Metric.ball (0 : EuclideanSpace ℝ (Fin d)) b ⊆ Metric.ball 0 R) : b ≤ R := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   by_contra hlt
   push Not at hlt
@@ -950,7 +950,7 @@ theorem envelope_high_prob (hd : 3 ≤ d) {ε : ℝ} (hε : 0 < ε) (hεd : ε <
     refine le_trans (measure_mono ?_) ((hfl μ X hX n hn2).trans
       (ENNReal.ofReal_le_ofReal ?_))
     · intro ω hω
-      simp only [Set.mem_setOf_eq] at hω ⊢
+      simp only [Set.mem_ofPred_eq] at hω ⊢
       intro hPF
       exact hω (key _ hPF)
     · have : 0 ≤ (n : ℝ) ^ (-p) := Real.rpow_nonneg (Nat.cast_nonneg n) _
@@ -986,7 +986,7 @@ private lemma radius_mul_qrate_sqrt (hd : d = 2) {ε : ℝ} (hε : 0 < ε) {n : 
   have hd1 : 1 ≤ d := by omega
   rw [tk_rq_rpow hd1 hε hn]
   subst hd
-  simp only [if_true]
+  simp only [ite_true]
   norm_num
 
 /-- **`eq:envelopeplanar` at every point** (Section 6). Let `d = 2`, `0 < ε`, `Cin` a
@@ -1234,7 +1234,7 @@ theorem planar_localtime_all_sites_prob (hd : d = 2) {ε : ℝ} (hε : 0 < ε)
   · refine le_trans (measure_mono ?_) ((hfl μ X hX n hn2).trans
       (ENNReal.ofReal_le_ofReal ?_))
     · intro ω hω
-      simp only [Set.mem_setOf_eq] at hω ⊢
+      simp only [Set.mem_ofPred_eq] at hω ⊢
       intro hPF
       apply hω
       obtain ⟨hstart, hstep, hmaxloc, -, hglob, -, -⟩ := hPF
@@ -1242,7 +1242,7 @@ theorem planar_localtime_all_sites_prob (hd : d = 2) {ε : ℝ} (hε : 0 < ε)
       refine hdet _ n hnb hYn hmaxloc ?_
       intro y hy
       have := hglob y hy
-      rw [if_pos hd] at this
+      rw [ite_eq_left hd] at this
       exact this
     · have : 0 ≤ (n : ℝ) ^ (-p) := Real.rpow_nonneg (Nat.cast_nonneg n) _
       nlinarith
@@ -1273,7 +1273,7 @@ theorem planar_envelope_all_points_prob (hd : d = 2) {ε : ℝ} (hε : 0 < ε)
   · refine le_trans (measure_mono ?_) ((hin μ X hX n hn2).trans
       (ENNReal.ofReal_le_ofReal ?_))
     · intro ω hω
-      simp only [Set.mem_setOf_eq] at hω ⊢
+      simp only [Set.mem_ofPred_eq] at hω ⊢
       intro hABC
       apply hω
       obtain ⟨hA, -, hC3⟩ := hABC
@@ -1306,7 +1306,7 @@ lemma ball_half_subset_cellSet (Y : ℕ → Site d) (n : ℕ) (hn : 1 ≤ n) (h0
 `1/2`; in particular the origin is an interior point of `D_n`. -/
 lemma half_le_innerRadius (hd : 1 ≤ d) (Y : ℕ → Site d) (n : ℕ) (hn : 1 ≤ n) (h0 : Y 0 = 0) :
     1 / 2 ≤ innerRadius Y n := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   unfold innerRadius
   refine le_csInf ?_ ?_
@@ -1534,7 +1534,7 @@ theorem global_approximation_scale (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) (C�
       _ ≤ C₀' * radius d ε n := mul_le_mul_of_nonneg_right (le_max_left _ _) hr.le
   have h := hglob y hy
   by_cases h2 : d = 2
-  · rw [if_pos h2] at h ⊢
+  · rw [ite_eq_left h2] at h ⊢
     have hsM : Real.sqrt (maxLocalTime Y n) ≤
         Real.sqrt C₀' * Real.sqrt (radius d ε n) := by
       rw [← Real.sqrt_mul hC₀'0]
@@ -1569,7 +1569,7 @@ theorem global_approximation_scale (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) (C�
           calc _ = (|C₁| * (2 * Real.sqrt C₀' + 2)) * (Real.sqrt (radius d ε n) * Real.log n) :=
                 by ring
             _ ≤ _ := mul_le_mul_of_nonneg_right this hsrlg
-  · rw [if_neg h2] at h ⊢
+  · rw [ite_eq_right h2] at h ⊢
     have hlgr : Real.log n ≤ radius d ε n := by linarith
     have hrl : 0 ≤ radius d ε n * Real.log n := mul_nonneg hr.le hlg0
     have hs : Real.log n ≤ Real.sqrt (radius d ε n * Real.log n) := by

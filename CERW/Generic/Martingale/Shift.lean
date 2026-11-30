@@ -37,7 +37,7 @@ theorem martingale_shift {P : Measure Ω} {ℱ : Filtration ℕ m0} {M : ℕ →
     have hlast : P[M (s + j) | ℱ (s + i)] =ᵐ[P] M (s + i) :=
       hmart.condExp_ae_eq (Nat.add_le_add_left hij s)
     by_cases hσ : SigmaFinite (P.trim (ℱ.le (s + i)))
-    · haveI := hσ
+    · have := hσ
       have hfirst : P[M s | ℱ (s + i)] = M s :=
         condExp_of_stronglyMeasurable (ℱ.le (s + i))
           ((hmart.stronglyMeasurable s).mono (ℱ.mono (Nat.le_add_right s i)))
@@ -50,7 +50,7 @@ theorem martingale_shift {P : Measure Ω} {ℱ : Filtration ℕ m0} {M : ℕ →
         condExp_of_not_sigmaFinite (ℱ.le (s + i)) hσ
       have hnot : ¬ SigmaFinite (P.trim (ℱ.le s)) := by
         intro hs
-        haveI := hs
+        have := hs
         exact hσ (sigmaFiniteTrim_mono (ℱ.le (s + i))
           (ℱ.mono (Nat.le_add_right s i)))
       have hMs0 : M s =ᵐ[P] 0 := by

@@ -50,7 +50,7 @@ theorem profile_scale_bounds {d : ℕ} (hd : 2 ≤ d) {r L M Co : ℝ}
     exact Real.sqrt_le_sqrt hMc
   dsimp only
   by_cases h2 : d = 2
-  · simp only [h2, if_true]
+  · simp only [h2, ite_true]
     have heq := sqrt_mul_mul_eq_profile hr0 hLpos
     have hds : Real.sqrt (r * L) ≤ Real.sqrt r * L ^ ((3 : ℝ) / 2) := by
       rw [← heq]
@@ -66,7 +66,7 @@ theorem profile_scale_bounds {d : ℕ} (hd : 2 ≤ d) {r L M Co : ℝ}
               (Real.sqrt_le_sqrt (le_mul_of_one_le_right hr0 hL)) hL0
           rw [heq] at hs
           nlinarith [mul_le_mul_of_nonneg_left hs (Real.sqrt_nonneg Co)]
-  · simp only [h2, if_false]
+  · simp only [h2, ite_false]
     refine ⟨hLs, hLs, ?_, ?_⟩
     · have hp : L ^ d ≤ Real.sqrt (r * L) := by
         apply (Real.le_sqrt (pow_nonneg hL0 _) (mul_nonneg hr0 hL0)).mpr

@@ -38,7 +38,7 @@ private lemma shell_visits_le {d : ℕ} (x : ℕ → Site d) (n r : ℕ) :
     have hl : (localTime x n z : ℝ) ≤ (shellMax x n r : ℝ) :=
       Nat.cast_le.mpr (localTime_le_shellMax x n r hz)
     simpa [hc, hz] using hl
-  · simp only [hc, if_false, mul_zero]
+  · simp only [hc, ite_false, mul_zero]
     exact mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
 /-- The ratio bound `a^{1-d} c^{d-1} ≤ 3^{d-1}` for `0 < a` and `0 ≤ c ≤ 3a`. -/
@@ -255,7 +255,7 @@ theorem radial_test_of_kernelFacts {d : ℕ} (hd : 2 ≤ d) {b : Site d → ℝ}
   rw [Set.mem_union, not_or] at hcon
   obtain ⟨hA', hN'⟩ := hcon
   have h0 : X 0 ω = 0 := by simpa using hN'
-  simp only [Set.mem_setOf_eq, not_exists, not_and, not_lt] at hA'
+  simp only [Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hA'
   intro r hr₀r hrn
   have hthr := hr₀ (r : ℝ) (by exact_mod_cast hr₀r)
   exact radial_step hd r hε hbd hthr.2.2.2.2 (fun x hx => (hr₁ r hthr.1 x).1 hx)

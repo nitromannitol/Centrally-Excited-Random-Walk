@@ -25,10 +25,10 @@ theorem fluctGood_mono {ε C C' : ℝ} (hCC' : C ≤ C') {Y : ℕ → Site d} {n
     split_ifs <;> exact Real.rpow_nonneg (div_nonneg hL hN) _
   obtain ⟨hin, hAV, hout, hvol, hprof⟩ := hG
   refine ⟨fun x hx => hin ?_, hAV, fun x hx => ?_, hvol.trans ?_, fun x => (hprof x).trans ?_⟩
-  · simp only [Set.mem_setOf_eq] at hx ⊢
+  · simp only [Set.mem_ofPred_eq] at hx ⊢
     exact lt_of_lt_of_le hx (by gcongr)
   · have := hout hx
-    simp only [Set.mem_setOf_eq] at this ⊢
+    simp only [Set.mem_ofPred_eq] at this ⊢
     refine lt_of_lt_of_le this ?_
     have := Real.rpow_nonneg hQ ((1 : ℝ) / d)
     gcongr

@@ -128,7 +128,7 @@ theorem crossing_on_vector_event (hd : 2 ≤ d) (hΨ : IsNorm Ψ) {ε : ℝ} (h�
   refine ⟨C, hC, fun ξ hξ hξ0 Ω _ μ _ X hX n hn => ⟨?_, ?_⟩⟩
   · have hξ' := ContactAssembly.drift_coord_le hΨ hε hell hξ hξ0
     refine le_trans (measure_mono fun ω hω => ?_) (hvec hξ' hξ0 hX n hn)
-    simp only [VectorEvent, VectorIncrementBound, Set.mem_compl_iff, Set.mem_setOf_eq,
+    simp only [VectorEvent, VectorIncrementBound, Set.mem_compl_iff, Set.mem_ofPred_eq,
       not_forall, not_le] at hω ⊢
     obtain ⟨s, t, hst, htn, hlt⟩ := hω
     exact ⟨s, t, hst, htn, hlt⟩
@@ -188,7 +188,7 @@ theorem outer_crossing_on_events (hd : 2 ≤ d) (hΨ : IsNorm Ψ) {ε : ℝ} (h�
       ((hev ξ hξ hξ0 μ X hX n hn).trans
         (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hCP hnp)))
     intro ω hω
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     intro hcap
     apply hω
     obtain ⟨-, -, hvec, hmart⟩ := hcap
@@ -297,7 +297,7 @@ theorem sourceEvent_eq_of_nearestSelection {Ω : Type*} {ε : ℝ}
     sourceEvent Ψ ε ξ K P X n = sourceEvent Ψ ε ξ K P' X n := by
   have hdir := projectionDirections_eq_of_nearest Ψ ε n hP hP'
   ext ω
-  simp only [sourceEvent, Set.mem_setOf_eq, Estimates7, hdir]
+  simp only [sourceEvent, Set.mem_ofPred_eq, Estimates7, hdir]
 
 /-- **`lem:contact` on the event of Section 5.1.** For every `p > 0` there are event constants `K`,
 a constant `C > 0` and an integer `n₀ ≥ 2`, which do not depend on the field `ξ`, the probability

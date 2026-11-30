@@ -26,7 +26,7 @@ theorem le_potential_contact (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ ε)
     {y₀ : EuclideanSpace ℝ (Fin d)} (hy₀ : ‖y₀‖ = b) :
     2 * ε / unitBallVolume d * ((2 : ℝ) ^ (1 - (d : ℝ)) * S ^ (1 - (d : ℝ))) *
         (volume (D \ Metric.ball 0 b)).toReal ≤ potential d ε D y₀ := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hd1 : 1 ≤ d := by omega
   have hdR : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
   have hω : 0 < unitBallVolume d := unitBallVolume_pos d

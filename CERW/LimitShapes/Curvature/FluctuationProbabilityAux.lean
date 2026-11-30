@@ -80,8 +80,8 @@ theorem fluctuation_good_of_bounds {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (hε : 0 
     linarith only [houter, he]
   refine ⟨?_, ?_, ?_⟩
   · split_ifs with hd2
-    · simpa only [if_pos hd2, mul_assoc] using And.intro herr' houte
-    · simpa only [if_neg hd2] using And.intro herr' houte
+    · simpa only [ite_eq_left hd2, mul_assoc] using And.intro herr' houte
+    · simpa only [ite_eq_right hd2] using And.intro herr' houte
   · have hq : 0 ≤ contactRate d (fun v => ‖v‖) ε n := by
       unfold contactRate
       split_ifs

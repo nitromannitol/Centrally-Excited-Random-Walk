@@ -187,7 +187,7 @@ theorem radial_drift {b : Site d → ℝ} {h r R Ca : ℝ} (hd : 1 ≤ d) (hr : 
     rw [hwalk, hφx]
     have hb0 : walkOp b x - b x = 0 := by
       have := hb x
-      rwa [if_neg hx0] at this
+      rwa [ite_eq_right hx0] at this
     linarith
   have hcd : centralDiff (fun z => max (b z - h) 0) x = centralDiff b x := by
     have h1 : centralDiff (fun z => max (b z - h) 0) x =

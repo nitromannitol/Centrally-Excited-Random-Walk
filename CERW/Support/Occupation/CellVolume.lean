@@ -22,7 +22,7 @@ theorem cell_eq_preimage (x : Site d) :
     cell x = WithLp.ofLp ⁻¹' (Set.univ.pi fun i =>
       Set.Ico (((x i : ℤ) : ℝ) - 1 / 2) (((x i : ℤ) : ℝ) + 1 / 2)) := by
   ext v
-  simp only [cell, Set.mem_preimage, Set.mem_setOf_eq, Set.mem_pi, Set.mem_univ,
+  simp only [cell, Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_pi, Set.mem_univ,
     Set.mem_Ico, true_implies]
 
 /-- A cell is measurable. -/

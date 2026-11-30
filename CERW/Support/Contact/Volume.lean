@@ -22,7 +22,7 @@ variable {d : ℕ}
 private lemma volume_ball_eq (hd : 1 ≤ d) {r : ℝ} (hr : 0 ≤ r) :
     volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) r) =
       ENNReal.ofReal (unitBallVolume d * r ^ d) := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by
       rw [finrank_euclideanSpace_fin]; omega)
   have h1 : volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1) =

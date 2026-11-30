@@ -22,7 +22,7 @@ lemma abs_setIntegral_le_rpow_mul_rpow {α : Type*} [MeasurableSpace α] {μ : M
     (hfg : ∀ v, |f v| ≤ g v) (hgm : AEStronglyMeasurable g μ)
     (hgi : Integrable (fun v => g v ^ q) μ) :
     |∫ v in D, f v ∂μ| ≤ (μ D).toReal ^ (1 / p) * (∫ v, g v ^ q ∂μ) ^ (1 / q) := by
-  haveI : IsFiniteMeasure (μ.restrict D) := isFiniteMeasure_restrict.2 hDfin
+  have : IsFiniteMeasure (μ.restrict D) := isFiniteMeasure_restrict.2 hDfin
   have hg0 : ∀ v, 0 ≤ g v := fun v => (abs_nonneg _).trans (hfg v)
   have hq : 0 < q := hpq.symm.pos
   have hp : 0 < p := hpq.pos

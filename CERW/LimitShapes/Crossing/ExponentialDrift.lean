@@ -74,7 +74,7 @@ theorem sum_driftStepProb_exp_distance_le {d : ℕ} (hd : 1 ≤ d)
       · have hf' := hf
         simp only [departureRange] at hf'
         have hc : X j ≠ 0 ∧ X j ∉ (Finset.range j).image X := ⟨hx, hf'⟩
-        simp only [if_pos hc, if_pos hf]
+        simp only [ite_eq_left hc, ite_eq_left hf]
         exact sum_driftFirstStep_smul ε (ξ (X j))
       · have hf' := hf
         simp only [departureRange, not_not] at hf'

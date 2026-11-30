@@ -21,10 +21,10 @@ open private exists_clamped_stopped_quadratic from CERW.Support.Lower.LogLower
 theorem isCERW_path_law {d : ℕ} {ε : ℝ} {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} {X : ℕ → Ω → Site d} (hX : IsCERW μ ε X) :
     IsCERW (μ.map (fun ω j => X j ω)) ε (fun j x => x j) := by
-  have hP : Measurable (fun ω j => X j ω) := measurable_pi_lambda _ hX.measurable
+  have hP : Measurable (fun ω j => X j ω) := Measurable.of_eval hX.measurable
   have hc (s : ℕ) (y : ℕ → Site d) :
       MeasurableSet {x : ℕ → Site d | ∀ j ≤ s, x j = y j} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro j
     apply MeasurableSet.iInter
@@ -52,9 +52,9 @@ theorem quadratic_lower_tail {d : ℕ} (hd : 2 ≤ d) {ε : ℝ}
     μ {ω | (∀ j ≤ n, euclidNorm (X j ω) ≤ R) ∧
         quadraticMart ε (fun j => X j ω) n ≤ -t} ≤
       ENNReal.ofReal (Real.exp (-(t ^ 2 / (2 * n * (2 * (2 * R + 1)) ^ 2)))) := by
-  have hP : Measurable (fun ω j => X j ω) := measurable_pi_lambda _ hX.measurable
+  have hP : Measurable (fun ω j => X j ω) := Measurable.of_eval hX.measurable
   let ν := μ.map (fun ω j => X j ω)
-  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hP.aemeasurable
+  have : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hP.aemeasurable).2 inferInstance
   have hpath : IsCERW ν ε (fun j x => x j) := isCERW_path_law hX
   obtain ⟨M, hM, hinc, _, hzero, hae⟩ :=
     exists_clamped_stopped_quadratic hd hε.le hεd hR n hpath

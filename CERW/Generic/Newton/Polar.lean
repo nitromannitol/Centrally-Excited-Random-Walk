@@ -48,7 +48,7 @@ theorem integral_eq_integral_Ioi_sphere (hd : 1 ≤ d) {f : EuclideanSpace ℝ (
     ∫ v, f v = ∫ r in Set.Ioi (0 : ℝ), r ^ (d - 1) *
       ∫ θ, f (r • (θ : EuclideanSpace ℝ (Fin d)))
         ∂(volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere := by
-  haveI : NeZero d := ⟨Nat.one_le_iff_ne_zero.1 hd⟩
+  have : NeZero d := ⟨Nat.one_le_iff_ne_zero.1 hd⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hmp := Measure.measurePreserving_homeomorphUnitSphereProd
     (volume : Measure (EuclideanSpace ℝ (Fin d)))

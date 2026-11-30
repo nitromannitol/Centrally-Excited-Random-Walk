@@ -115,7 +115,7 @@ theorem exp_deviation_applies :
       (Nat.succ_le_of_lt i.isLt).trans (Nat.le_mul_of_pos_right m hL)
     refine ⟨i, Nat.lt_of_succ_le hi, fun k => if k = (i : ℕ) + 1 then 2 else 0, ?_⟩
     rw [stopped_eq hi, stopped_eq (Nat.le_of_succ_le hi), site_succ_sub]
-    simp only [siteInc, Nat.mod_eq_of_lt i.isLt, if_true, coin, abs_mul, abs_of_pos hb0]
+    simp only [siteInc, Nat.mod_eq_of_lt i.isLt, ite_true, coin, abs_mul, abs_of_pos hb0]
     norm_num
     linarith
   · intro β hβC hβb i

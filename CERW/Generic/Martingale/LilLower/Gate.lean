@@ -71,7 +71,7 @@ theorem stronglyMeasurable_levelGate {ℱ : Filtration ℕ m0} {K : ℕ → Ω �
   have hset : MeasurableSet[ℱ j] {ω | ∀ i, N ≤ i → i ≤ j → K i ω ≤ ε} := by
     have h : {ω | ∀ i, N ≤ i → i ≤ j → K i ω ≤ ε} = ⋂ i ∈ Finset.Icc N j, {ω | K i ω ≤ ε} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_Icc, and_imp]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_Icc, and_imp]
     rw [h]
     refine Finset.measurableSet_biInter _ fun i hi => ?_
     exact ℱ.mono (Finset.mem_Icc.1 hi).2 _

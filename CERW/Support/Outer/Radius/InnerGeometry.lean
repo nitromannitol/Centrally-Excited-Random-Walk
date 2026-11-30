@@ -35,7 +35,7 @@ lemma gd_maxRadius_nonneg (Y : ℕ → Site d) (n : ℕ) : 0 ≤ maxRadius Y n :
 /-- The inner radius is at most `R_out(n) + √d/2`. -/
 theorem innerRadius_le (hd : 1 ≤ d) (Y : ℕ → Site d) (n : ℕ) :
     innerRadius Y n ≤ maxRadius Y n + Real.sqrt d / 2 := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   have hR := gd_maxRadius_nonneg Y n
   have hsq : 0 ≤ Real.sqrt d / 2 := by positivity
@@ -138,7 +138,7 @@ lemma gd_volume_shell_le (hd : 1 ≤ d) {r b : ℝ} (hr : 0 < r) (hb : 0 ≤ b) 
     (ht : 1 - b / r ≤ t) :
     volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) r \ Metric.ball 0 b) ≤
       ENNReal.ofReal (unitBallVolume d * d * r ^ d * t) := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   rcases le_or_gt r b with hrb | hbr
   · rw [Set.sdiff_eq_empty.mpr (Metric.ball_subset_ball hrb), measure_empty]

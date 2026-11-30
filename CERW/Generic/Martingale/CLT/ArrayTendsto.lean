@@ -121,7 +121,7 @@ private theorem tendstoInMeasure_min_max_zero {L : ℕ → Ω → ℝ} {c : ℝ}
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (h ε hε)
     (fun n => measureReal_nonneg) (fun n => ?_)
   refine measureReal_mono fun ω hω => ?_
-  simp only [Set.mem_setOf_eq, sub_zero] at hω ⊢
+  simp only [Set.mem_ofPred_eq, sub_zero] at hω ⊢
   have hgnn : 0 ≤ min (max (L n ω) 0) c := le_min (le_max_right _ _) hc
   have hle : ‖min (max (L n ω) 0) c‖ ≤ ‖L n ω‖ := by
     rw [Real.norm_eq_abs, abs_of_nonneg hgnn, Real.norm_eq_abs]
@@ -139,7 +139,7 @@ private theorem tendsto_measureReal_lt_abs_sub_of_tendstoInMeasure
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h'
     (fun n => measureReal_nonneg) (fun n => ?_)
   refine measureReal_mono fun ω hω => ?_
-  simp only [Set.mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   rw [Real.norm_eq_abs]
   linarith
 

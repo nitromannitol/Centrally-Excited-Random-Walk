@@ -1,5 +1,5 @@
 import CERW.Model.DriftKernel
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
 /-!
 # The centrally excited random walk with a drift field

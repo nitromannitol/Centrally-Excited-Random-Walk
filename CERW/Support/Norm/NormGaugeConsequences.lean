@@ -405,16 +405,16 @@ theorem sq_euclidNorm_eq_norm (hΨ : IsNorm Ψ) (ε : ℝ)
       by_cases hmem : x n ∈ departureRange x n
       · simp [hmem]
       · by_cases hx0 : x n = 0
-        · rw [if_pos hmem, if_pos hmem, hx0, hto0, inner_zero_left, hz, mul_zero]
-        · rw [if_pos hmem, if_pos hmem, real_inner_smul_right,
+        · rw [ite_eq_left hmem, ite_eq_left hmem, hx0, hto0, inner_zero_left, hz, mul_zero]
+        · rw [ite_eq_left hmem, ite_eq_left hmem, real_inner_smul_right,
             real_inner_comm (ξ (x n)) (toSpace (x n)),
             (CERW.Generic.Norm.subgradient_euler hΨ (hξ (x n) hx0)).1]
     rw [hQ, inner_add_right, hI, hdep, hsq]
     by_cases hmem : x n ∈ departureRange x n
-    · rw [Finset.insert_eq_of_mem hmem, if_neg (not_not.mpr hmem)]
+    · rw [Finset.insert_eq_of_mem hmem, ite_eq_right (not_not.mpr hmem)]
       push_cast
       linarith [ih]
-    · rw [Finset.sum_insert hmem, if_pos hmem]
+    · rw [Finset.sum_insert hmem, ite_eq_left hmem]
       push_cast
       linarith [ih]
 
@@ -568,7 +568,7 @@ theorem exists_inclusion_constant (hd : 2 ≤ d) {r : ℕ → ℝ} (hr2 : 0 < r 
       have hLlam : Real.log 2 ≤ Real.log n :=
         Real.log_le_log (by norm_num) (by exact_mod_cast hn)
       have hr0 : 0 < r n := lt_of_lt_of_le hr2 (hrm n hn)
-      simp only [if_pos h2]
+      simp only [ite_eq_left h2]
       have hout : r n ^ ((5 : ℝ) / 6) * Real.log n ^ ((7 : ℝ) / 6) =
           Real.log n * (r n ^ ((5 : ℝ) / 6) * Real.log n ^ ((1 : ℝ) / 6)) := by
         have h76 : (7 : ℝ) / 6 = 1 + 1 / 6 := by norm_num
@@ -605,7 +605,7 @@ theorem exists_inclusion_constant (hd : 2 ≤ d) {r : ℕ → ℝ} (hr2 : 0 < r 
       have hLlam : Real.log 2 ≤ Real.log n :=
         Real.log_le_log (by norm_num) (by exact_mod_cast hn)
       have hr0 : 0 < r n := lt_of_lt_of_le hr2 (hrm n hn)
-      simp only [if_neg h2]
+      simp only [ite_eq_right h2]
       have hout : r n ^ ((d : ℝ) / (d + 1)) * Real.log n ^ (((d : ℝ) + 2) / (d + 1)) =
           Real.log n * (r n ^ ((d : ℝ) / (d + 1)) * Real.log n ^ ((1 : ℝ) / (d + 1))) := by
         have hexp : ((d : ℝ) + 2) / (d + 1) = 1 + 1 / (d + 1) := by

@@ -448,8 +448,8 @@ theorem coarse_bounds_of_kernelFacts {d : ℕ} (hd : 2 ≤ d) {b : Site d → �
     · by_contra hcon
       rw [Set.mem_union, Set.mem_union, Set.mem_union, not_or, not_or, not_or] at hcon
       obtain ⟨⟨⟨hA, hB⟩, hV⟩, hZ⟩ := hcon
-      simp only [Set.mem_setOf_eq, not_not] at hA hB hZ
-      simp only [Set.mem_setOf_eq, not_exists, not_and, not_lt] at hV
+      simp only [Set.mem_ofPred_eq, not_not] at hA hB hZ
+      simp only [Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hV
       obtain ⟨hM, hint, happ⟩ := hA
       have hlam := lam_le_sq hL1 d
       have hlam0 : 0 ≤ (if d = 2 then Real.log ((n : ℝ) + 2) ^ 2 else Real.log ((n : ℝ) + 2)) := by

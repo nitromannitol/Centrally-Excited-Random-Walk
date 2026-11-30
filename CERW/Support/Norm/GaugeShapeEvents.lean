@@ -170,11 +170,11 @@ private theorem error_rates_small (hd : 2 ≤ d) {r : ℕ → ℝ} (hr : Tendsto
         else r n ^ ((d : ℝ) / (d + 1)) * Real.log n ^ ((1 : ℝ) / (d + 1))) / r n)
       atTop (𝓝 0) := by
   by_cases h2 : d = 2
-  · simp only [if_pos h2]
+  · simp only [ite_eq_left h2]
     exact ⟨tendsto_rpow_mul_rpow_log_div hr hlog (by norm_num) _,
       tendsto_rpow_mul_rpow_log_div hr hlog (by norm_num) _,
       tendsto_rpow_mul_rpow_log_div hr hlog (by norm_num) _⟩
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     have hdpos : (0 : ℝ) < d + 1 := by positivity
     have hα : (d : ℝ) / (d + 1) < 1 := by
       rw [div_lt_one hdpos]
@@ -242,10 +242,10 @@ private theorem shape_of_small_errors (hd : 1 ≤ d) (hnn : ∀ y, 0 ≤ Ψ y) {
     refine ⟨fun x hx => ?_, fun x hx => ?_⟩
     · refine mem_departureRange_of_lt_normInnerRadius hnn Y n ?_
       have h3 := (abs_le.mp hin).1
-      simp only [Set.mem_setOf_eq] at hx
+      simp only [Set.mem_ofPred_eq] at hx
       linarith
     · have h3 := le_normMaxRadius_of_mem (Ψ := Ψ) Y n (Finset.mem_coe.mp hx)
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       linarith
   · intro x
     by_contra hnot
@@ -382,10 +382,10 @@ private theorem rate_inner_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
       if d = 2 then r ^ ((3 : ℝ) / 4) * ℓ ^ ((1 : ℝ) / 4) else (r * ℓ) ^ ((1 : ℝ) / 2) := by
   have hq : 0 ≤ ℓ / r := div_nonneg hℓ.le hr.le
   by_cases h2 : d = 2
-  · simp only [GaugeContactShape.Rates.rateQ, if_pos h2]
+  · simp only [GaugeContactShape.Rates.rateQ, ite_eq_left h2]
     rw [sqrt_rpow_eq hq, mul_div_rpow_eq hr hℓ]
     norm_num
-  · simp only [GaugeContactShape.Rates.rateQ, if_neg h2]
+  · simp only [GaugeContactShape.Rates.rateQ, ite_eq_right h2]
     rw [mul_div_rpow_eq hr hℓ, Real.mul_rpow hr.le hℓ.le]
     norm_num
 
@@ -397,10 +397,10 @@ private theorem rate_local_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
   have hq : 0 ≤ ℓ / r := div_nonneg hℓ.le hr.le
   by_cases h2 : d = 2
   · have hd2 : (d : ℝ) = 2 := by exact_mod_cast h2
-    simp only [GaugeContactShape.Rates.rateQ, if_pos h2]
+    simp only [GaugeContactShape.Rates.rateQ, ite_eq_left h2]
     rw [sqrt_rpow_eq hq, mul_div_rpow_eq hr hℓ, hd2]
     norm_num
-  · simp only [GaugeContactShape.Rates.rateQ, if_neg h2]
+  · simp only [GaugeContactShape.Rates.rateQ, ite_eq_right h2]
     rw [mul_div_rpow_eq hr hℓ, one_sub_inv_succ]
 
 /-- `r q^{1/(d+1)} log n` is the explicit outer-radius rate of Proposition 5.1. -/
@@ -410,10 +410,10 @@ private theorem rate_outer_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
       else r ^ ((d : ℝ) / (d + 1)) * ℓ ^ (((d : ℝ) + 2) / (d + 1)) := by
   rw [rate_local_eq hr hℓ]
   by_cases h2 : d = 2
-  · simp only [if_pos h2]
+  · simp only [ite_eq_left h2]
     rw [mul_assoc, ← Real.rpow_add_one hℓ.ne']
     norm_num
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     rw [mul_assoc, ← Real.rpow_add_one hℓ.ne', inv_succ_add_one]
 
 /-- The three rates of `ShapeRatesOfEvents`, in the form with the rate `q`, are the explicit rates
@@ -749,11 +749,11 @@ theorem exists_quadratic_failure_bound (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
           2 * C_F * (2 * k + 1) * (Real.sqrt (Real.log n * n) + Real.log n)} ⊆
       ⋃ k ∈ Finset.range (n + 3), E k := by
     intro ω hω
-    simp only [Set.mem_setOf_eq, not_forall, not_le] at hω
+    simp only [Set.mem_ofPred_eq, not_forall, not_le] at hω
     obtain ⟨k, hk, hlt⟩ := hω
     simp only [Set.mem_iUnion]
     refine ⟨k, Finset.mem_range.mpr (by omega), ?_⟩
-    simp only [hE, Set.mem_setOf_eq]
+    simp only [hE, Set.mem_ofPred_eq]
     calc 2 * (2 * (k : ℝ) + 1) * C_F * (Real.sqrt (Real.log n * n) + Real.log n)
         = 2 * C_F * (2 * k + 1) * (Real.sqrt (Real.log n * n) + Real.log n) := by ring
       _ < _ := hlt
@@ -841,7 +841,7 @@ private theorem integral_cone_gauge (hΨ : GaugeContactShape.Adm K) (hd : 1 ≤ 
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - gauge K a) 0} =
           {a | gauge K a < b - t} := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff]
+        simp only [Set.mem_ofPred_eq, lt_max_iff]
         constructor
         · rintro (h | h)
           · linarith
@@ -852,7 +852,7 @@ private theorem integral_cone_gauge (hΨ : GaugeContactShape.Adm K) (hd : 1 ≤ 
         max_eq_left (by linarith : 0 ≤ b - t)]
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - gauge K a) 0} = ∅ := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
+        simp only [Set.mem_ofPred_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
           not_lt]
         exact ⟨by linarith [hnn a], ht0.le⟩
       rw [hset, max_eq_right (by linarith : b - t ≤ 0), zero_pow (by omega)]

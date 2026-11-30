@@ -28,9 +28,9 @@ theorem card_departureRange_sdiff (X : ℕ → Site d) {s t : ℕ} (hst : s ≤ 
         omega
       rw [departureRange_succ, freshCount, hIco, Finset.filter_insert]
       by_cases h : X n ∈ departureRange X n
-      · rw [if_neg (not_not.mpr h), Finset.insert_eq_of_mem h]
+      · rw [ite_eq_right (not_not.mpr h), Finset.insert_eq_of_mem h]
         exact ih
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         have hnot : X n ∉ departureRange X n \ departureRange X s := by
           simp [h]
         have hnot' : X n ∉ departureRange X s :=

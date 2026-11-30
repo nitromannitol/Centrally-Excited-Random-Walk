@@ -627,18 +627,18 @@ theorem fixed_site_centering_of (hfluct : fluctuation_rates.{u}) : fixed_site_ce
     intro Ω _ μ _ X hX
     filter_upwards [hae μ X hX] with ω hω
     refine (hC (fun x => X x ω) (hω.mono fun n hn => ?_)).mono fun n hn => ?_
-    · simp only [if_pos hd2] at hn
+    · simp only [ite_eq_left hd2] at hn
       exact ⟨hn.1, hn.2.1⟩
-    · rw [if_pos hd2]
+    · rw [ite_eq_left hd2]
       exact hn
   · obtain ⟨C, hC0, hC⟩ := centering_high hd hε0 y hC₁ r (fun n => rfl)
     refine ⟨C, hC0, ?_⟩
     intro Ω _ μ _ X hX
     filter_upwards [hae μ X hX] with ω hω
     refine (hC (fun x => X x ω) (hω.mono fun n hn => ?_)).mono fun n hn => ?_
-    · simp only [if_neg hd2] at hn
+    · simp only [ite_eq_right hd2] at hn
       exact ⟨hn.1, hn.2.1⟩
-    · rw [if_neg hd2, mul_one]
+    · rw [ite_eq_right hd2, mul_one]
       exact hn
 
 end CERW.Support.Limit

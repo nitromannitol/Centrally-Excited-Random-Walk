@@ -26,7 +26,7 @@ theorem le_of_le_add_conv (S : Finset (Site d)) (K : Site d → ℝ) (hK : ∀ x
     (hℓb : BddAbove (Set.range ℓ))
     (hℓ : ∀ y, ℓ y ≤ a * s y + c + lam * ∑ x ∈ S, K x * ℓ (y - x)) :
     ∀ y, ℓ y ≤ 2 * a * s y + 2 * c + 4 * lam * a * J := by
-  haveI : Nonempty (Site d) := ⟨fun _ => 0⟩
+  have : Nonempty (Site d) := ⟨fun _ => 0⟩
   set k0 : ℝ := ∑ x ∈ S, K x with hk0def
   set q : ℝ := lam * k0 with hqdef
   have hk0 : 0 ≤ k0 := by

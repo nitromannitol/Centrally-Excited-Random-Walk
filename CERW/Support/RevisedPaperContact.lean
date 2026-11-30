@@ -198,10 +198,10 @@ private theorem section5Event_positive_of_producers (hcoarse : norm_coarse_bound
       (by positivity) (by positivity) ?_
     · intro ω hω
       by_contra hnot
-      simp only [Set.mem_union, not_or, Set.mem_setOf_eq] at hnot
+      simp only [Set.mem_union, not_or, Set.mem_ofPred_eq] at hnot
       obtain ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩ := hnot
       apply hω
-      simp only [Section5Event, Set.mem_setOf_eq]
+      simp only [Section5Event, Set.mem_ofPred_eq]
       refine ⟨not_not.mp h7, not_not.mp h1, not_not.mp h2, ?_, ?_, not_not.mp h5, ?_, ?_⟩
       · intro s t hst htn
         exact not_lt.mp fun hlt => h3 ⟨s, t, hst, htn, hlt⟩

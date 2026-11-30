@@ -327,7 +327,7 @@ private lemma integrable_inner_newtonField (ξ : EuclideanSpace ℝ (Fin d))
     Integrable (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       inner ℝ ξ (newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))))
       (volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere := by
-  haveI : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
+  have : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
   have hcont : Continuous (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))) := by
@@ -426,7 +426,7 @@ private lemma integrable_fieldPair (hd : 1 ≤ d)
 /-- Lebesgue-almost every point is nonzero and has norm different from a given radius. -/
 private lemma ae_ne_zero_and_norm_ne (hd : 2 ≤ d) (s : ℝ) :
     ∀ᵐ v ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), v ≠ 0 ∧ ‖v‖ ≠ s := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have h0 : ∀ᵐ v ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), v ≠ 0 := by
     rw [ae_iff]
     simp

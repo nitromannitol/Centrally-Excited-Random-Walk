@@ -126,7 +126,7 @@ theorem contact_bound_of_approximation_inputs (hd : 2 ≤ d) {Ψ : EuclideanSpac
           C_loc * Real.log n + C_loc * (Real.sqrt (maxLocalTime X n) * Real.log n) := by
       intro v hv
       have := hlocal v hv
-      rwa [if_pos hd2] at this
+      rwa [ite_eq_left hd2] at this
     have hmodω := cell_modulus_of_path hd hε.le hCmod hmod X n hn2 hnorm
     have hr1' : 1 ≤ scale d Ψ ε n := by
       rw [hrn n]
@@ -155,7 +155,7 @@ theorem contact_bound_of_approximation_inputs (hd : 2 ≤ d) {Ψ : EuclideanSpac
             rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]
     have hsn : 0 ≤ Real.sqrt (scale d Ψ ε n * Real.log n) := Real.sqrt_nonneg _
     have hqn : contactRate d Ψ ε n = Real.sqrt (Real.log n / scale d Ψ ε n) := by
-      rw [contactRate, if_pos hd2]
+      rw [contactRate, ite_eq_left hd2]
     rw [hqn]
     calc normPotential d ε Ψ (cellSet X n) y₀
         ≤ C_G * Real.sqrt (scale d Ψ ε n * Real.log ((n : ℝ) + 2)) := hU
@@ -183,7 +183,7 @@ theorem contact_bound_of_approximation_inputs (hd : 2 ≤ d) {Ψ : EuclideanSpac
     have hlogn := log_pos_of_two_le hn2
     have hL := log_add_two_le hn2
     have hqn : contactRate d Ψ ε n = Real.log n / scale d Ψ ε n := by
-      rw [contactRate, if_neg (by omega)]
+      rw [contactRate, ite_eq_right (by omega)]
     rw [hqn]
     calc normPotential d ε Ψ (cellSet X n) y₀
         ≤ C_H * Real.log ((n : ℝ) + 2) := hU

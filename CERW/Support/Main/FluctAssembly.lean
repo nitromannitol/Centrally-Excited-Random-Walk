@@ -86,7 +86,7 @@ theorem fluctuation_bounds_of_core {d : ℕ} (hd : 2 ≤ d)
           ≤ μ {ω | ¬ fluctEvent d ε b C₀ C₁ bd r₀ X ω n} := by
             refine measure_mono ?_
             intro ω hω
-            simp only [Set.mem_setOf_eq] at hω ⊢
+            simp only [Set.mem_ofPred_eq] at hω ⊢
             intro hfe
             exact hω (fluctGood_mono (le_max_left C C₁) ((hcore' X ω n hn₀ hfe).1))
         _ ≤ ENNReal.ofReal (C₁ * (n : ℝ) ^ (-p)) := hprob μ X hX n hn₂

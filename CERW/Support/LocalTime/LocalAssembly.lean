@@ -45,9 +45,9 @@ private lemma error_scale_eq {m L : ℝ} (d : ℕ) (hm : 0 ≤ m) :
     (if d = 2 then Real.sqrt m * L + L else Real.sqrt (m * L) + L) =
       (if d = 2 then L else Real.sqrt L) * Real.sqrt m + L := by
   by_cases hd : d = 2
-  · simp only [hd, if_true]
+  · simp only [hd, ite_true]
     ring
-  · simp only [hd, if_false]
+  · simp only [hd, ite_false]
     rw [Real.sqrt_mul hm]
     ring
 
@@ -340,9 +340,9 @@ theorem local_time_potential_of_kernelFacts {d : ℕ} (hd : 2 ≤ d) {b : Site d
     by_contra hcon
     rw [Set.mem_union, not_or] at hcon
     obtain ⟨hA', hN'⟩ := hcon
-    simp only [Set.mem_setOf_eq, not_not] at hN'
+    simp only [Set.mem_ofPred_eq, not_not] at hN'
     obtain ⟨h0, hnorm⟩ := hN'
-    simp only [Set.mem_setOf_eq, not_exists, not_and, not_lt] at hA'
+    simp only [Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hA'
     have hmart : ∀ (s t : ℕ) (y : Site d), s < t → t ≤ n → euclidNorm y ≤ 3 * n →
         |dynkin ε (fun z => b (z - y)) X t ω - dynkin ε (fun z => b (z - y)) X s ω| ≤
           CI * ((if d = 2 then Real.log ((n : ℝ) + 2) else Real.sqrt (Real.log ((n : ℝ) + 2))) *

@@ -203,7 +203,7 @@ theorem outer_core_high (hd : 3 ≤ d) (hN : NewtonConv d) (hnear : near_far) {�
   have hbr : b ≤ r + Cin * lg := by
     have h1 := (abs_le.mp hI.1).2
     have h2 := radius_mul_qrate hd1 hε (by omega : 1 ≤ n)
-    rw [if_neg (by omega : d ≠ 2)] at h2
+    rw [ite_eq_right (by omega : d ≠ 2)] at h2
     have h3 : Cin * r * qrate d ε n = Cin * (r * qrate d ε n) := by ring
     rw [h3, h2] at h1
     linarith

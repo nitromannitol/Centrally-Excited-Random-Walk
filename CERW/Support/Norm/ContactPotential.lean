@@ -155,7 +155,7 @@ theorem contact_setup (hd : 2 ≤ d) {Ψ : EuclideanSpace ℝ (Fin d) → ℝ} (
       ∃ z : Site d, localTime X n z = 0 ∧ ‖toSpace z - y₀‖ ≤ Real.sqrt d / 2 ∧
         euclidNorm z ≤ maxRadius X n + 2 * Real.sqrt d := by
   have hd1 : 1 ≤ d := by omega
-  haveI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   set D := cellSet X n with hD
   set b := normInnerRadius Ψ X n with hb
   have hDball : D ⊆ Metric.ball 0 (maxRadius X n + Real.sqrt d) := cellSet_subset_ball hd1 X n
@@ -2080,7 +2080,7 @@ private lemma integrable_inner_newtonField (ξ : EuclideanSpace ℝ (Fin d))
     Integrable (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       inner ℝ ξ (newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))))
       (volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere := by
-  haveI : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
+  have : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
   have hcont : Continuous (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))) := by
@@ -2263,7 +2263,7 @@ private lemma integrable_weight_inner_newtonField (hd : 2 ≤ d) {χ : ℝ → �
 private lemma integral_ball_weight (hd : 1 ≤ d) (χ : ℝ → ℝ) (s : ℝ) :
     ∫ ζ in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) s, χ ‖ζ‖ =
       d * unitBallVolume d * ∫ r in Set.Ioi (0 : ℝ), r ^ (d - 1) * (Set.Iio s).indicator χ r := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hind : (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) s).indicator (fun ζ => χ ‖ζ‖) =
       fun ζ => (Set.Iio s).indicator χ ‖ζ‖ := by
@@ -2304,9 +2304,9 @@ private lemma integral_weight_inner_newtonField (hd : 2 ≤ d) {χ : ℝ → ℝ
     simp_rw [hθ]
     rw [integral_const_mul, integral_sphere_inner_newtonField_vec hd hw hr0' hr.symm ξ]
     by_cases hlt : r < ‖w‖
-    · simp only [hlt, if_true, Set.indicator_of_mem (Set.mem_Iio.mpr hlt)]
+    · simp only [hlt, ite_true, Set.indicator_of_mem (Set.mem_Iio.mpr hlt)]
       ring
-    · simp only [hlt, if_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hlt)]
+    · simp only [hlt, ite_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hlt)]
       ring
   rw [integral_congr_ae hpt, integral_const_mul]
   ring
@@ -2375,7 +2375,7 @@ private lemma weighted_fieldPotential_le (hd : 2 ≤ d) {χ : ℝ → ℝ} (hχm
         χ ‖ζ‖ * ∫ v in F, inner ℝ (g v) (newtonField (v - y₀ - ζ)) ≤
       (∫ ζ : EuclideanSpace ℝ (Fin d), χ ‖ζ‖) *
         ∫ v in F, inner ℝ (g v) (newtonField (v - y₀)) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hI := integrable_weight_fieldPair hd hχm hχ0 hM hχi hg hΛ hFfin y₀
   have hcm : ∀ ζ : EuclideanSpace ℝ (Fin d),
       χ ‖ζ‖ * ∫ v in F, inner ℝ (g v) (newtonField (v - y₀ - ζ)) =
@@ -2673,7 +2673,6 @@ private lemma exists_event_bound_drift (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ ε
   refine le_trans (measure_mono_ae ?_) hdy
   filter_upwards [hae] with ω hω hE
   change _ < _ at hE
-  change _ < _
   rw [zero_add, bracket_zero, sub_zero, hω n, hω 0, driftDynkin_zero, sub_zero]
   have hS0 : 0 ≤ ∑ j ∈ range n, (1 + euclidNorm (X j ω - y)) ^ (2 - 2 * (d : ℝ)) :=
     sum_nonneg fun j _ => Real.rpow_nonneg (by linarith [euclidNorm_nonneg (X j ω - y)]) _
@@ -4928,11 +4927,11 @@ theorem normBallVolume_pos' {Ψ : EuclideanSpace ℝ (Fin d) → ℝ} (hd : 1 �
     intro y hy
     rw [mem_ball_zero_iff, lt_div_iff₀ hΛ] at hy
     have := CERW.Generic.Norm.le_normMax_mul hΨ y
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     nlinarith
   have hup : {y | Ψ y < 1} ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin d)) (1 / normMin Ψ) := by
     intro y hy
-    simp only [Set.mem_setOf_eq] at hy
+    simp only [Set.mem_ofPred_eq] at hy
     rw [mem_ball_zero_iff, lt_div_iff₀ hc]
     have := hle y
     nlinarith
@@ -5178,7 +5177,7 @@ theorem contact_potential_of (hlocal : norm_local_time_potential.{u})
               (Real.sqrt (maxLocalTime (fun j => X j ω) n) * Real.log n) := by
         intro v hv
         have := hlocω.2.2 v hv
-        rwa [if_pos hd2] at this
+        rwa [ite_eq_left hd2] at this
       have hmodω := cell_modulus_of_path hd hε.le hCmod hmod (fun j => X j ω) n hn2 hpathω.2
       have hr1' : 1 ≤ r n := by
         rw [hrn n]
@@ -5191,13 +5190,13 @@ theorem contact_potential_of (hlocal : norm_local_time_potential.{u})
         exact hrlarge
       have hU := hG (fun j => X j ω) n (r n) hn2 hpathω.1 hpathω.2 hr1' hrlog' hlarge hM hRad
         hfine hcrude hmodω
-      simp only [Set.mem_setOf_eq] at hω
+      simp only [Set.mem_ofPred_eq] at hω
       apply hω
       intro y₀ hy₀ hcl
       have hr := hrpos n (by omega)
       have hqn : q n = Real.sqrt (Real.log n / r n) := by
         show (if d = 2 then _ else _) = _
-        rw [if_pos hd2]
+        rw [ite_eq_left hd2]
       rw [hqn]
       have hlogn := log_pos_of_two_le hn2
       have hL := log_add_two_le hn2
@@ -5270,13 +5269,13 @@ theorem contact_potential_of (hlocal : norm_local_time_potential.{u})
           (hpt ε hε.le ξ hξ hξ0 X ω hpathω.1 hpathω.2 n (by omega) y hy) (hMBω y hy)
       have hmodω := cell_modulus_of_path hd hε.le hCmod hmod (fun j => X j ω) n hn2 hpathω.2
       have hU := hH (fun j => X j ω) n hn2 hn4 hpathω.1 hpathω.2 hfine hmodω
-      simp only [Set.mem_setOf_eq] at hω
+      simp only [Set.mem_ofPred_eq] at hω
       apply hω
       intro y₀ hy₀ hcl
       have hr := hrpos n (by omega)
       have hqn : q n = Real.log n / r n := by
         show (if d = 2 then _ else _) = _
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
       rw [hqn]
       have hlogn := log_pos_of_two_le hn2
       have hL := log_add_two_le hn2

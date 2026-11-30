@@ -123,7 +123,7 @@ private lemma exists_interval_bound {K : ℝ} (hK : 0 ≤ K) :
     ring
   have hmax : max (k : ℝ) 1 = (k : ℝ) := max_eq_left hkR
   refine le_trans (measure_mono fun ω hω => ?_) (hdy.trans ?_)
-  · simp only [Set.mem_setOf_eq, hcast, hmax] at hω ⊢
+  · simp only [Set.mem_ofPred_eq, hcast, hmax] at hω ⊢
     refine lt_of_not_ge fun hle => absurd hω (not_lt_of_ge ?_)
     have hsteps := abs_sub_le_mul_of_increments (M := fun i => M i ω) (fun i => hinc i ω) s k
     exact le_mul_sqrt_of_le (by linarith) hkR hL hle (by linarith)
@@ -248,7 +248,7 @@ theorem exists_compensated_bound (hd : 1 ≤ d) {ε : ℝ} (hε : 0 ≤ ε) (hε
     obtain ⟨s, t, hst, htn, hlt⟩ := hE
     by_contra hnot
     have hnot' : ω ∉ ⋃ k, ⋃ q ∈ P, B k q := hnot
-    simp only [Set.mem_iUnion, not_exists, hB, Set.mem_setOf_eq, not_lt] at hnot'
+    simp only [Set.mem_iUnion, not_exists, hB, Set.mem_ofPred_eq, not_lt] at hnot'
     
     have hmem : (s, t) ∈ P := by
       simp only [hP, mem_filter, mem_product, mem_range]

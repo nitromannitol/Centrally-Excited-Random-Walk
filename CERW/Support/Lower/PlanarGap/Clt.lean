@@ -60,13 +60,13 @@ theorem planar_radii_rates_of_fluctuation_rates
     refine le_trans (measure_mono ?_) (hprob μ X hX n hn)
     intro ω hω hgood
     have h1 := hgood.1
-    rw [if_pos rfl] at h1
+    rw [ite_eq_left rfl] at h1
     exact hω h1
   · intro Ω _ μ _ X hX
     filter_upwards [hae μ X hX] with ω hω
     filter_upwards [hω] with n hgood
     have h1 := hgood.1
-    rw [if_pos rfl] at h1
+    rw [ite_eq_left rfl] at h1
     exact h1
 
 /-- The corresponding bound using the established fluctuation rates. -/

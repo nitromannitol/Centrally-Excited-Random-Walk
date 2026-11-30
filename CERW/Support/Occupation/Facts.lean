@@ -72,8 +72,8 @@ theorem freshCount_zero (X : ℕ → Site d) (n : ℕ) :
     rw [freshCount, departureRange_succ, hIco, Finset.filter_insert]
     simp only [freshCount] at ih
     by_cases h : X n ∈ departureRange X n
-    · rw [if_neg (not_not.mpr h), Finset.insert_eq_of_mem h, ih]
-    · rw [if_pos h, Finset.card_insert_of_notMem (by simp), Finset.card_insert_of_notMem h, ih]
+    · rw [ite_eq_right (not_not.mpr h), Finset.insert_eq_of_mem h, ih]
+    · rw [ite_eq_left h, Finset.card_insert_of_notMem (by simp), Finset.card_insert_of_notMem h, ih]
 
 /-- There are at most `t - s` first departures in `[s, t)`. -/
 theorem freshCount_le (X : ℕ → Site d) (s t : ℕ) : freshCount X s t ≤ t - s := by

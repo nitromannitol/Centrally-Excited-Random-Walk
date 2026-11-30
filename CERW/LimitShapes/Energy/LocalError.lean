@@ -86,7 +86,7 @@ theorem exists_local_error_and_one_sided {d : ℕ} (hd : 2 ≤ d)
   have hL0 : 0 ≤ L := by linarith
   have hr0 : 0 ≤ r := by linarith
   by_cases hd2 : d = 2
-  · simp only [hd2, if_true] at hE ⊢
+  · simp only [hd2, ite_true] at hE ⊢
     have hδ0 := Real.sqrt_nonneg (r * L)
     have hδ2 := Real.sq_sqrt (mul_nonneg hr0 hL0)
     have hL2 : L ^ 2 ≤ Real.sqrt (r * L) := by
@@ -96,7 +96,7 @@ theorem exists_local_error_and_one_sided {d : ℕ} (hd : 2 ≤ d)
     exact local_error_scales A K C L r L (Real.sqrt (r * L)) L ell E V M U
       hA rfl rfl hL0 hell hL0 hδ0 hLδ (by ring) (by rw [hδ2]) hL2
       hE hV hM herr
-  · simp only [hd2, if_false, one_mul] at hE ⊢
+  · simp only [hd2, ite_false, one_mul] at hE ⊢
     have hs2 := Real.sq_sqrt hL0
     have h := local_error_scales A K C 1 L (Real.sqrt L) L L ell E V M U
       hA rfl rfl hL0 hell (Real.sqrt_nonneg L) hL0 (le_refl L)

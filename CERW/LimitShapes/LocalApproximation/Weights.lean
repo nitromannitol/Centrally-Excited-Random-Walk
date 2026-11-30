@@ -39,7 +39,7 @@ theorem exists_weight_sum_bound {d : ℕ} (hd : 2 ≤ d) :
         (by nlinarith : 4 * (n : ℝ) + 2 ≤ ((n : ℝ) + 2) ^ 2)
       rw [Real.log_pow] at h4
       simpa using h4
-    rw [if_pos h2]
+    rw [ite_eq_left h2]
     calc _ ≤ C * Real.log (4 * (n : ℝ) + 2) := h1
       _ ≤ C * (2 * Real.log ((n : ℝ) + 2)) := mul_le_mul_of_nonneg_left h3 hC0.le
       _ = 2 * C * Real.log ((n : ℝ) + 2) := by ring
@@ -47,7 +47,7 @@ theorem exists_weight_sum_bound {d : ℕ} (hd : 2 ≤ d) :
       CERW.Generic.Lattice.sum_finset_rpow_two_sub_two_mul_le (d := d) (by omega)
     refine ⟨C, hC0, ?_⟩
     intro x n _ _ y _
-    rw [if_neg h2, mul_one]
+    rw [ite_eq_right h2, mul_one]
     exact hC _ y
 
 /-- The actual predictable bracket is bounded by maximum local time and the lattice sum. -/

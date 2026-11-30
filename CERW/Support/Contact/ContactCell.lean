@@ -91,7 +91,7 @@ theorem exists_contact_cell (hd : 1 ≤ d) (X : ℕ → Site d) (n : ℕ) :
       localTime X n z = 0 ∧ ‖toSpace z - y₀‖ ≤ Real.sqrt d / 2 ∧ b ≤ euclidNorm z := by
   intro D b
   have hDb : D ⊆ Metric.ball 0 (maxRadius X n + Real.sqrt d) := cellSet_subset_ball hd X n
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   have hne : Dᶜ.Nonempty := by
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty, Set.compl_empty_iff] at h

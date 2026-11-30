@@ -56,17 +56,17 @@ private lemma gate_sum_aux (f : ℕ → ℝ) (a r : WithTop ℕ) (har : a ≤ r)
     rw [Finset.sum_range_succ, ih]
     by_cases hr : r ≤ (n : WithTop ℕ)
     · have hnr : ¬ (n : WithTop ℕ) < r := not_lt.mpr hr
-      rw [if_neg (fun h => hnr h.2), untopA_min_succ_of_le hr,
+      rw [ite_eq_right (fun h => hnr h.2), untopA_min_succ_of_le hr,
         untopA_min_succ_of_le (har.trans hr)]
       ring
     · have hnr : (n : WithTop ℕ) < r := not_le.mp hr
       obtain ⟨hr1, hr2⟩ := untopA_min_of_lt hnr
       by_cases ha : a ≤ (n : WithTop ℕ)
-      · rw [if_pos ⟨ha, hnr⟩, untopA_min_succ_of_le ha, hr1, hr2]
+      · rw [ite_eq_left ⟨ha, hnr⟩, untopA_min_succ_of_le ha, hr1, hr2]
         simp
       · have han : (n : WithTop ℕ) < a := not_le.mp ha
         obtain ⟨ha1, ha2⟩ := untopA_min_of_lt han
-        rw [if_neg (fun h => ha h.1), hr1, hr2, ha1, ha2]
+        rw [ite_eq_right (fun h => ha h.1), hr1, hr2, ha1, ha2]
         simp
 
 /-- Integrals over a measurable set for the conditioned measure, as integrals for `μ`. -/
@@ -91,7 +91,7 @@ private lemma condExp_cond_indicator (μ : Measure Ω) [IsProbabilityMeasure μ]
     (hS : MeasurableSet[m] S) (hFS : MeasurableSet[m] (F ∩ S)) {U : Ω → ℝ}
     (hU : Integrable U μ) {Z : Ω → ℝ} (hZ : ∀ ω, Z ω = F.indicator (S.indicator U) ω) :
     (μ[|F])[Z | m] =ᵐ[μ[|F]] S.indicator (μ[U | m]) := by
-  haveI : IsProbabilityMeasure (μ[|F]) := cond_isProbabilityMeasure hμF
+  have : IsProbabilityMeasure (μ[|F]) := cond_isProbabilityMeasure hμF
   have hZ' : Z = F.indicator (S.indicator U) := funext hZ
   have hS0 : MeasurableSet[m0] S := hm S hS
   refine (ae_eq_condExp_of_forall_setIntegral_eq hm (f := Z) ?_ ?_ ?_ ?_).symm
@@ -140,7 +140,7 @@ private lemma measurableSet_inter_gate (ℱ : Filtration ℕ m0) {σ ρ : Ω →
 private lemma measurableSet_of_stopping (ℱ : Filtration ℕ m0) {σ : Ω → WithTop ℕ}
     (hσ : IsStoppingTime ℱ σ) {F : Set Ω} (hF : MeasurableSet[hσ.measurableSpace] F) :
     MeasurableSet F :=
-  ((hσ.measurableSet F).1 hF).1
+  (iSup_le ℱ.le) F ((hσ.measurableSet F).1 hF).1
 
 /-- The block increment as a doubly gated increment of `M`. -/
 private lemma blockIncrement_eq (M : ℕ → Ω → ℝ) (σ ρ : Ω → WithTop ℕ) (F : Set Ω) (t : ℕ)
@@ -203,9 +203,9 @@ theorem increments_blockIncrement (μ : Measure Ω) [IsProbabilityMeasure μ] (�
       (ℱ.mono (Nat.le_succ t) _ (measurableSet_inter_gate ℱ hσ hρ hF t)))
   · by_cases hωF : ω ∈ F
     · by_cases hωS : σ ω ≤ (t : WithTop ℕ) ∧ (t : WithTop ℕ) < ρ ω
-      · simp only [blockIncrement, Set.indicator_of_mem hωF, if_pos hωS, one_mul]
+      · simp only [blockIncrement, Set.indicator_of_mem hωF, ite_eq_left hωS, one_mul]
         exact hbound t ω hωS.1 hωS.2
-      · simp only [blockIncrement, Set.indicator_of_mem hωF, if_neg hωS, zero_mul, abs_zero]
+      · simp only [blockIncrement, Set.indicator_of_mem hωF, ite_eq_right hωS, zero_mul, abs_zero]
         exact hb
     · simp only [blockIncrement, Set.indicator_of_notMem hωF, abs_zero]
       exact hb

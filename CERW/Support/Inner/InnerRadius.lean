@@ -101,7 +101,7 @@ private lemma volume_excess_le (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
     (volume (D \ Metric.ball 0 b)).toReal ≤
       unitBallVolume d / (2 * ε) * (2 * R) ^ (d - 1) * potential d ε D y₀ := by
   have hd1 : 1 ≤ d := by omega
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   have hDfin : volume D ≠ ⊤ := (lt_of_le_of_lt (measure_mono hDR) measure_ball_lt_top).ne
   have hEm : MeasurableSet (D \ Metric.ball 0 b) := hD.diff measurableSet_ball
@@ -524,7 +524,7 @@ private lemma error_le_scale (hd : 2 ≤ d) {M C₀ N L : ℝ} (hM : 0 ≤ M) (h
   obtain ⟨h2e, h3e⟩ := CERW.Support.Contact.error_scale_le hM hC₀ hMN hN1 hL
   have hs : 0 ≤ Real.sqrt C₀ + 1 := by positivity
   split_ifs with h2
-  · have he : rateExp d = 1 / 2 := by rw [rateExp, if_pos h2]
+  · have he : rateExp d = 1 / 2 := by rw [rateExp, ite_eq_left h2]
     rw [he]
     subst h2
     have key : Real.sqrt N * L ≤ N * ((L / N) ^ ((1 : ℝ) / 2)) ^ ((1 : ℝ) / ((2 : ℕ) : ℝ)) := by
@@ -550,7 +550,7 @@ private lemma error_le_scale (hd : 2 ≤ d) {M C₀ N L : ℝ} (hM : 0 ≤ M) (h
           have : 0 ≤ (Real.sqrt C₀ + 1) *
               (N * ((L / N) ^ ((1 : ℝ) / 2)) ^ ((1 : ℝ) / ((2 : ℕ) : ℝ))) := by positivity
           linarith
-  · have he : rateExp d = 1 := by rw [rateExp, if_neg h2]
+  · have he : rateExp d = 1 := by rw [rateExp, ite_eq_right h2]
     rw [he, Real.rpow_one]
     have hd3 : (3 : ℝ) ≤ d := by
       have : 3 ≤ d := by omega
@@ -792,7 +792,7 @@ theorem normPotential_norm_eq (hd : 1 ≤ d) (ε : ℝ) (D : Set (EuclideanSpace
     (y : EuclideanSpace ℝ (Fin d)) :
     CERW.normPotential d ε (fun w : EuclideanSpace ℝ (Fin d) => ‖w‖) D y =
       CERW.potential d ε D y := by
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
   unfold CERW.normPotential CERW.potential
   congr 1
@@ -891,8 +891,8 @@ private theorem inner_core (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {b₀ : Site
     show (if d = 2 then Real.sqrt (Real.log n / r) else Real.log n / r) = _
     rw [hr]
     by_cases h2 : d = 2
-    · rw [if_pos h2, rateExp, if_pos h2, Real.sqrt_eq_rpow]
-    · rw [if_neg h2, rateExp, if_neg h2, Real.rpow_one]
+    · rw [ite_eq_left h2, rateExp, ite_eq_left h2, Real.sqrt_eq_rpow]
+    · rw [ite_eq_right h2, rateExp, ite_eq_right h2, Real.rpow_one]
   have hlog0 : 0 ≤ Real.log n := Real.log_nonneg hn1
   have hq0 : 0 ≤ q := by
     rw [hq]
@@ -926,7 +926,7 @@ private theorem inner_core (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε) {b₀ : Site
   have hb : 0 < b := hb'
   have hball : Metric.ball 0 b ⊆ cellSet (fun j => X j ω) n := hball'
   -- a contact point in the closure of the complement
-  haveI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   have hRpos : 0 < (C₀ + 1) * N := by positivity
   obtain ⟨y₁, hy₁⟩ := (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin d)))
     (r := (C₀ + 1) * N)).mpr hRpos.le
@@ -1132,7 +1132,7 @@ theorem inner_radius_of (hcontact : contact_potential.{u}) (hball : norm_ball_po
       by_contra hcon
       rw [Set.mem_union, not_or] at hcon
       obtain ⟨h1, h2⟩ := hcon
-      simp only [Set.mem_setOf_eq, not_not] at h1 h2
+      simp only [Set.mem_ofPred_eq, not_not] at h1 h2
       apply hω
       obtain ⟨c1, c2, c3⟩ := hcore X ω n hnin h1 (fun y₀ hy₀ hcl => by
         have h := h2 y₀ hy₀ hcl

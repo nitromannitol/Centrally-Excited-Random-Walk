@@ -55,13 +55,13 @@ theorem euclidNorm_add_unit_sq (x : Site d) (i : Fin d) :
     by_cases hji : j = i
     · subst hji
       rw [Pi.add_apply, unit, Pi.single_eq_same]
-      simp only [if_true]
+      simp only [ite_true]
       push_cast
       ring
     · rw [Pi.add_apply, unit, Pi.single_eq_of_ne hji, add_zero]
       simp [hji]
   rw [Finset.sum_congr rfl fun j _ => hpoint j, Finset.sum_add_distrib]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   ring
 
 /-- Shifting by `-unit i` changes only the `i`-th coordinate by `-1`. -/
@@ -76,13 +76,13 @@ theorem euclidNorm_sub_unit_sq (x : Site d) (i : Fin d) :
     by_cases hji : j = i
     · subst hji
       rw [Pi.sub_apply, unit, Pi.single_eq_same]
-      simp only [if_true]
+      simp only [ite_true]
       push_cast
       ring
     · rw [Pi.sub_apply, unit, Pi.single_eq_of_ne hji, sub_zero]
       simp [hji]
   rw [Finset.sum_congr rfl fun j _ => hpoint j, Finset.sum_add_distrib]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   ring
 
 /-- The Euclidean norm is at most the sum of the absolute values of the coordinates. -/

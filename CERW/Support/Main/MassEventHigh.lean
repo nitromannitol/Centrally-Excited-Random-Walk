@@ -94,7 +94,7 @@ theorem exists_mass_of_event_high (hd : 3 ≤ d) {ε : ℝ} (hε : 0 < ε) {b : 
   intro Ω X ω n hn
   obtain ⟨hn1, hsqrt, hCN, hLN⟩ := hn₀ n hn
   dsimp only
-  simp only [if_neg hdne2]
+  simp only [ite_eq_right hdne2]
   intro hE
   dsimp only [fluctEvent] at hE
   obtain ⟨⟨h0, hstep⟩, hcard, hMtime, hH, hint, hglob, hpt, hmart, hquad, hvec, hrad⟩ := hE
@@ -135,7 +135,7 @@ theorem exists_mass_of_event_high (hd : 3 ≤ d) {ε : ℝ} (hε : 0 < ε) {b : 
     linarith [hH', hsqrt']
   have hbinr_le_R : binr ≤ (C₀ + 1) * N := by
     rw [hbinr]
-    haveI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+    have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
     have hRpos : 0 < (C₀ + 1) * N := lt_of_lt_of_le zero_lt_one hR1
     obtain ⟨y₁, hy₁⟩ :=
       (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin d)))

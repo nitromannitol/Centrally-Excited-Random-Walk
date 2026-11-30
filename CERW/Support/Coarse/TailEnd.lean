@@ -299,9 +299,9 @@ private lemma rate_exponent (hd : 2 ≤ d) :
   have hd' : (2 : ℝ) ≤ d := by exact_mod_cast hd
   have h2d : 0 < 2 * (d : ℝ) - 1 := by linarith
   by_cases h2 : d = 2
-  · exact ⟨1 / 2, by norm_num, by norm_num, fun x => by simp only [h2, if_true]⟩
+  · exact ⟨1 / 2, by norm_num, by norm_num, fun x => by simp only [h2, ite_true]⟩
   · refine ⟨(d : ℝ) / (2 * d - 1), div_pos (by linarith) h2d, ?_, fun x => by
-      simp only [if_neg h2]⟩
+      simp only [ite_eq_right h2]⟩
     rw [div_le_one h2d]
     linarith
 

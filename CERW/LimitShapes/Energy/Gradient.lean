@@ -85,7 +85,7 @@ theorem exists_shifted_square_centralDiff_bound {d : ℕ} (hd : 2 ≤ d) :
     let D := G * (2 * B + G)
     have hD : 0 < D := by dsimp [D]; positivity
     refine ⟨2 * D, by positivity, fun R hR x => ?_⟩
-    simp only [if_true]
+    simp only [ite_true]
     let u := 1 + euclidNorm x
     let L := 1 + |Real.log (u / R)|
     have hu : 1 ≤ u := by dsimp [u]; linarith [euclidNorm_nonneg x]
@@ -118,7 +118,7 @@ theorem exists_shifted_square_centralDiff_bound {d : ℕ} (hd : 2 ≤ d) :
     have hD : 0 < D := by dsimp [D]; positivity
     have hd0 : (0 : ℝ) < d := by exact_mod_cast (by omega : 0 < d)
     refine ⟨(d : ℝ) * D, by positivity, fun R _hR x => ?_⟩
-    simp only [if_neg hd2, sub_zero]
+    simp only [ite_eq_right hd2, sub_zero]
     let u := 1 + euclidNorm x
     let p : ℝ := 2 - (d : ℝ)
     let q : ℝ := 1 - (d : ℝ)

@@ -88,11 +88,11 @@ private theorem tendstoInMeasure_lindeberg {Ω : Type*} [m0 : MeasurableSpace Ω
         rw [← sq_abs]
         exact pow_le_pow_left₀ (abs_nonneg _) hb 2
       simp only [hg, hΦ]
-      rw [if_pos hc, if_pos hc', mul_one, mul_one, div_pow, div_pow]
+      rw [ite_eq_left hc, ite_eq_left hc', mul_one, mul_one, div_pow, div_pow]
       exact div_le_div_of_nonneg_right habs (sq_nonneg _)
     · have h0 : g n i ω = 0 := by
         simp only [hg]
-        rw [if_neg hc, mul_zero]
+        rw [ite_eq_right hc, mul_zero]
       rw [h0]
       exact hΦnn n _
   have hψm : ∀ n, Measurable (fun x : ℝ => if δ < |x| / s n then (1 : ℝ) else 0) := fun n =>
@@ -169,7 +169,7 @@ private theorem tendstoInMeasure_lindeberg {Ω : Type*} [m0 : MeasurableSpace Ω
     have h2 := (hω n i).1
     have h3 : Φ n (B (i + 1) ω) = 0 := by
       simp only [hΦ]
-      rw [if_neg (not_lt.2 (hn i hi')), mul_zero]
+      rw [ite_eq_right (not_lt.2 (hn i hi')), mul_zero]
     linarith
 
 
@@ -364,8 +364,10 @@ private theorem tendstoInDistribution_of_map_eq {Ω Ω' Ω'' : Type*} [Measurabl
     (h : TendstoInDistribution X atTop Z (fun _ => μ) μ') (hW : AEMeasurable W ν)
     (hmap : μ'.map Z = ν.map W) : TendstoInDistribution X atTop W (fun _ => μ) ν := by
   refine ⟨h.forall_aemeasurable, hW, ?_⟩
-  have e : (⟨ν.map W, Measure.isProbabilityMeasure_map hW⟩ : ProbabilityMeasure ℝ) =
-      ⟨μ'.map Z, Measure.isProbabilityMeasure_map h.aemeasurable_limit⟩ :=
+  have e : (⟨ν.map W, (Measure.isProbabilityMeasure_map_iff hW).2 inferInstance⟩ :
+        ProbabilityMeasure ℝ) =
+      ⟨μ'.map Z, (Measure.isProbabilityMeasure_map_iff h.aemeasurable_limit).2
+        inferInstance⟩ :=
     Subtype.ext hmap.symm
   rw [e]
   exact h.tendsto
@@ -431,7 +433,7 @@ private theorem sum_clt {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (hε : 0 < ε)
     filter_upwards [hm, eventually_ne_atTop 0] with n hn hn0
     have hs := norming_pos ha hr n
     have hDeq : r n ^ (((d : ℝ) + 3) / 2) = norming d r n := by
-      simp only [norming, if_neg hn0]
+      simp only [norming, ite_eq_right hn0]
     have hXn : euclidNorm (X n ω) ≤ 2 * r n :=
       (euclidNorm_le_maxRadius (fun j => X j ω) le_rfl).trans hn
     have hXn0 := euclidNorm_nonneg (X n ω)
@@ -549,9 +551,9 @@ theorem moment_fluctuations_of (hshape : limit_shape.{u})
         else C * Real.log n ^ ((d : ℝ) + 1)) := by
       have h1 := hn.1
       by_cases h2 : d = 2
-      · rw [if_pos h2] at h1 ⊢
+      · rw [ite_eq_left h2] at h1 ⊢
         exact h1.2
-      · rw [if_neg h2] at h1 ⊢
+      · rw [ite_eq_right h2] at h1 ⊢
         exact h1.2
     linarith
   obtain ⟨hQ1, hQ2⟩ := dynkin_sq_laws hd hCLT hLIL hε hεd μ X hX ha hr hloc hmax

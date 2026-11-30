@@ -112,7 +112,7 @@ lemma nw_integral_ball_weight (hd : 1 ≤ d) (χ : ℝ → ℝ) (s : ℝ) :
     ∫ ζ in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) s, χ ‖ζ‖ =
       d * unitBallVolume d *
         ∫ r in Set.Ioi (0 : ℝ), r ^ (d - 1) * (Set.Iio s).indicator χ r := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hind : (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) s).indicator (fun ζ => χ ‖ζ‖) =
       fun ζ => (Set.Iio s).indicator χ ‖ζ‖ := by
@@ -152,9 +152,9 @@ lemma nw_integral_weight_inner_newtonField (hd : 2 ≤ d) {χ : ℝ → ℝ}
     simp_rw [hθ]
     rw [integral_const_mul, nw_integral_sphere_inner_newtonField_vec hd hw hr0' hr.symm ξ]
     by_cases hlt : r < ‖w‖
-    · simp only [hlt, if_true, Set.indicator_of_mem (Set.mem_Iio.mpr hlt)]
+    · simp only [hlt, ite_true, Set.indicator_of_mem (Set.mem_Iio.mpr hlt)]
       ring
-    · simp only [hlt, if_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hlt)]
+    · simp only [hlt, ite_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hlt)]
       ring
   rw [integral_congr_ae hpt, integral_const_mul]
   ring

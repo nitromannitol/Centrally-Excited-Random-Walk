@@ -293,7 +293,7 @@ theorem gauge_sublevel_eq_smul (K : Set (EuclideanSpace ℝ (Fin d))) {ρ : ℝ}
       ρ • {v : EuclideanSpace ℝ (Fin d) | gauge K v < 1} := by
   ext v
   rw [Set.mem_smul_set_iff_inv_smul_mem₀ hρ.ne']
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   rw [gauge_smul_nonneg K (inv_nonneg.mpr hρ.le), inv_mul_lt_iff₀ hρ, mul_one]
 
 /-- The unit ball `{ψ_K < 1}` has finite volume. -/
@@ -591,7 +591,7 @@ theorem cylinder_prob_two {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   set x : ℕ → Site d := fun j => if j = 0 then 0 else if j = 1 then a else b with hx
   have hset : {ω | X 0 ω = 0 ∧ X 1 ω = a ∧ X 2 ω = b} = {ω | ∀ j ≤ 1 + 1, X j ω = x j} := by
     ext ω
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · rintro ⟨h0, h1, h2⟩ j hj
       interval_cases j

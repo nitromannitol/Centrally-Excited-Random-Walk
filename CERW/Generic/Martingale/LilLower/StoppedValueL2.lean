@@ -79,15 +79,30 @@ private lemma uniformIntegrable_one_of_integral_sq_le {Ω : Type*} {m0 : Measura
     {μ : Measure Ω} [IsProbabilityMeasure μ] {f : ℕ → Ω → ℝ} {B : ℝ}
     (hf : ∀ n, MemLp (f n) 2 μ) (hB : ∀ n, ∫ ω, f n ω ^ 2 ∂μ ≤ B) :
     UniformIntegrable f 1 μ := by
-  refine uniformIntegrable_of le_rfl ENNReal.one_ne_top (fun n => (hf n).1) fun ε hε => ?_
+  refine uniformIntegrable_of le_rfl ENNReal.one_ne_top (fun n => (hf n).aestronglyMeasurable)
+    fun ε' hε' => ?_
+  rcases eq_or_ne ε' ⊤ with rfl | hεtop
+  · exact ⟨1, fun i => le_top⟩
+  obtain ⟨ε, hε, rfl⟩ : ∃ e : ℝ, 0 < e ∧ ε' = ENNReal.ofReal e :=
+    ⟨ε'.toReal, ENNReal.toReal_pos hε'.ne' hεtop, (ENNReal.ofReal_toReal hεtop).symm⟩
   obtain ⟨C, hCpos, hCε⟩ : ∃ C : NNReal, 0 < C ∧ B / ε ≤ C :=
     ⟨(max (B / ε) 1).toNNReal, Real.toNNReal_pos.2 (lt_max_of_lt_right one_pos),
       (le_max_left _ _).trans (Real.le_coe_toNNReal _)⟩
   have hC' : (0 : ℝ) < C := hCpos
   refine ⟨C, fun i => ?_⟩
   have hint : Integrable (fun ω => f i ω ^ 2 / C) μ := (hf i).integrable_sq.div_const _
+  have hmeas : AEStronglyMeasurable ({x | C ≤ ‖f i x‖₊}.indicator (f i)) μ := by
+    have hcomp : {x | C ≤ ‖f i x‖₊}.indicator (f i) =
+        ({y : ℝ | C ≤ ‖y‖₊}.indicator id) ∘ f i := by
+      ext x
+      by_cases h : C ≤ ‖f i x‖₊ <;> simp [Set.indicator, h]
+    rw [hcomp]
+    exact ((measurable_id.indicator
+      (measurableSet_le measurable_const measurable_nnnorm)).comp_aemeasurable
+        (hf i).aemeasurable).aestronglyMeasurable
   calc eLpNorm ({x | C ≤ ‖f i x‖₊}.indicator (f i)) 1 μ
-      = ∫⁻ ω, ‖{x | C ≤ ‖f i x‖₊}.indicator (f i) ω‖ₑ ∂μ := eLpNorm_one_eq_lintegral_enorm
+      = ∫⁻ ω, ‖{x | C ≤ ‖f i x‖₊}.indicator (f i) ω‖ₑ ∂μ :=
+        eLpNorm_one_eq_lintegral_enorm hmeas
     _ ≤ ∫⁻ ω, ENNReal.ofReal (f i ω ^ 2 / C) ∂μ := by
         refine lintegral_mono fun ω => ?_
         rw [← ofReal_norm]
@@ -127,9 +142,10 @@ theorem integrable_and_integral_stoppedValue_of_L2_bounded {Ω : Type*} {m0 : Me
       (𝓝 (stoppedValue Z τ ω)) := hfin.mono fun ω hω => tendsto_stoppedValue_min hω
   have hlim : Integrable (stoppedValue Z τ) μ := hUI.integrable_of_ae_tendsto hae
   refine ⟨hlim, ?_⟩
-  have hL1 := tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top (fun N => hUI.1 N)
-    (memLp_one_iff_integrable.2 hlim) hUI.2.1 hae
-  have hint := tendsto_integral_of_L1' _ hlim.1
+  have hL1 := tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top
+    (fun N => (hfac N).1.aestronglyMeasurable)
+    (memLp_one_iff_integrable.2 hlim) hUI.1 hae
+  have hint := tendsto_integral_of_L1' _
     (Eventually.of_forall fun N => (hfac N).1.integrable one_le_two) hL1
   simp only [(fun N => (hfac N).2.1)] at hint
   exact tendsto_nhds_unique hint tendsto_const_nhds

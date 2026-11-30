@@ -187,7 +187,7 @@ theorem contact_setup (hd : 2 ≤ d) (hΨ : Adm K)
       ∃ z : Site d, localTime X n z = 0 ∧ ‖toSpace z - y₀‖ ≤ Real.sqrt d / 2 ∧
         euclidNorm z ≤ maxRadius X n + 2 * Real.sqrt d := by
   have hd1 : 1 ≤ d := by omega
-  haveI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   set D := cellSet X n with hD
   set b := normInnerRadius (gauge K) X n with hb
   have hDball : D ⊆ Metric.ball 0 (maxRadius X n + Real.sqrt d) := cellSet_subset_ball hd1 X n
@@ -416,7 +416,7 @@ private lemma integrable_inner_newtonField (ξ : EuclideanSpace ℝ (Fin d))
     Integrable (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       inner ℝ ξ (newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))))
       (volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere := by
-  haveI : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
+  have : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
   have hcont : Continuous (fun θ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 =>
       newtonField (v - s • (θ : EuclideanSpace ℝ (Fin d)))) := by
@@ -561,7 +561,7 @@ private lemma integrable_weight_inner_newtonField (hd : 2 ≤ d) {χ : ℝ → �
 private lemma integral_ball_weight (hd : 1 ≤ d) (χ : ℝ → ℝ) (s : ℝ) :
     ∫ ζ in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) s, χ ‖ζ‖ =
       d * unitBallVolume d * ∫ r in Set.Ioi (0 : ℝ), r ^ (d - 1) * (Set.Iio s).indicator χ r := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) = d := finrank_euclideanSpace_fin
   have hind : (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) s).indicator (fun ζ => χ ‖ζ‖) =
       fun ζ => (Set.Iio s).indicator χ ‖ζ‖ := by
@@ -602,9 +602,9 @@ private lemma integral_weight_inner_newtonField (hd : 2 ≤ d) {χ : ℝ → ℝ
     simp_rw [hθ]
     rw [integral_const_mul, integral_sphere_inner_newtonField_vec hd hw hr0' hr.symm ξ]
     by_cases hlt : r < ‖w‖
-    · simp only [hlt, if_true, Set.indicator_of_mem (Set.mem_Iio.mpr hlt)]
+    · simp only [hlt, ite_true, Set.indicator_of_mem (Set.mem_Iio.mpr hlt)]
       ring
-    · simp only [hlt, if_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hlt)]
+    · simp only [hlt, ite_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hlt)]
       ring
   rw [integral_congr_ae hpt, integral_const_mul]
   ring
@@ -673,7 +673,7 @@ private lemma weighted_fieldPotential_le (hd : 2 ≤ d) {χ : ℝ → ℝ} (hχm
         χ ‖ζ‖ * ∫ v in F, inner ℝ (g v) (newtonField (v - y₀ - ζ)) ≤
       (∫ ζ : EuclideanSpace ℝ (Fin d), χ ‖ζ‖) *
         ∫ v in F, inner ℝ (g v) (newtonField (v - y₀)) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hI := integrable_weight_fieldPair hd hχm hχ0 hM hχi hg hΛ hFfin y₀
   have hcm : ∀ ζ : EuclideanSpace ℝ (Fin d),
       χ ‖ζ‖ * ∫ v in F, inner ℝ (g v) (newtonField (v - y₀ - ζ)) =
@@ -2523,10 +2523,10 @@ private theorem rate_inner_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
       if d = 2 then r ^ ((3 : ℝ) / 4) * ℓ ^ ((1 : ℝ) / 4) else (r * ℓ) ^ ((1 : ℝ) / 2) := by
   have hq : 0 ≤ ℓ / r := div_nonneg hℓ.le hr.le
   by_cases h2 : d = 2
-  · simp only [rateQ, if_pos h2]
+  · simp only [rateQ, ite_eq_left h2]
     rw [RateScales.sqrt_rpow_eq hq, RateScales.mul_div_rpow_eq hr hℓ]
     norm_num
-  · simp only [rateQ, if_neg h2]
+  · simp only [rateQ, ite_eq_right h2]
     rw [RateScales.mul_div_rpow_eq hr hℓ, Real.mul_rpow hr.le hℓ.le]
     norm_num
 
@@ -2538,10 +2538,10 @@ private theorem rate_local_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
   have hq : 0 ≤ ℓ / r := div_nonneg hℓ.le hr.le
   by_cases h2 : d = 2
   · have hd2 : (d : ℝ) = 2 := by exact_mod_cast h2
-    simp only [rateQ, if_pos h2]
+    simp only [rateQ, ite_eq_left h2]
     rw [RateScales.sqrt_rpow_eq hq, RateScales.mul_div_rpow_eq hr hℓ, hd2]
     norm_num
-  · simp only [rateQ, if_neg h2]
+  · simp only [rateQ, ite_eq_right h2]
     rw [RateScales.mul_div_rpow_eq hr hℓ, RateScales.one_sub_inv_succ]
 
 /-- `r q^{1/(d+1)} log n` is the rate of the outer radius in Proposition 5.1. -/
@@ -2551,10 +2551,10 @@ private theorem rate_outer_eq {r ℓ : ℝ} (hr : 0 < r) (hℓ : 0 < ℓ) :
       else r ^ ((d : ℝ) / (d + 1)) * ℓ ^ (((d : ℝ) + 2) / (d + 1)) := by
   rw [rate_local_eq hr hℓ]
   by_cases h2 : d = 2
-  · simp only [if_pos h2]
+  · simp only [ite_eq_left h2]
     rw [mul_assoc, ← Real.rpow_add_one hℓ.ne']
     norm_num
-  · simp only [if_neg h2]
+  · simp only [ite_eq_right h2]
     rw [mul_assoc, ← Real.rpow_add_one hℓ.ne', RateScales.inv_succ_add_one]
 
 /-- The scale `r_n = ((d+1) n / X)^{1/(d+1)}` tends to infinity. -/
@@ -2668,7 +2668,7 @@ private lemma fluct_le {r ℓ : ℝ} (hr : 0 < r) (hℓ : 1 ≤ ℓ) (hℓ3 : �
       r * rateQ d r ℓ ^ ((1 : ℝ) / 2) := by
   have hℓ0 : 0 < ℓ := by linarith
   by_cases hd2 : d = 2
-  · rw [if_pos hd2]
+  · rw [ite_eq_left hd2]
     have hq : rateQ d r ℓ = Real.sqrt (ℓ / r) := by simp [rateQ, hd2]
     rw [hq, ← Real.sqrt_eq_rpow]
     have hsr : Real.sqrt r ^ 2 = r := Real.sq_sqrt hr.le
@@ -2690,7 +2690,7 @@ private lemma fluct_le {r ℓ : ℝ} (hr : 0 < r) (hℓ : 1 ≤ ℓ) (hℓ3 : �
     calc r ^ 2 * ℓ ^ 4 = (r ^ 2 * ℓ) * ℓ ^ 3 := by ring
       _ ≤ (r ^ 2 * ℓ) * r := mul_le_mul_of_nonneg_left hℓ3 (by positivity)
       _ = r ^ 3 * ℓ := by ring
-  · rw [if_neg hd2]
+  · rw [ite_eq_right hd2]
     have hq : rateQ d r ℓ = ℓ / r := by simp [rateQ, hd2]
     rw [hq, ← Real.sqrt_eq_rpow]
     apply le_of_eq
@@ -3213,7 +3213,7 @@ private theorem integral_cone (hd : 1 ≤ d) (hΨ : Adm K) {b S : ℝ} (hb : 0 �
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - (gauge K) a) 0} =
           {a | (gauge K) a < b - t} := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff]
+        simp only [Set.mem_ofPred_eq, lt_max_iff]
         constructor
         · rintro (h | h)
           · linarith
@@ -3224,7 +3224,7 @@ private theorem integral_cone (hd : 1 ≤ d) (hΨ : Adm K) {b S : ℝ} (hb : 0 �
         max_eq_left (by linarith : 0 ≤ b - t)]
     · have hset : {a : EuclideanSpace ℝ (Fin d) | t < max (b - (gauge K) a) 0} = ∅ := by
         ext a
-        simp only [Set.mem_setOf_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
+        simp only [Set.mem_ofPred_eq, lt_max_iff, Set.mem_empty_iff_false, iff_false, not_or,
           not_lt]
         exact ⟨by linarith [hnn a], ht0.le⟩
       rw [hset, max_eq_right (by linarith : b - t ≤ 0), zero_pow (by omega)]
@@ -3334,7 +3334,7 @@ private theorem inradius_facts (hd : 1 ≤ d) (hΨ : Adm K) {D : Set (EuclideanS
   have hcont : Continuous (gauge K) := hΨ.continuous
   have hnn : ∀ y, 0 ≤ (gauge K) y := hΨ.nonneg
   have hne : (Dᶜ).Nonempty := by
-    haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+    have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
       Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [finrank_euclideanSpace_fin]; omega)
     rw [Set.nonempty_compl]
     rintro rfl
@@ -3704,7 +3704,7 @@ that determines the inradius from the local-time approximation of the potential.
 
 namespace SphereAverage
 
-open CERW.Generic.Kernel CERW.Support.Geometry Convolution
+open CERW.Generic.Kernel CERW.Support.Geometry CERW.Support.Norm.GaugeContactShape.Convolution
 
 variable {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))}
 
@@ -3750,7 +3750,7 @@ private lemma integrable_fieldPair (hd : 1 ≤ d)
 /-- Lebesgue-almost every point is nonzero and has norm different from a given radius. -/
 private lemma ae_ne_zero_and_norm_ne (hd : 2 ≤ d) (s : ℝ) :
     ∀ᵐ v ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), v ≠ 0 ∧ ‖v‖ ≠ s := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have h0 : ∀ᵐ v ∂(volume : Measure (EuclideanSpace ℝ (Fin d))), v ≠ 0 := by
     rw [ae_iff]
     simp
@@ -3838,9 +3838,9 @@ private lemma integral_Ioo_exchange_weighted (hd : 2 ≤ d) (hΨ : Adm K) {S : �
       ((gauge K) v / ‖v‖ ^ d) * (Set.Iio ‖v‖).indicator (fun r : ℝ => r ^ (d - 1)) r := by
     intro r
     by_cases hr : r < ‖v‖
-    · simp only [hr, if_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
+    · simp only [hr, ite_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
       ring
-    · simp only [hr, if_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
+    · simp only [hr, ite_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
   simp_rw [hind]
   rw [integral_const_mul, integral_Ioo_indicator_pow (by omega) (norm_nonneg v) hvS]
   have hne : ‖v‖ ^ d ≠ 0 := pow_ne_zero d hvpos.ne'
@@ -3905,7 +3905,7 @@ private lemma integral_Ioo_pow_mul_weighted (hd : 2 ≤ d) (hΨ : Adm K)
         (if r < ‖v‖ then r ^ (d - 1) * ((gauge K) v / ‖v‖ ^ d) else 0) =
           {v : EuclideanSpace ℝ (Fin d) | r < ‖v‖}.indicator
             (fun v => r ^ (d - 1) * ((gauge K) v / ‖v‖ ^ d)) v := fun v => by
-      simp only [Set.indicator_apply, Set.mem_setOf_eq]
+      simp only [Set.indicator_apply, Set.mem_ofPred_eq]
     simp_rw [hind]
     rw [setIntegral_indicator hset, integral_const_mul, Set.inter_comm]
   simp_rw [hpt]
@@ -4579,13 +4579,13 @@ private lemma stepMean_ramp_of_top {q : EuclideanSpace ℝ (Fin d)} {a Λ : ℝ}
   by_cases h : x j ≠ 0 ∧ x j ∉ (Finset.range j).image x
   · have hsum : ∑ e ∈ unitSteps d, driftStepProb d ε ξ x j e • toSpace e =
         -(ε • ξ (x j)) := by
-      simp only [driftStepProb, if_pos h]
+      simp only [driftStepProb, ite_eq_left h]
       exact CERW.Support.Drift.sum_driftFirstStep_smul ε (ξ (x j))
-    rw [hsum, if_pos h, inner_neg_right, real_inner_smul_right]
+    rw [hsum, ite_eq_left h, inner_neg_right, real_inner_smul_right]
   · have hsum : ∑ e ∈ unitSteps d, driftStepProb d ε ξ x j e • toSpace e = 0 := by
-      simp only [driftStepProb, if_neg h]
+      simp only [driftStepProb, ite_eq_right h]
       exact CERW.Support.Law.sum_srwStep_smul
-    rw [hsum, if_neg h, inner_zero_right, neg_zero]
+    rw [hsum, ite_eq_right h, inner_zero_right, neg_zero]
 
 /-- Below the level `a - Λ`, the mean increment of the ramp is zero. -/
 private lemma stepMean_ramp_of_bottom {q : EuclideanSpace ℝ (Fin d)} {a Λ : ℝ} (hq : ‖q‖ ≤ Λ)
@@ -4670,22 +4670,22 @@ private lemma level_inequality {ε α C₁ Λ lg : ℝ} (hd : 1 ≤ d) (hε : 0 
         linarith
       have hmid : ¬ (a - Λ < inner ℝ q (toSpace (x j)) ∧ inner ℝ q (toSpace (x j)) < a + Λ) :=
         fun h => absurd h.2 (not_lt.mpr htop)
-      rw [stepMean_ramp_of_top hq ε ξ x j htop, if_neg hmid, if_pos htop]
+      rw [stepMean_ramp_of_top hq ε ξ x j htop, ite_eq_right hmid, ite_eq_left htop]
       by_cases hf : x j ∉ (Finset.range j).image x
-      · rw [if_pos hf, if_pos ⟨hx_ne, hf⟩]
+      · rw [ite_eq_left hf, ite_eq_left ⟨hx_ne, hf⟩]
         have := mul_le_mul_of_nonneg_left (hα' j (Finset.mem_range.mp hj) htop) hε.le
         linarith
-      · rw [if_neg hf, if_neg (fun h => hf h.2)]
+      · rw [ite_eq_right hf, ite_eq_right (fun h => hf h.2)]
         simp
     · by_cases hbot : inner ℝ q (toSpace (x j)) ≤ a - Λ
       · have hmid : ¬ (a - Λ < inner ℝ q (toSpace (x j)) ∧
             inner ℝ q (toSpace (x j)) < a + Λ) :=
           fun h => absurd h.1 (not_lt.mpr hbot)
-        rw [stepMean_ramp_of_bottom hq _ x j hbot, if_neg hmid, if_neg htop]
+        rw [stepMean_ramp_of_bottom hq _ x j hbot, ite_eq_right hmid, ite_eq_right htop]
         simp
       · have hmid : a - Λ < inner ℝ q (toSpace (x j)) ∧ inner ℝ q (toSpace (x j)) < a + Λ :=
           ⟨not_le.mp hbot, not_le.mp htop⟩
-        rw [if_pos hmid, if_neg htop, ite_self, mul_zero]
+        rw [ite_eq_left hmid, ite_eq_right htop, ite_self, mul_zero]
         have hp0 : ∀ e, 0 ≤ driftStepProb d ε ξ x j e :=
           CERW.Support.Drift.driftStepProb_nonneg hε.le hξ x j
         have habs := abs_stepMean_ramp_le q a (driftStepProb d ε ξ) x j hp0
@@ -4808,9 +4808,9 @@ private lemma inner_sub_le_of_drift {ε : ℝ} (hε : 0 ≤ ε) (ξ : Site d →
     rw [inner_sum]
     refine Finset.sum_nonneg fun j hj => ?_
     by_cases hdep : x j ∉ departureRange x j
-    · simp only [hf, if_pos hdep]
+    · simp only [hf, ite_eq_left hdep]
       exact hxi j (Finset.mem_Ico.mp hj).1 (Finset.mem_Ico.mp hj).2 hdep
-    · simp only [hf, if_neg hdep, inner_zero_right, le_refl]
+    · simp only [hf, ite_eq_right hdep, inner_zero_right, le_refl]
   have hinner : inner ℝ u (compensatedPath ε ξ x t - compensatedPath ε ξ x s) =
       inner ℝ u (toSpace (x t) - toSpace (x s)) +
         ε * inner ℝ u (∑ j ∈ Finset.Ico s t, f j) := by
@@ -6355,7 +6355,7 @@ theorem gauge_contact_rate (hd : 2 ≤ d) (hΨ : Adm K) {ε : ℝ} (hε : 0 < ε
     refine ⟨2 * C_G, by positivity, ?_⟩
     intro X n r hn hX0 hXn hr h2 _ hRad hLT hfine hcrude y₀ hy₀ hcl
     obtain ⟨hr1, hrlog, hlarge⟩ := h2 hd2
-    rw [if_pos hd2] at hcrude
+    rw [ite_eq_left hd2] at hcrude
     have hU := hG X n r hn hX0 hXn hr1 hrlog hlarge hLT hRad hfine hcrude
       (hpm ε hε.le X n hn hXn) y₀ hy₀ hcl
     have hlogn := log_pos_of_two_le hn
@@ -6371,7 +6371,7 @@ theorem gauge_contact_rate (hd : 2 ≤ d) (hΨ : Adm K) {ε : ℝ} (hε : 0 < ε
             rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]
     have hqn : rateQ d r (Real.log n) = Real.sqrt (Real.log n / r) := by
       unfold rateQ
-      rw [if_pos hd2]
+      rw [ite_eq_left hd2]
     rw [hqn]
     calc normPotential d ε (gauge K) (cellSet X n) y₀
         ≤ C_G * Real.sqrt (r * Real.log ((n : ℝ) + 2)) := hU
@@ -6389,7 +6389,7 @@ theorem gauge_contact_rate (hd : 2 ≤ d) (hΨ : Adm K) {ε : ℝ} (hε : 0 < ε
     have hL := log_add_two_le hn
     have hqn : rateQ d r (Real.log n) = Real.log n / r := by
       unfold rateQ
-      rw [if_neg hd2]
+      rw [ite_eq_right hd2]
     rw [hqn]
     calc normPotential d ε (gauge K) (cellSet X n) y₀
         ≤ C_H * Real.log ((n : ℝ) + 2) := hU

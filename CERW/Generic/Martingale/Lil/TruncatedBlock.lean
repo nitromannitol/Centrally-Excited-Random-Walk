@@ -46,7 +46,7 @@ theorem truncatedBlock_of (hGV : GatedVariance.{u}) (hMF : MaximalFreedman.{u}) 
   have hiUnion : (⋃ n, {ω | ∃ i ≤ n, V i ω ≤ v ∧ r < T i ω})
       = {ω | ∃ i, V i ω ≤ v ∧ r < T i ω} := by
     ext ω
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨fun ⟨_, i, _, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨i, i, le_rfl, h⟩⟩
   have hT' : μ {ω | ∃ i, V i ω ≤ v ∧ r < T i ω} ≤
       ENNReal.ofReal (Real.exp (-(r ^ 2 / (2 * (v + b * r / 3))))) := by

@@ -759,7 +759,7 @@ theorem exists_isDistribLaplacian_of_convexOn {Ψ : EuclideanSpace ℝ (Fin d) �
     (hΨc : Continuous Ψ) (hΨ : ConvexOn ℝ Set.univ Ψ) :
     ∃ m : Measure (EuclideanSpace ℝ (Fin d)), IsLocallyFiniteMeasure m ∧
       CERW.IsDistribLaplacian Ψ m := by
-  haveI : PosSMulMono ℝ C_c(EuclideanSpace ℝ (Fin d), ℝ) :=
+  have : PosSMulMono ℝ C_c(EuclideanSpace ℝ (Fin d), ℝ) :=
     ⟨fun a ha f g hfg => by
       rw [CompactlySupportedContinuousMap.le_def] at hfg ⊢
       intro v

@@ -84,12 +84,12 @@ private lemma nextMean_lf (ε : ℝ) (x : ℕ → Site 2) (t : ℕ) (q : Euclide
   rw [hlin]
   simp only [nextMean_coord (by norm_num : 1 ≤ 2)]
   by_cases h : x t ≠ 0 ∧ x t ∉ (Finset.range t).image x
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     rw [inner_eq_sum]
     unfold lf
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
-  · simp only [if_neg h, sub_zero]
+  · simp only [ite_eq_right h, sub_zero]
     rfl
 
 /-- Summing over first departures from nonzero sites a function of the departure site is
@@ -593,8 +593,9 @@ theorem isProbabilityMeasure_map_compensated {Ω : Type*} [MeasurableSpace Ω] {
     (n : ℕ) :
     IsProbabilityMeasure (μ.map (fun ω => (Real.sqrt (n : ℝ))⁻¹ • (toSpace (X n ω) +
       ε • ∑ x ∈ departureRange (fun j => X j ω) n, unitDir (toSpace x)))) :=
-  Measure.isProbabilityMeasure_map
-    (((measurable_compensated hX ε n).const_smul ((Real.sqrt (n : ℝ))⁻¹)).aemeasurable)
+  (Measure.isProbabilityMeasure_map_iff
+    (((measurable_compensated hX ε n).const_smul ((Real.sqrt (n : ℝ))⁻¹)).aemeasurable)).2
+    inferInstance
 
 /-- **The one-dimensional marginals of the Gaussian with covariance `(1/2) I`.** The image of
 `N(0, I/2)` under `z ↦ ⟨z, t⟩` is `N(0, |t|²/2)`. -/

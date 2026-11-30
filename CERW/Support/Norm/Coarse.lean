@@ -79,11 +79,11 @@ private lemma normBallVolume_pos (hd : 1 ≤ d) (hΨ : IsNorm Ψ) : 0 < normBall
     intro y hy
     rw [mem_ball_zero_iff, lt_div_iff₀ hΛ] at hy
     have := CERW.Generic.Norm.le_normMax_mul hΨ y
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     nlinarith
   have hup : {y | Ψ y < 1} ⊆ Metric.ball (0 : EuclideanSpace ℝ (Fin d)) (1 / normMin Ψ) := by
     intro y hy
-    simp only [Set.mem_setOf_eq] at hy
+    simp only [Set.mem_ofPred_eq] at hy
     rw [mem_ball_zero_iff, lt_div_iff₀ hc]
     have := hle y
     nlinarith
@@ -466,9 +466,9 @@ private lemma integral_Ioo_exchange_weighted (hd : 2 ≤ d) (hΨ : IsNorm Ψ) {S
       (Ψ v / ‖v‖ ^ d) * (Set.Iio ‖v‖).indicator (fun r : ℝ => r ^ (d - 1)) r := by
     intro r
     by_cases hr : r < ‖v‖
-    · simp only [hr, if_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
+    · simp only [hr, ite_true, Set.indicator_of_mem (Set.mem_Iio.mpr hr)]
       ring
-    · simp only [hr, if_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
+    · simp only [hr, ite_false, Set.indicator_of_notMem (mt Set.mem_Iio.mp hr), mul_zero]
   simp_rw [hind]
   rw [integral_const_mul, integral_Ioo_indicator_pow (by omega) (norm_nonneg v) hvS]
   have hne : ‖v‖ ^ d ≠ 0 := pow_ne_zero d hvpos.ne'
@@ -533,7 +533,7 @@ private lemma integral_Ioo_pow_mul_weighted (hd : 2 ≤ d) (hΨ : IsNorm Ψ)
         (if r < ‖v‖ then r ^ (d - 1) * (Ψ v / ‖v‖ ^ d) else 0) =
           {v : EuclideanSpace ℝ (Fin d) | r < ‖v‖}.indicator
             (fun v => r ^ (d - 1) * (Ψ v / ‖v‖ ^ d)) v := fun v => by
-      simp only [Set.indicator_apply, Set.mem_setOf_eq]
+      simp only [Set.indicator_apply, Set.mem_ofPred_eq]
     simp_rw [hind]
     rw [setIntegral_indicator hset, integral_const_mul, Set.inter_comm]
   simp_rw [hpt]
@@ -1581,8 +1581,8 @@ theorem norm_coarse_bounds_of (hlocal : norm_local_time_potential.{u})
     · by_contra hcon
       rw [Set.mem_union, Set.mem_union, Set.mem_union, not_or, not_or, not_or] at hcon
       obtain ⟨⟨⟨hA, hB⟩, hVe⟩, hZ⟩ := hcon
-      simp only [Set.mem_setOf_eq, not_not] at hA hB hZ
-      simp only [Set.mem_setOf_eq, not_exists, not_and, not_lt] at hVe
+      simp only [Set.mem_ofPred_eq, not_not] at hA hB hZ
+      simp only [Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hVe
       obtain ⟨hM, hint, happ⟩ := hA
       set x : ℕ → Site d := fun j => X j ω with hx
       have hM' : (maxLocalTime x n : ℝ) ≤

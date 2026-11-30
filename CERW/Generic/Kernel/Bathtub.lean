@@ -76,7 +76,7 @@ theorem setIntegral_le_ball_of_antitoneOn {f : ℝ → ℝ} (hf : AntitoneOn f (
       obtain ⟨w, hw⟩ := nonempty_of_measure_ne_zero
         (hvol ▸ (Metric.measure_ball_pos volume y hρ).ne')
       rwa [Subsingleton.elim v w]
-    · haveI : NeZero d := ⟨hd.ne'⟩
+    · have : NeZero d := ⟨hd.ne'⟩
       filter_upwards [Measure.ae_ne volume y] with v hvy hv
       have hv0 : 0 < ‖v - y‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hvy)
       have hv1 : ‖v - y‖ ≤ ρ := (mem_ball_iff_norm.mp hv.1).le

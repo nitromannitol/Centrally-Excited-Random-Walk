@@ -126,7 +126,7 @@ theorem bulk_potential_only_from_excess {d : ℕ} (hd : 2 ≤ d) {ε : ℝ}
   have hlegal := CERW.Support.Norm.Section5Localization.ae_legal_of_isDriftCERW
     ((CERW.Support.Drift.isCERW_iff_isDriftCERW μ ε X).mp hX)
   have hnull : μ {ω | ¬ CERW.Support.Norm.ContactEvent.PathTyping d (X · ω)} = 0 :=
-    measure_eq_zero_iff_ae_notMem.mpr (by simpa only [Set.mem_setOf_eq, not_not,
+    measure_eq_zero_iff_ae_notMem.mpr (by simpa only [Set.mem_ofPred_eq, not_not,
       CERW.Support.Norm.Section5Localization.legalSet,
       CERW.Support.Norm.ContactEvent.PathTyping] using hlegal)
   have hsub : {ω | ¬ ∀ y : Site d, euclidNorm y ≤ r n / 2 →

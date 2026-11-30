@@ -124,13 +124,13 @@ private lemma stepMean_ramp_of_top {q : EuclideanSpace ℝ (Fin d)} {a Λ : ℝ}
   by_cases h : x j ≠ 0 ∧ x j ∉ (Finset.range j).image x
   · have hsum : ∑ e ∈ unitSteps d, driftStepProb d ε ξ x j e • toSpace e =
         -(ε • ξ (x j)) := by
-      simp only [driftStepProb, if_pos h]
+      simp only [driftStepProb, ite_eq_left h]
       exact CERW.Support.Drift.sum_driftFirstStep_smul ε (ξ (x j))
-    rw [hsum, if_pos h, inner_neg_right, real_inner_smul_right]
+    rw [hsum, ite_eq_left h, inner_neg_right, real_inner_smul_right]
   · have hsum : ∑ e ∈ unitSteps d, driftStepProb d ε ξ x j e • toSpace e = 0 := by
-      simp only [driftStepProb, if_neg h]
+      simp only [driftStepProb, ite_eq_right h]
       exact CERW.Support.Law.sum_srwStep_smul
-    rw [hsum, if_neg h, inner_zero_right, neg_zero]
+    rw [hsum, ite_eq_right h, inner_zero_right, neg_zero]
 
 /-- Below the level `a - Λ`, the mean increment of the ramp is zero. -/
 private lemma stepMean_ramp_of_bottom {q : EuclideanSpace ℝ (Fin d)} {a Λ : ℝ} (hq : ‖q‖ ≤ Λ)
@@ -215,22 +215,22 @@ private lemma level_inequality {ε α C₁ Λ lg : ℝ} (hd : 1 ≤ d) (hε : 0 
         linarith
       have hmid : ¬ (a - Λ < inner ℝ q (toSpace (x j)) ∧ inner ℝ q (toSpace (x j)) < a + Λ) :=
         fun h => absurd h.2 (not_lt.mpr htop)
-      rw [stepMean_ramp_of_top hq ε ξ x j htop, if_neg hmid, if_pos htop]
+      rw [stepMean_ramp_of_top hq ε ξ x j htop, ite_eq_right hmid, ite_eq_left htop]
       by_cases hf : x j ∉ (Finset.range j).image x
-      · rw [if_pos hf, if_pos ⟨hx_ne, hf⟩]
+      · rw [ite_eq_left hf, ite_eq_left ⟨hx_ne, hf⟩]
         have := mul_le_mul_of_nonneg_left (hα' j (Finset.mem_range.mp hj) htop) hε.le
         linarith
-      · rw [if_neg hf, if_neg (fun h => hf h.2)]
+      · rw [ite_eq_right hf, ite_eq_right (fun h => hf h.2)]
         simp
     · by_cases hbot : inner ℝ q (toSpace (x j)) ≤ a - Λ
       · have hmid : ¬ (a - Λ < inner ℝ q (toSpace (x j)) ∧
             inner ℝ q (toSpace (x j)) < a + Λ) :=
           fun h => absurd h.1 (not_lt.mpr hbot)
-        rw [stepMean_ramp_of_bottom hq _ x j hbot, if_neg hmid, if_neg htop]
+        rw [stepMean_ramp_of_bottom hq _ x j hbot, ite_eq_right hmid, ite_eq_right htop]
         simp
       · have hmid : a - Λ < inner ℝ q (toSpace (x j)) ∧ inner ℝ q (toSpace (x j)) < a + Λ :=
           ⟨not_le.mp hbot, not_le.mp htop⟩
-        rw [if_pos hmid, if_neg htop, ite_self, mul_zero]
+        rw [ite_eq_left hmid, ite_eq_right htop, ite_self, mul_zero]
         have hp0 : ∀ e, 0 ≤ driftStepProb d ε ξ x j e :=
           CERW.Support.Drift.driftStepProb_nonneg hε.le hξ x j
         have habs := abs_stepMean_ramp_le q a (driftStepProb d ε ξ) x j hp0
@@ -353,9 +353,9 @@ private lemma inner_sub_le_of_drift {ε : ℝ} (hε : 0 ≤ ε) (ξ : Site d →
     rw [inner_sum]
     refine Finset.sum_nonneg fun j hj => ?_
     by_cases hdep : x j ∉ departureRange x j
-    · simp only [hf, if_pos hdep]
+    · simp only [hf, ite_eq_left hdep]
       exact hxi j (Finset.mem_Ico.mp hj).1 (Finset.mem_Ico.mp hj).2 hdep
-    · simp only [hf, if_neg hdep, inner_zero_right, le_refl]
+    · simp only [hf, ite_eq_right hdep, inner_zero_right, le_refl]
   have hinner : inner ℝ u (compensatedPath ε ξ x t - compensatedPath ε ξ x s) =
       inner ℝ u (toSpace (x t) - toSpace (x s)) +
         ε * inner ℝ u (∑ j ∈ Finset.Ico s t, f j) := by

@@ -43,7 +43,7 @@ theorem continuousAt_integral_potentialKernel {d : ℕ}
     ContinuousAt (fun y => ∫ v in E, potentialKernel v y) x := by
   obtain ⟨R, hRpos, hR⟩ := hEb.exists_pos_norm_le
   obtain ⟨δ, hδ, hsep⟩ := exists_potential_separation hx
-  letI : IsFiniteMeasure (volume.restrict E) :=
+  let : IsFiniteMeasure (volume.restrict E) :=
     isFiniteMeasure_restrict.2 hEb.measure_lt_top.ne
   apply continuousAt_of_dominated (bound := fun _ => (R + (‖x‖ + δ)) / δ ^ d)
   · exact Eventually.of_forall fun y => (measurable_potentialKernel y).aestronglyMeasurable
@@ -85,7 +85,7 @@ theorem contDiffAt_integral_of_joint_contDiffAt {d : ℕ} (n : ℕ)
     (hF : ∀ x ∈ U, ∀ v ∈ K, ContDiffAt ℝ n (Function.uncurry F) (x, v))
     {x : EuclideanSpace ℝ (Fin d)} (hx : x ∈ U) :
     ContDiffAt ℝ n (fun y => ∫ v in E, F y v) x := by
-  letI : SecondCountableTopology (EuclideanSpace ℝ (Fin d)) := inferInstance
+  let : SecondCountableTopology (EuclideanSpace ℝ (Fin d)) := inferInstance
   induction n generalizing A with
   | zero =>
     simp only [Nat.cast_zero, contDiffAt_zero]
@@ -103,7 +103,7 @@ theorem contDiffAt_integral_of_joint_contDiffAt {d : ℕ} (n : ℕ)
       fun p hp => (hF p.1 (hball hp.1) p.2 hp.2).continuousAt.continuousWithinAt
     have hcompact := (isCompact_closedBall x (r / 2)).prod hK
     obtain ⟨C, hC⟩ := hcompact.exists_bound_of_continuousOn hc
-    letI : IsFiniteMeasure (volume.restrict E) :=
+    let : IsFiniteMeasure (volume.restrict E) :=
       isFiniteMeasure_restrict.2 (hK.isBounded.subset hEK).measure_lt_top.ne
     apply continuousAt_of_dominated (bound := fun _ => C)
     · filter_upwards [hU.mem_nhds hx] with y hy
@@ -121,7 +121,7 @@ theorem contDiffAt_integral_of_joint_contDiffAt {d : ℕ} (n : ℕ)
         continuousAt_id.prodMk continuousAt_const
       exact (hF x hx v (hEK hv)).continuousAt.comp (f := fun y => (y, v)) hm
   | succ n ih =>
-    letI : SecondCountableTopologyEither (EuclideanSpace ℝ (Fin d))
+    let : SecondCountableTopologyEither (EuclideanSpace ℝ (Fin d))
         (EuclideanSpace ℝ (Fin d) →L[ℝ] A) := ⟨Or.inl inferInstance⟩
     let D := fun y v => fderiv ℝ (fun z => F z v) y
     have hD : ∀ y ∈ U, ∀ v ∈ K,
@@ -151,7 +151,7 @@ theorem contDiffAt_integral_of_joint_contDiffAt {d : ℕ} (n : ℕ)
         fun p hp => (hD p.1 (hball hp.1) p.2 hp.2).continuousAt.continuousWithinAt
       have hcompact := (isCompact_closedBall y (r / 2)).prod hK
       obtain ⟨C, hC⟩ := hcompact.exists_bound_of_continuousOn hc
-      letI : IsFiniteMeasure (volume.restrict E) :=
+      let : IsFiniteMeasure (volume.restrict E) :=
         isFiniteMeasure_restrict.2 (hK.isBounded.subset hEK).measure_lt_top.ne
       apply hasFDerivAt_integral_of_dominated_of_fderiv_le
         (F' := D) (bound := fun _ => C)

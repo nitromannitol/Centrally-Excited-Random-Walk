@@ -194,7 +194,7 @@ theorem normBallVolume_gauge (hK : IsCompact K) (hc : Convex ℝ K)
     (h0 : (0 : EuclideanSpace ℝ (Fin d)) ∈ interior K) :
     normBallVolume (gauge K) = (volume K).toReal := by
   have hset : {y : EuclideanSpace ℝ (Fin d) | gauge K y < 1} = interior K :=
-    setOf_gauge_lt_one_eq_interior hc (mem_nhds_zero_of_mem_interior h0)
+    setOfPred_gauge_lt_one_eq_interior hc (mem_nhds_zero_of_mem_interior h0)
   unfold normBallVolume
   rw [hset]
   congr 1
@@ -232,10 +232,7 @@ theorem exists_isSubgradient (hc : Convex ℝ K)
             (gauge_nonneg x)).trans (gauge_nonneg _))
     have hgx : g x = gauge K x := by
       have := hg1 ⟨x, Submodule.mem_span_singleton_self x⟩
-      rw [show (⟨x, Submodule.mem_span_singleton_self x⟩ :
-          (LinearPMap.mkSpanSingleton x (gauge K x) hx).domain)
-        = ⟨(1 : ℝ) • x, by simp⟩ from by simp] at this
-      rw [LinearPMap.mkSpanSingleton'_apply] at this
+      rw [LinearPMap.mkSpanSingleton_apply ℝ ℝ hx] at this
       simpa using this
     let gc : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ := LinearMap.toContinuousLinearMap g
     refine ⟨(InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin d))).symm gc, ?_⟩
@@ -255,7 +252,7 @@ theorem exists_isSubgradient_selection (hc : Convex ℝ K)
   classical
   refine ⟨fun x => if x = 0 then 0 else (exists_isSubgradient hc h0 (toSpace x)).choose,
     fun x hx => ?_, by simp⟩
-  simp only [hx, if_false]
+  simp only [hx, ite_false]
   exact (exists_isSubgradient hc h0 (toSpace x)).choose_spec
 
 /-- Under the asymmetric ellipticity condition `ε ψ_K(±e_i) < 1/d`, the first-departure

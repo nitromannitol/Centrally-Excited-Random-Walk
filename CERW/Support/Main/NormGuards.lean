@@ -49,10 +49,7 @@ theorem exists_subgradient (hΨ : IsNorm Ψ) (x : EuclideanSpace ℝ (Fin d)) :
         exact mul_le_mul_of_nonneg_right (le_abs_self c) (hnn x))
     have hgx : g x = Ψ x := by
       have := hg1 ⟨x, Submodule.mem_span_singleton_self x⟩
-      rw [show (⟨x, Submodule.mem_span_singleton_self x⟩ :
-          (LinearPMap.mkSpanSingleton x (Ψ x) hx).domain)
-        = ⟨(1:ℝ) • x, by simp⟩ from by simp] at this
-      rw [LinearPMap.mkSpanSingleton'_apply] at this
+      rw [LinearPMap.mkSpanSingleton_apply ℝ ℝ hx] at this
       simpa using this
     let gc : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ := LinearMap.toContinuousLinearMap g
     refine ⟨(InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin d))).symm gc, fun y => ?_⟩
@@ -72,7 +69,7 @@ theorem exists_subgradient_selection (hΨ : IsNorm Ψ) :
   classical
   refine ⟨fun x => if x = 0 then 0 else (exists_subgradient hΨ (toSpace x)).choose,
     fun x hx => ?_, by simp⟩
-  simp only [hx, if_false]
+  simp only [hx, ite_false]
   exact (exists_subgradient hΨ (toSpace x)).choose_spec
 
 

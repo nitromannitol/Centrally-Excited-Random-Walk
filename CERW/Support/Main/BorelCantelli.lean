@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.MeasureTheory.MeasurableSpace.Defs
 import Mathlib.Analysis.PSeries
 
 /-!
@@ -55,6 +56,6 @@ theorem ae_eventually_of_le_rpow {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
   filter_upwards [hae] with ω hω
   filter_upwards [hω, Filter.eventually_ge_atTop n₀] with n hnc hn
   by_contra hPn
-  exact hnc (by simp only [hs, hn, ite_true, Set.mem_setOf_eq]; exact hPn)
+  exact hnc (by simp only [hs, hn, ite_true, Set.mem_ofPred_eq]; exact hPn)
 
 end CERW.Support.Main

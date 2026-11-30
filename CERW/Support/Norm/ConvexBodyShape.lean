@@ -80,7 +80,7 @@ theorem sublevel_eq_smul_interior (hc : Convex ℝ K)
     (h0 : (0 : EuclideanSpace ℝ (Fin d)) ∈ interior K)
     {ρ : ℝ} (hρ : 0 < ρ) :
     {v : EuclideanSpace ℝ (Fin d) | gauge K v < ρ} = ρ • interior K := by
-  rw [gauge_sublevel_eq_smul K hρ, setOf_gauge_lt_one_eq_interior hc
+  rw [gauge_sublevel_eq_smul K hρ, setOfPred_gauge_lt_one_eq_interior hc
     (mem_interior_iff_mem_nhds.mp h0)]
 
 /-- The lattice sites of the dilate `ρ • interior K` are the sites `x` with `ψ_K(x) < ρ`. -/
@@ -265,7 +265,7 @@ theorem gauge_tetrahedron_not_even :
     simp only [PiLp.smul_apply, smul_eq_mul, ha0, ha1, ha2] at h
     linarith
   · refine gauge_le_of_mem (by norm_num) (Set.mem_smul_set.mpr ⟨-a, ?_, by rw [smul_neg]⟩)
-    simp only [tetrahedron, Set.mem_setOf_eq, PiLp.neg_apply, ha0, ha1, ha2]
+    simp only [tetrahedron, Set.mem_ofPred_eq, PiLp.neg_apply, ha0, ha1, ha2]
     norm_num
 
 /-- The gauge of the tetrahedron is not even. -/

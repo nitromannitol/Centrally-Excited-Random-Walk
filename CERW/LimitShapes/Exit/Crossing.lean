@@ -26,7 +26,7 @@ theorem radius_bound_of_distance_crossing {d : ℕ} (hd : 1 ≤ d)
   have hzero : Ψ (0 : EuclideanSpace ℝ (Fin d)) = 0 :=
     (Generic.Norm.map_zero_nonneg_neg hΨ).1
   have hne : ({v : EuclideanSpace ℝ (Fin d) | Ψ v ≤ a}).Nonempty :=
-    ⟨0, by simpa only [Set.mem_setOf_eq, hzero] using ha⟩
+    ⟨0, by simpa only [Set.mem_ofPred_eq, hzero] using ha⟩
   unfold maxRadius
   refine Finset.sup'_le _ _ fun j hj => ?_
   have hjn : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)

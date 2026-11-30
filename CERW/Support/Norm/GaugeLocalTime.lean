@@ -604,7 +604,7 @@ private lemma exists_sum_image_le (hd : 2 ≤ d) :
         (by nlinarith : 4 * (n : ℝ) + 2 ≤ ((n : ℝ) + 2) ^ 2)
       rw [Real.log_pow] at h4
       simpa using h4
-    rw [if_pos h2]
+    rw [ite_eq_left h2]
     calc _ ≤ C * Real.log (4 * (n : ℝ) + 2) := h1
       _ ≤ C * (2 * Real.log ((n : ℝ) + 2)) := mul_le_mul_of_nonneg_left h3 hC0.le
       _ = 2 * C * Real.log ((n : ℝ) + 2) := by ring
@@ -612,7 +612,7 @@ private lemma exists_sum_image_le (hd : 2 ≤ d) :
       CERW.Generic.Lattice.sum_finset_rpow_two_sub_two_mul_le (d := d) (by omega)
     refine ⟨C, hC0, ?_⟩
     intro x n _ _ y _ s t _
-    rw [if_neg h2, mul_one]
+    rw [ite_eq_right h2, mul_one]
     exact hC _ y
 
 /-- The error term `e_n(m) = √m L + L` for `d = 2` and `√(m L) + L` for `d ≥ 3`. -/
@@ -729,7 +729,6 @@ private lemma exists_event_bound (hd : 2 ≤ d) {ε : ℝ} (hε : 0 ≤ ε)
   refine le_trans (measure_mono_ae ?_) hdy
   filter_upwards [hae, ae_euclidNorm_le_drift hd1 hε hξ hX] with ω hω hx hE
   change _ < _ at hE
-  change _ < _
   rw [hω (s + k), hω s]
   refine lt_of_le_of_lt ?_ hE
   rw [bracket_sub Cg y X (Nat.le_add_right s k) ω]
@@ -988,9 +987,9 @@ private lemma error_scale_eq {m L : ℝ} (d : ℕ) (hm : 0 ≤ m) :
     (if d = 2 then Real.sqrt m * L + L else Real.sqrt (m * L) + L) =
       (if d = 2 then L else Real.sqrt L) * Real.sqrt m + L := by
   by_cases hd : d = 2
-  · simp only [hd, if_true]
+  · simp only [hd, ite_true]
     ring
-  · simp only [hd, if_false]
+  · simp only [hd, ite_false]
     rw [Real.sqrt_mul hm]
     ring
 
@@ -1242,7 +1241,7 @@ private lemma error_scale_le_log {d : ℕ} {M L ℓ C₂ C : ℝ} (hM0 : 0 ≤ M
   have hL0 : 0 ≤ L := by linarith
   have hsM : 0 ≤ Real.sqrt M := Real.sqrt_nonneg M
   by_cases hd2 : d = 2
-  · simp only [hd2, if_true]
+  · simp only [hd2, ite_true]
     have h1 : L * Real.sqrt M ≤ 2 * ℓ * Real.sqrt M := mul_le_mul_of_nonneg_right hLℓ hsM
     have h2 : L * Real.sqrt M + L ≤ 2 * (ℓ + Real.sqrt M * ℓ) := by linarith
     have h3 : 0 ≤ ℓ + Real.sqrt M * ℓ := by positivity
@@ -1251,7 +1250,7 @@ private lemma error_scale_le_log {d : ℕ} {M L ℓ C₂ C : ℝ} (hM0 : 0 ≤ M
       _ = (2 * C₂) * (ℓ + Real.sqrt M * ℓ) := by ring
       _ ≤ C * (ℓ + Real.sqrt M * ℓ) := mul_le_mul_of_nonneg_right hC h3
       _ = C * ℓ + C * (Real.sqrt M * ℓ) := by ring
-  · simp only [hd2, if_false]
+  · simp only [hd2, ite_false]
     have hMℓ : 0 ≤ M * ℓ := mul_nonneg hM0 hℓ0.le
     have h4 : Real.sqrt (4 * (M * ℓ)) = 2 * Real.sqrt (M * ℓ) := by
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), show (4 : ℝ) = 2 ^ 2 by norm_num,
@@ -1354,9 +1353,9 @@ theorem gauge_local_time_potential {d : ℕ} (hd : 2 ≤ d) :
     by_contra hcon
     rw [Set.mem_union, not_or] at hcon
     obtain ⟨hA', hN'⟩ := hcon
-    simp only [Set.mem_setOf_eq, not_not] at hN'
+    simp only [Set.mem_ofPred_eq, not_not] at hN'
     obtain ⟨h0, hnorm⟩ := hN'
-    simp only [Set.mem_setOf_eq, not_exists, not_and, not_lt] at hA'
+    simp only [Set.mem_ofPred_eq, not_exists, not_and, not_lt] at hA'
     have hmart : ∀ (s t : ℕ) (y : Site d), s < t → t ≤ n → euclidNorm y ≤ 3 * n →
         |driftDynkin ε ξ (fun z => b (z - y)) X t ω - driftDynkin ε ξ (fun z => b (z - y)) X s ω| ≤
           CI * ((if d = 2 then Real.log ((n : ℝ) + 2) else Real.sqrt (Real.log ((n : ℝ) + 2))) *

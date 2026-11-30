@@ -189,10 +189,10 @@ private lemma integral_ball_coord :
           rw [mem_closedBall_zero_iff, Prod.norm_def]
           exact max_le (by simpa using h1') (by simpa using h2')
         rw [Set.indicator_of_mem hmem]
-        simp only [hG, hp, if_true]
+        simp only [hG, hp, ite_true]
         rw [Real.norm_eq_abs, abs_of_nonneg (le_max_right _ _)]
         exact max_le (abs_le.mp h1').2 zero_le_one
-      · simp only [hG, hp, if_false, norm_zero]
+      · simp only [hG, hp, ite_false, norm_zero]
         exact Set.indicator_nonneg (fun _ _ => zero_le_one) p
     refine Integrable.mono' ?_ hGm.aestronglyMeasurable (Filter.Eventually.of_forall hbd)
     refine (integrable_indicator_iff measurableSet_closedBall).2 ?_
