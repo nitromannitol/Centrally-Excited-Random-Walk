@@ -114,7 +114,8 @@ private lemma hasFDerivAt_testFn {b : ℝ → ℝ} (hb : Continuous b) (r : ℝ)
 private lemma hasFDerivAt_gradField {b : ℝ → ℝ} (hb : ContDiff ℝ ∞ b)
     (x v : EuclideanSpace ℝ (Fin d)) :
     HasFDerivAt (fun w : EuclideanSpace ℝ (Fin d) => (-b (‖w - x‖ ^ 2)) • innerSL ℝ (w - x))
-      ((-b (‖v - x‖ ^ 2)) • (innerSL ℝ (E := EuclideanSpace ℝ (Fin d))) +
+      ((-b (‖v - x‖ ^ 2)) •
+        (show EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ from innerSL ℝ) +
         (-(deriv b (‖v - x‖ ^ 2) • (2 • innerSL ℝ (v - x)))).smulRight (innerSL ℝ (v - x))) v := by
   have h1 : HasFDerivAt (fun w : EuclideanSpace ℝ (Fin d) => ‖w - x‖ ^ 2)
       (2 • innerSL ℝ (v - x)) v := by
@@ -868,7 +869,7 @@ theorem gauge_cell_gradient {d : ℕ} (hd : 2 ≤ d) :
           ≤ ENNReal.ofReal C * m (Metric.ball (CERW.toSpace x) (6 * Real.sqrt d)) := by
   refine ⟨16 * (d : ℝ) ^ 2, by positivity, ?_⟩
   intro K hK hc h0 ξ hξ hξ0 m hmloc hm x
-  haveI := hmloc
+  have := hmloc
   have hd1 : 1 ≤ d := by omega
   have hΨc : Continuous (gauge K) := (lipschitzWith_gauge hK hc h0).continuous
   have hsub : CERW.IsSubgradient (gauge K) (CERW.toSpace x) (ξ x) :=
@@ -1121,7 +1122,7 @@ theorem measure_ball_ge_gauge (hd : 1 ≤ d) (hK : IsCompact K) (hc : Convex ℝ
     (hlap : CERW.IsDistribLaplacian (gauge K) m) {ρ : ℝ} (hρ : 0 < ρ) :
     ENNReal.ofReal (8 * normMin (gauge K) * (d * unitBallVolume d) /
         (4 ^ (d + 1) * ((d : ℝ) + 1)) * ρ ^ (d - 1)) ≤ m (Metric.ball 0 ρ) := by
-  haveI := hmfin
+  have := hmfin
   set a : ℝ := ρ / 4 with ha
   set r : ℝ := ρ / 2 with hr
   have ha0 : 0 ≤ a := by positivity

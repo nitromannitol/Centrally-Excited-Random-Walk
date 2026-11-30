@@ -95,7 +95,8 @@ private lemma hasFDerivAt_testFn {b : ℝ → ℝ} (hb : Continuous b) (r : ℝ)
 private lemma hasFDerivAt_gradField {b : ℝ → ℝ} (hb : ContDiff ℝ ∞ b)
     (x v : EuclideanSpace ℝ (Fin d)) :
     HasFDerivAt (fun w : EuclideanSpace ℝ (Fin d) => (-b (‖w - x‖ ^ 2)) • innerSL ℝ (w - x))
-      ((-b (‖v - x‖ ^ 2)) • (innerSL ℝ (E := EuclideanSpace ℝ (Fin d))) +
+      ((-b (‖v - x‖ ^ 2)) •
+        (show EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ from innerSL ℝ) +
         (-(deriv b (‖v - x‖ ^ 2) • (2 • innerSL ℝ (v - x)))).smulRight (innerSL ℝ (v - x))) v := by
   have h1 : HasFDerivAt (fun w : EuclideanSpace ℝ (Fin d) => ‖w - x‖ ^ 2)
       (2 • innerSL ℝ (v - x)) v := by
@@ -833,7 +834,7 @@ theorem cell_gradient_holds : cell_gradient := by
   intro d hd
   refine ⟨16 * (d : ℝ) ^ 2, by positivity, ?_⟩
   intro Ψ hΨ ξ hξ hξ0 m hmloc hm x
-  haveI := hmloc
+  have := hmloc
   have hd1 : 1 ≤ d := by omega
   have hsub : CERW.IsSubgradient Ψ (CERW.toSpace x) (ξ x) := by
     by_cases hx : x = 0
