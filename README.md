@@ -9,13 +9,11 @@ A Lean 4 formalization of the paper
 > [*Limit shapes for centrally excited walks*](https://arxiv.org/abs/2610.10162),
 > arXiv:2610.10162.
 
-The centrally excited random walk on `ℤᵈ` is simple random walk, except that its first departure
-from each site is pushed toward the origin. The paper proves Kozma's conjecture that after `n` steps
-the visited set is close to a Euclidean ball of radius of order `n^(1/(d+1))`, finds the limit of
-the local times, and bounds the fluctuations, sharply in the plane. Every theorem, lemma and
-proposition of the paper is stated as printed and proved by the printed argument, with only the
-standard axioms, and no cited result is assumed. The repository also formalizes an earlier
-two-author manuscript whose results the paper extends.
+On its first departure from a site, the centrally excited random walk is biased toward the origin. Later departures are simple random walk.
+The paper proves Kozma's conjecture that the visited set, divided by $n^{1/(d+1)}$ after $n$ steps, approaches a Euclidean ball. It also determines the limit of the local times and bounds the fluctuations.
+Lean proves every numbered result under the paper's hypotheses.
+
+The paper extends the [earlier manuscript by Ahmed Bou-Rabee and Yuval Peres](paper/limit-shapes.tex), which is also formalized here.
 
 ## The paper
 
