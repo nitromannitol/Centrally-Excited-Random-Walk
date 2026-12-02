@@ -1,4 +1,5 @@
 import CERW.MainTheorems
+import CERW.Generic.Martingale.FreedmanCrossing
 
 /-!
 # Axiom closure of the paper's statements
@@ -121,3 +122,5 @@ and each main theorem restatement. The statement gates check the allowed closure
 #print axioms CERW.Support.Lower.sharp_bulk_of_potential
 
 #print axioms CERW.LimitShapes.sharp_bulk_from_common_event
+
+#print axioms CERW.Generic.Martingale.measure_crossing_le_freedman

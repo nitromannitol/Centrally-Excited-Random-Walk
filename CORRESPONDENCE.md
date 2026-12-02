@@ -362,6 +362,10 @@ Lattice-Probability by `LatticeProb.External.potentialKernelAsymptotics_holds`.
 in this development. `CERW/Support/LocalTime/KernelBridge.lean` derives the
 gradient asymptotics and the one-step gradient bound.
 
-Freedman's inequality is proved in Lattice-Probability. The forms used for
-small brackets and dyadic bracket values are proved in
-`CERW/Generic/Martingale/FreedmanEvent.lean`.
+The fixed-time Bernstein-form martingale bound is proved in Lattice-Probability.
+`CERW/Generic/Martingale/FreedmanEvent.lean` and `Dyadic.lean` supply the
+small-bracket and dyadic estimates used in the paper's `lem:freedman`.
+`CERW.Generic.Martingale.measure_crossing_le_freedman` proves the time-uniform
+crossing bound of D. A. Freedman, *On Tail Probabilities for Martingales*
+(1975), Theorem 1.6, p. 102. Both printed bounds use the predictable quadratic
+variation at the crossing witness.

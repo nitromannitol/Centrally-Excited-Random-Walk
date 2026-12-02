@@ -1,4 +1,5 @@
 import CERW.Generic.Martingale.FreedmanEvent
+import CERW.Generic.Martingale.FreedmanCrossing
 import CERW.Generic.Martingale.Arith
 import CERW.Generic.Martingale.Shift
 import CERW.Generic.Martingale.Dyadic
