@@ -35,11 +35,6 @@ theorem CERW.LimitShapes.limit_shape {d : ℕ} (hd : 2 ≤ d)
       (∀ x : Site d, ∃ᶠ j in atTop, X j ω = x)
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.limit\_shape}
-(node \texttt{thm-shape} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/thm-shape.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.limit\_shape\_from\_norm\_shape} to the
+displayed parameters and assumptions. Specialize the norm-shape theorem to
+the Euclidean norm and its radial subgradient field.

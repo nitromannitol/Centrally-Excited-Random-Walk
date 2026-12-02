@@ -60,11 +60,5 @@ theorem CERW.LimitShapes.site_fluctuations {d : ℕ} (hd : 2 ≤ d) :
           (multivariateGaussian 0 (Matrix.of fun i j => cov (y i) (y j))))
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.site\_fluctuations}
-(node \texttt{thm-site-fluctuations} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/thm-site-fluctuations.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.LimitLaws.site\_fluctuations} to the displayed
+parameters and assumptions.

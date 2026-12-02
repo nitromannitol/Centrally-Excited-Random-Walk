@@ -51,11 +51,5 @@ theorem CERW.LimitShapes.moment_fluctuations {d : ℕ} (hd : 2 ≤ d) :
         (∃ᶠ n : ℕ in atTop, (Real.sqrt v₂ - δ) * Real.sqrt (2 * Real.log (Real.log n)) ≤ σ * R n ω)
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.moment\_fluctuations}
-(node \texttt{thm-moment-fluctuations} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/thm-moment-fluctuations.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.LimitLaws.moment\_fluctuations} to the
+displayed parameters and assumptions.

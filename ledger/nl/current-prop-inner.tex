@@ -40,11 +40,6 @@ theorem CERW.LimitShapes.inner_radius {d : ℕ} (hd : 2 ≤ d) :
           ≤ ENNReal.ofReal (C * (n : ℝ) ^ (-p))
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.inner\_radius}
-(node \texttt{prop-inner} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/prop-inner.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.inner\_radius\_from\_common\_event} to the
+displayed parameters and assumptions. The Euclidean event estimates supply
+the deterministic inner-radius, volume and cone-profile bounds.

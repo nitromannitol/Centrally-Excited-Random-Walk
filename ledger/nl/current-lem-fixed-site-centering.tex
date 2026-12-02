@@ -25,11 +25,5 @@ theorem CERW.LimitShapes.fixed_site_centering {d : ℕ} (hd : 2 ≤ d) :
             ≤ C * if d = 2 then Real.log n ^ 3 else 1
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.fixed\_site\_centering}
-(node \texttt{lem-fixed-site-centering} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/lem-fixed-site-centering.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.LimitLaws.fixed\_site\_centering} to the
+displayed parameters and assumptions.

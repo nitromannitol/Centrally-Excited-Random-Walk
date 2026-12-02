@@ -53,11 +53,6 @@ theorem CERW.LimitShapes.fluctuation_rates {d : ℕ} (hd : 2 ≤ d) :
         (X : ℕ → Ω → Site d), CERW.IsCERW μ ε X → ∀ᵐ ω ∂μ, ∀ᶠ n : ℕ in atTop, Good C (X · ω) n)
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.fluctuation\_rates}
-(node \texttt{thm-fluctuations} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/thm-fluctuations.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.Curvature.fluctuation\_rates\_via\_curvature}
+to the displayed parameters and assumptions. Supply the curvature estimate
+and the profile estimates to the fluctuation theorem on the common event.

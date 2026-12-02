@@ -38,11 +38,7 @@ theorem CERW.LimitShapes.log_lower_bounds {d : ℕ} (hd : 2 ≤ d) :
           (3 ≤ d → c * Real.log n < CERW.maxRadius (X · ω) n - r n)
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.log\_lower\_bounds}
-(node \texttt{prop-log-lower} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/prop-log-lower.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.log\_lower\_bounds\_from\_azuma} to the
+displayed parameters and assumptions. Elliptic exit trials and a stopped
+quadratic martingale Azuma bound give the radius-tail estimates. Summability
+and Borel--Cantelli give the almost-sure bounds.

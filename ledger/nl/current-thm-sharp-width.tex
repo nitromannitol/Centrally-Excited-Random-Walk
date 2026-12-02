@@ -42,11 +42,5 @@ theorem CERW.LimitShapes.sharp_width {d : ℕ} (hd : d = 2) :
           ENNReal.ofReal (1 - Real.exp (-(3 * ε * a ^ 2 / Real.pi))))
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.sharp\_width}
-(node \texttt{thm-sharp-width} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/thm-sharp-width.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.PlanarLower.sharp\_width\_from\_norm\_shape}
+to the displayed parameters and assumptions.

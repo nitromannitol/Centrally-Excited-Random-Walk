@@ -28,11 +28,6 @@ theorem CERW.LimitShapes.bulk_profile {d : ℕ} (hd : 2 ≤ d) :
         (X : ℕ → Ω → Site d), CERW.IsCERW μ ε X → ∀ᵐ ω ∂μ, ∀ᶠ n : ℕ in atTop, Good (X · ω) n)
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.bulk\_profile}
-(node \texttt{prop-bulk-profile} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/prop-bulk-profile.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.bulk\_profile\_from\_common\_event} to the
+displayed parameters and assumptions. The common-event and fluctuation
+estimates supply the excess-set potential bound used in the bulk comparison.

@@ -25,11 +25,5 @@ theorem CERW.LimitShapes.sharp_radii {d : ℕ} (hd : d = 2) :
           MeasurableSet Eout ∧ ENNReal.ofReal ((n : ℝ) ^ (-p)) ≤ μ Eout
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.sharp\_radii}
-(node \texttt{thm-sharp-radii} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/thm-sharp-radii.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.sharp\_radii\_from\_common\_event} to the
+displayed parameters and assumptions.

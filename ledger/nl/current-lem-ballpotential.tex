@@ -16,11 +16,6 @@ theorem CERW.LimitShapes.norm_ball_potential {d : ℕ} (hd : 2 ≤ d)
     CERW.normPotential d ε Ψ {v | Ψ v < ρ} y = 2 * d * ε * max (ρ - Ψ y) 0
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.norm\_ball\_potential}
-(node \texttt{lem-ballpotential} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/lem-ballpotential.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.norm\_ball\_potential\_from\_gradient} to the
+displayed parameters and assumptions. Use the general gradient identity for
+the compactly supported Lipschitz function $(\rho-\gauge)_+$.
