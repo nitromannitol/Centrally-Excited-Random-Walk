@@ -166,7 +166,10 @@ clauses:
     \exists C>0\ \forall w,b,\lambda\in\R$ with $1\le w\le b$ and $1\le\lambda$, $\forall D$ measurable
     with \verb!D ⊆ {v | b ≤ ‖v‖ ∧ ‖v‖ ≤ b + w}!, then the two hypotheses, then $\forall y$ with $b\le\|y\|\le
     b+w$. So $C=C(d,\varepsilon)$ precedes $w,b,\lambda,D$. \emph{Hypotheses.} (1) for every $u$ with
-    $\|u\|=1$ and every $t\ge w$:'
+    $\|u\|=1$ and every $t\ge w$, the cap bound is $|D\cap B((b+w)u,t)|\le\lambda t^{d-1}$.
+    (2) For every $z\in\R^d$, the Newton bound is $\int_D |v-z|^{2-d}\,dv\le\lambda b$.
+    \emph{Conclusion.} For every $y$ with $b\le\|y\|\le b+w$,
+    $U_D^+(y)\le C(\lambda w^{d-1})^{1/d}+C\lambda$, with the same $C$ in both terms.'
   thm-moment-fluctuations: '\emph{Conventions.} \verb!ε! is the paper''s $\drift=\kappa$; \verb!hd : 2
     ≤ d!, \verb!0 < ε!, \verb!ε < 1 / d! are the standing assumptions $d\ge2$, $0<\drift<1/d$. $\omega_d$
     is \verb!(volume (Metric.ball 0 1)).toReal! (as \verb!CERW.unitBallVolume d!). $r_n$ is \verb!((d+1)
@@ -360,14 +363,17 @@ clauses:
     with \verb!IsCERW μ ε X!, $\forall n\ge2$; $C=C(d,\varepsilon,p)$ precedes the probability space. \emph{Statement.}
     $\Rout(n)$ is \verb!CERW.maxRadius! ($\max_{0\le j\le n}|X_j|$, \verb!Finset.sup''!'
   current-lem-near-far: 'Standing assumptions: \verb!hd : 2 ≤ d!, \verb!0 < ε!, \verb!ε < 1 / d! ($\drift=\varepsilon$).
-    $U_D^+$ (line 966) is \verb!CERW.positivePotential d ε D y! $=\frac{2\varepsilon}{\omega_d}\int_D\max\{u_v\cdot(v-y)|v-y|^{-d},0\}\,dv$,
+    $U_D^+$ (line 778) is \verb!CERW.positivePotential d ε D y! $=\frac{2\varepsilon}{\omega_d}\int_D\max\{u_v\cdot(v-y)|v-y|^{-d},0\}\,dv$,
     with $u_v=\|v\|^{-1}v$ (\verb!CERW.unitDir!, $u_0=0$) and the integrand read as $0$ at $v=y$. All integrals
     in the statement are Bochner integrals of functions that are integrable for bounded measurable $D$ (here
     $D\subset\{b\le|v|\le b+w\}$), so no junk value $0$ arises. \emph{Quantifiers.} $\forall\varepsilon\in(0,1/d)\
     \exists C>0\ \forall w,b,\lambda\in\R$ with $1\le w\le b$ and $1\le\lambda$, $\forall D$ measurable
     with \verb!D ⊆ {v | b ≤ ‖v‖ ∧ ‖v‖ ≤ b + w}!, then the two hypotheses, then $\forall y$ with $b\le\|y\|\le
     b+w$. So $C=C(d,\varepsilon)$ precedes $w,b,\lambda,D$. \emph{Hypotheses.} (1) for every $u$ with $\|u\|=1$
-    and every $t\ge w$:'
+    and every $t\ge w$, the cap bound is $|D\cap B((b+w)u,t)|\le\lambda t^{d-1}$.
+    (2) For every $z\in\R^d$, the Newton bound is $\int_D |v-z|^{2-d}\,dv\le\lambda b$.
+    \emph{Conclusion.} For every $y$ with $b\le\|y\|\le b+w$,
+    $U_D^+(y)\le C(\lambda w^{d-1})^{1/d}+C\lambda$, with the same $C$ in both terms.'
   current-thm-moment-fluctuations: '\emph{Conventions.} \verb!ε! is the paper''s $\drift=\kappa$; \verb!hd
     : 2 ≤ d!, \verb!0 < ε!, \verb!ε < 1 / d! are the standing assumptions $d\ge2$, $0<\drift<1/d$. $\omega_d$
     is \verb!(volume (Metric.ball 0 1)).toReal! (as \verb!CERW.unitBallVolume d!). $r_n$ is \verb!((d+1)
