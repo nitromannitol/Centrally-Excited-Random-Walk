@@ -30,11 +30,10 @@ theorem CERW.LimitShapes.norm_coarse_bounds {d : ℕ} (hd : 2 ≤ d) :
           ≤ ENNReal.ofReal (C * (n : ℝ) ^ (-p))
 \end{verbatim}
 \paragraph{Proof of the registered statement.}
-The paper statement is textually unchanged from the earlier pinned source.
-Apply the proved declaration \texttt{CERW.Frozen.norm\_coarse\_bounds}
-(node \texttt{prop-coarse} of \texttt{ledger/manifest.yaml}) with the displayed
-standing assumptions and parameters. Its entire conclusion and binder order
-are identical to the registered statement, after changing only the exported
-name. This supplies every asserted clause and preserves the scope of every
-constant. The retained natural-language proof is
-\texttt{ledger/nl/prop-coarse.tex}; no new argument or premise is needed.
+Apply \texttt{CERW.LimitShapes.Exit.norm\_coarse\_bounds\_via\_exit}
+with the displayed dimension bound. This declaration supplies the two-sided
+exit estimate \texttt{exit\_bounds} to \texttt{norm\_coarse\_bounds\_of\_exit}.
+Scale inversion converts the exit estimates to bounds on the number of
+departed sites, the maximum local time and the Euclidean outer radius.
+The three pairs of inequalities hold on the same event, with both constants
+chosen before the walk, the subgradient field and the scale.
