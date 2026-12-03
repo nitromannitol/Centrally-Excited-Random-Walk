@@ -37,6 +37,7 @@ import CERW.LimitShapes.RadiusEvents
 import CERW.LimitShapes.SeparatedBrackets
 import CERW.LimitShapes.Shape
 import CERW.LimitShapes.SharpBulk
+import CERW.LimitShapes.SharpLilEReal
 import CERW.LimitShapes.SharpRadii
 import CERW.LimitShapes.ShiftedSquare
 import CERW.LimitShapes.SquareDynkin
