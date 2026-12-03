@@ -1,4 +1,4 @@
-import LatticeProb.Prob.BernsteinMomentBounds.FreedmanEventwise
+import LatticeProb.Prob.BernsteinMomentBounds.Freedman
 
 /-!
 # Freedman's time-uniform crossing bound
@@ -311,6 +311,95 @@ section
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {P : Measure Ω}
 
+/- The next three bounded stopping lemmas use the proofs in
+   `LatticeProb/Prob/BernsteinMomentBounds/FreedmanEventwise.lean` at the revision above. -/
+
+/-- A supermartingale loses no expectation on an event known before a bounded stopping time. -/
+private theorem setIntegral_stoppedValue_le {ℱ : Filtration ℕ m0} [IsFiniteMeasure P]
+    {Z : ℕ → Ω → ℝ} (hZ : Supermartingale Z ℱ P) {τ : Ω → WithTop ℕ}
+    (hτ : IsStoppingTime ℱ τ) {j k : ℕ} (hτj : ∀ ω, (j : WithTop ℕ) ≤ τ ω)
+    (hτk : ∀ ω, τ ω ≤ k) {B : Set Ω} (hB : MeasurableSet[ℱ j] B) :
+    ∫ ω in B, stoppedValue Z τ ω ∂P ≤ ∫ ω in B, Z j ω ∂P := by
+  classical
+  let σ : Ω → WithTop ℕ := B.piecewise τ (fun _ => j)
+  have hσ : IsStoppingTime ℱ σ :=
+    hτ.piecewise_of_le (isStoppingTime_const ℱ j) hτj (fun _ => le_rfl) hB
+  have hσj : (fun _ : Ω => (j : WithTop ℕ)) ≤ σ := by
+    intro ω
+    dsimp [σ, Set.piecewise]
+    split_ifs with hω
+    · exact hτj ω
+    · rfl
+  have hσk : ∀ ω, σ ω ≤ k := by
+    intro ω
+    dsimp [σ, Set.piecewise]
+    split_ifs with hω
+    · exact hτk ω
+    · exact (hτj ω).trans (hτk ω)
+  have hopt := hZ.neg.expected_stoppedValue_mono (isStoppingTime_const ℱ j) hσ hσj hσk
+  have hwhole : (∫ ω, stoppedValue Z σ ω ∂P) ≤ ∫ ω, Z j ω ∂P := by
+    have hneg : stoppedValue (-Z) σ = -stoppedValue Z σ := rfl
+    rw [stoppedValue_const, hneg] at hopt
+    change (∫ ω, -Z j ω ∂P) ≤ ∫ ω, -stoppedValue Z σ ω ∂P at hopt
+    rw [integral_neg, integral_neg, neg_le_neg_iff] at hopt
+    exact hopt
+  have hstop : stoppedValue Z σ = B.piecewise (stoppedValue Z τ) (Z j) := by
+    funext ω
+    by_cases hω : ω ∈ B
+    · have he : σ ω = τ ω := by simp [σ, hω]
+      simp only [Set.piecewise_eq_of_mem B _ _ hω, stoppedValue, he]
+    · have he : σ ω = (j : WithTop ℕ) := by simp [σ, hω]
+      rw [Set.piecewise_eq_of_notMem B _ _ hω]
+      change Z (σ ω).untopA ω = Z j ω
+      rw [he]
+      rfl
+  have hτint : Integrable (stoppedValue Z τ) P :=
+    integrable_stoppedValue ℕ hτ hZ.integrable hτk
+  rw [hstop, integral_piecewise (ℱ.le j _ hB) hτint.integrableOn
+    (hZ.integrable j).integrableOn] at hwhole
+  rw [← integral_add_compl (ℱ.le j _ hB) (hZ.integrable j)] at hwhole
+  linarith
+
+/-- The predictable quadratic variation is almost surely nondecreasing. -/
+private theorem condQvar_monotone_ae (P : Measure Ω) (ℱ : Filtration ℕ m0)
+    (M : ℕ → Ω → ℝ) : ∀ᵐ ω ∂P, Monotone (fun k => condQvar P ℱ M k ω) := by
+  have hall : ∀ᵐ ω ∂P, ∀ i : ℕ,
+      0 ≤ (P[fun ω' => (M (i + 1) ω' - M i ω') ^ 2 | ℱ i]) ω := by
+    refine ae_all_iff.mpr fun i => ?_
+    have h := condExp_nonneg (μ := P) (m := ℱ i)
+      (f := fun ω' => (M (i + 1) ω' - M i ω') ^ 2)
+      (Filter.Eventually.of_forall fun ω => sq_nonneg _)
+    filter_upwards [h] with ω hω
+    simpa using hω
+  filter_upwards [hall] with ω hω
+  intro j k hjk
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hjk) fun i _ _ => hω i
+
+
+/-- An eventwise stopped-value lower bound yields a probability bound. -/
+private theorem measureReal_le_of_stoppedValue {ℱ : Filtration ℕ m0} [IsFiniteMeasure P]
+    {Z : ℕ → Ω → ℝ} (hZ : Supermartingale Z ℱ P) {τ : Ω → WithTop ℕ}
+    (hτ : IsStoppingTime ℱ τ) {j k : ℕ} (hτj : ∀ ω, (j : WithTop ℕ) ≤ τ ω)
+    (hτk : ∀ ω, τ ω ≤ k) {B C : Set Ω} (hB : MeasurableSet[ℱ j] B)
+    (hC : MeasurableSet C) (hCB : C ⊆ B) {c : ℝ}
+    (hpos : ∀ i ω, 0 ≤ Z i ω) (hZ0 : ∀ ω, Z j ω = 1)
+    (hbound : ∀ᵐ ω ∂P, ω ∈ C → c ≤ stoppedValue Z τ ω) :
+    c * P.real C ≤ P.real B := by
+  have hτint : Integrable (stoppedValue Z τ) P :=
+    integrable_stoppedValue ℕ hτ hZ.integrable hτk
+  have hnonneg : 0 ≤ᵐ[P] stoppedValue Z τ :=
+    Filter.Eventually.of_forall fun ω => hpos _ ω
+  calc
+    c * P.real C = ∫ _ in C, c ∂P := by simp [measureReal_def, mul_comm]
+    _ ≤ ∫ ω in C, stoppedValue Z τ ω ∂P :=
+      setIntegral_mono_on_ae (integrableOn_const (measure_ne_top _ _))
+        hτint.integrableOn hC hbound
+    _ ≤ ∫ ω in B, stoppedValue Z τ ω ∂P :=
+      setIntegral_mono_set hτint.integrableOn (ae_restrict_of_ae hnonneg)
+        (Filter.Eventually.of_forall hCB)
+    _ ≤ ∫ ω in B, Z j ω ∂P := setIntegral_stoppedValue_le hZ hτ hτj hτk hB
+    _ = P.real B := by simp [hZ0, measureReal_def]
+
 /-- At the first crossing before the horizon the bracket is no greater than
 its value at any later witness to the crossing with small bracket. -/
 private theorem measure_crossing_le_exp_of_supermartingale_finite
@@ -341,7 +430,7 @@ private theorem measure_crossing_le_exp_of_supermartingale_finite
       (measurableSet_le (LatticeProb.measurable_condQvar P ℱ M i) measurable_const)
   have hbound : ∀ᵐ ω ∂P, ω ∈ C →
       Real.exp (lam * a - c * b) ≤ stoppedValue Z τ ω := by
-    filter_upwards [LatticeProb.condQvar_monotone_ae P ℱ M] with ω hmono hω
+    filter_upwards [condQvar_monotone_ae P ℱ M] with ω hmono hω
     obtain ⟨i, hi, hai, hbi⟩ := hω
     have hfirst : hittingBtwn M (Set.Ici a) 0 n ω ≤ i :=
       hittingBtwn_le_of_mem (Nat.zero_le i) hi hai
@@ -355,7 +444,7 @@ private theorem measure_crossing_le_exp_of_supermartingale_finite
     exact Real.exp_le_exp.mpr
       (sub_le_sub (mul_le_mul_of_nonneg_left haτ hlam) (mul_le_mul_of_nonneg_left hbτ hc))
   have hprob : Real.exp (lam * a - c * b) * P.real C ≤ 1 := by
-    simpa using LatticeProb.measureReal_le_of_stoppedValue (Z := Z) hZ hτ
+    simpa using measureReal_le_of_stoppedValue (Z := Z) hZ hτ
       (fun _ => bot_le) hτn (B := Set.univ) MeasurableSet.univ hC (Set.subset_univ _)
       (fun _ _ => (Real.exp_pos _).le)
       (by intro ω; simp [Z, hM0, LatticeProb.condQvar]) hbound
