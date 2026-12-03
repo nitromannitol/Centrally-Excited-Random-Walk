@@ -20,6 +20,7 @@ import CERW.LimitShapes.Frozen
 import CERW.LimitShapes.InnerApproximation
 import CERW.LimitShapes.InnerProbability
 import CERW.LimitShapes.KernelEvents
+import CERW.LimitShapes.LegalEuclideanEvent
 import CERW.LimitShapes.LimitLaws
 import CERW.LimitShapes.LocalApproximation
 import CERW.LimitShapes.LocalBracket
