@@ -17,7 +17,7 @@ Every node's state in `ledger/current.yaml` is `SEALED`: all 29 are proved with 
 | Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
 | Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/centrally-excited-walks.tex`) SHA-256 | `128646310ef17f4f897b5dfa9305187a85280eef391b70d8c7be009a5da5c87d` |
-| Build | succeeded, 9682 jobs |
+| Build | succeeded, 9683 jobs |
 | Build warnings | 0 |
 
 ## Reproducing it

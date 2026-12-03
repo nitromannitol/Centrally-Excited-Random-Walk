@@ -13,7 +13,7 @@ Every node's state in `ledger/manifest.yaml` is `SEALED` or `PROVED` (0 SEALED, 
 | Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
 | Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/limit-shapes.tex`) SHA-256 | `0771c8808b3b1f50a0131433c190ce07f908eadd7d2b3145d8f86589be2f9396` |
-| Build | succeeded, 9682 jobs |
+| Build | succeeded, 9683 jobs |
 | Build warnings | 0 |
 
 ## Reproducing it
