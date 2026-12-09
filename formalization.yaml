@@ -29,6 +29,7 @@ sources:
   id: arXiv:2610.10162
   url: https://arxiv.org/abs/2610.10162
   location: paper/centrally-excited-walks.tex
+  license: Apache-2.0
   sha256: 128646310ef17f4f897b5dfa9305187a85280eef391b70d8c7be009a5da5c87d
   relationship: formalizes
   note: Every labeled theorem, lemma and proposition is proved by the argument printed in the paper. Results
@@ -39,6 +40,7 @@ sources:
   - Yuval Peres
   type: manuscript
   location: paper/limit-shapes.tex
+  license: Apache-2.0
   relationship: formalizes
   note: Theorems 1.1, 1.2, 1.3 and 2.1 and every lemma and proposition of Sections 2-9 are formalized.
   sha256: 0771c8808b3b1f50a0131433c190ce07f908eadd7d2b3145d8f86589be2f9396

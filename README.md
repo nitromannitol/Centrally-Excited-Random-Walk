@@ -299,6 +299,5 @@ The paper is by Ahmed Bou-Rabee, Tuan-Minh Nguyen, Yuval Peres and Arvind Singh.
 
 ## License
 
-The Lean development is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE).
-The paper sources in [`paper/`](paper/) are included for reference and are not covered by this
-licence.
+The Lean library, software, documentation and included papers are distributed under the
+[Apache License 2.0](LICENSE). Cited third-party works and dependencies retain their own licenses.
